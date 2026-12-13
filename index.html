@@ -1565,16 +1565,20 @@ float gPath;  // and roughly how far the light has come, to fade rocks smaller t
 float gRock; vec2 gCell;  // how much a rock covers the hit, and the hit's place in the rock grid (in cells)
 float hash(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
 // Cooper's dive: rocks in the disk. The plane is cut into cells, 5% of the radius across (in ln r and angle), each
-// band of cells turning at its own speed, so inner rocks pass outer ones. A cell holds one rock or none: a ball
-// centred in the plane. Walk a few cells back along the ray from where it meets the disk, towards the camera, and
-// see whether it passes through a rock first. Only a handful of hashes per pixel, once per ray.
+// band of cells turning at its own speed, so inner rocks pass outer ones. A cell holds one rock or none, partly sunk
+// in the gas. Walk a few cells back along the ray from where it meets the disk, towards the camera, and see whether
+// it passes through a rock first. Only a handful of hashes per pixel, once per ray.
+// Each rock is an oblong body (stretched along an axis that tumbles) whose outline, seen along the ray, is an
+// irregular polygon of 5 to 7 corners that turns as it tumbles. It is lit only by the glowing gas it sits in, so it
+// is brightest at its base, and each face catches a different amount of that light.
 const float DL=.05;
+float gRockL;   // the rock's brightness, as a share of the gas behind it
 float rockCover(vec3 hit, vec3 e){
-  float a2=uA*uA, cover=0.;
+  float a2=uA*uA, cover=0.; gRockL=0.;
   float rh0=sqrt(max(dot(hit.xz,hit.xz)-a2,1e-6));
   float pix=2.*uFov/uRes.y;
-  if(.24*DL*rh0/max(gPath,1e-3)<.8*pix) return 0.;          // even the biggest rock here is under a pixel
-  float dt=.6*DL*rh0/max(length(e.xz),.05), tmax=.3*DL*rh0/max(abs(e.y),1e-3);
+  if(.32*DL*rh0/max(gPath,1e-3)<.8*pix) return 0.;          // even the biggest rock here is under a pixel
+  float dt=.6*DL*rh0/max(length(e.xz),.05), tmax=.4*DL*rh0/max(abs(e.y),1e-3);
   for(int k=0;k<6;k++){
     float t=float(k)*dt; if(t>tmax+dt) break;
     vec3 q=hit+e*t; float rq=sqrt(max(dot(q.xz,q.xz)-a2,1e-6));
@@ -1583,15 +1587,35 @@ float rockCover(vec3 hit, vec3 e){
     float NC=floor(6.2831853/DL);
     float j=floor(fract((atan(q.z,q.x)-spin)/6.2831853)*NC);
     vec2 id=vec2(band,j);
-    if(hash(id)>.28) continue;
-    vec2 jt=vec2(hash(id+3.1),hash(id+7.7))*.5+.25;
+    if(hash(id)>.45) continue;
+    vec2 jt=vec2(hash(id+3.1),hash(id+7.7))*.4+.3;
+    float h1=hash(id+11.3), h2=hash(id+19.1), h3=hash(id+23.7), h4=hash(id+29.3);
     float rc=exp((band+jt.x)*DL), pc=(j+jt.y)/NC*6.2831853+spin;
-    vec3 c=vec3(cos(pc),0.,sin(pc))*sqrt(rc*rc+a2);
-    float rad=(.1+.14*hash(id+11.3))*DL*rc;
-    vec3 w=c-hit; float tc=dot(w,e), d2=dot(w,w)-tc*tc;
-    // a rock smaller than about a pixel would only flicker: fade it by its size on screen
-    float px=(rad/max(gPath-tc,1e-3))/pix;
-    if(tc>-rad) cover=max(cover,smoothstep(rad*rad,rad*rad*.5,d2)*smoothstep(.8,2.5,px));
+    float sz=(.05+.13*h1*h1)*DL*rc;                         // mostly gravel, a few boulders
+    vec3 c=vec3(cos(pc)*sqrt(rc*rc+a2),(h4-.4)*sz,sin(pc)*sqrt(rc*rc+a2));
+    // stretch along a tumbling axis: squash that axis in the test instead
+    float tu=uTime*(.25+.5*h3), A=6.2831853*h2+tu, B=6.2831853*h3+.7*tu;
+    vec3 u=vec3(cos(A)*sin(B),cos(B),sin(A)*sin(B)); float sq=1./(1.+.6*h2)-1.;
+    vec3 w=c-hit; w+=sq*dot(w,u)*u; vec3 f=e+sq*dot(e,u)*u;
+    float ee=dot(f,f), tc=dot(w,f)/ee; vec3 pp=w-tc*f; float rho=length(pp);
+    // the outline: an irregular polygon around the ray, turning as the rock tumbles
+    vec3 fn=f*inversesqrt(ee), b1=normalize(cross(fn,vec3(.001,1.,0.))), b2=cross(fn,b1);
+    float N=5.+floor(h3*3.), seg=6.2831853/N;
+    float ang=mod(atan(dot(pp,b2),dot(pp,b1))-6.2831853*h4-tu*(h1>.5?1.3:-1.3),6.2831853);
+    float kv=floor(ang/seg), a0=kv*seg;
+    float r0=.75+.33*hash(id+vec2(kv,1.7)), r1=.75+.33*hash(id+vec2(mod(kv+1.,N),1.7));
+    vec2 V0=r0*vec2(cos(a0),sin(a0)), V1=r1*vec2(cos(a0+seg),sin(a0+seg)), D=V1-V0, dr=vec2(cos(ang),sin(ang));
+    float R=sz*(V0.x*V1.y-V0.y*V1.x)/(dr.x*D.y-dr.y*D.x);
+    float tf=tc+sqrt(max(R*R-rho*rho,0.)/ee);                // its near face along the ray
+    if(tf<0.) continue;                                     // the part the ray meets is under the gas
+    float dist=max(gPath-tf,1e-3);
+    // a crisp edge, about a pixel wide; a rock smaller than about a pixel would only flicker, so fade it out
+    float ci=smoothstep(R,R-1.2*pix*dist,rho)*smoothstep(.8,2.5,(sz/dist)/pix);
+    if(ci<=0.) continue;
+    float hgt=abs(hit.y+e.y*tf);
+    float Li=(.12+.88*exp(-hgt/(.45*sz)))*(.6+.4*hash(id+vec2(kv,5.3)));
+    float nc=ci+cover*(1.-ci);                              // nearer rocks (later in the walk) cover farther ones
+    gRockL=(Li*ci+gRockL*cover*(1.-ci))/nc; cover=nc;
   }
   return cover;
 }
@@ -1871,7 +1895,7 @@ void main(){
 #else
   float foot=0., blur=smoothstep(60.,600.,gWind);
 #endif
-  col=mix(col,col*.06,gRock*(1.-smoothstep(.12,.4,foot))*(1.-blur));
+  col=mix(col,col*vec3(1.,.88,.76)*(.03+.42*gRockL),gRock*(1.-smoothstep(.12,.4,foot))*(1.-blur));
   col=1.-exp(-col*1.5);
   gl_FragColor=vec4(col,1.);
 }`;
