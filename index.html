@@ -503,7 +503,7 @@ select { -webkit-appearance: none; appearance: none; padding-right: 38px; text-o
 .sfill.planet { background: var(--time); min-width: 1px; }
 .stime { text-align: right; font-family: var(--mono); font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .snote { margin: 0; font-size: 12px; color: var(--muted); }
-@media (max-width: 760px) { .srow { grid-template-columns: 1fr auto; } .strack { grid-column: 1 / -1; grid-row: 2; } }
+@media (max-width: 760px) { .srow { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; } .sbar { grid-column: 1 / -1; grid-row: 2; } .stime { grid-row: 1; grid-column: 2; } }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 .film { display: grid; gap: 22px; }
@@ -890,7 +890,7 @@ select { -webkit-appearance: none; appearance: none; padding-right: 38px; text-o
       </article>
       <article>
         <h3>Why an hour costs seven years</h3>
-        <p>Miller&#8217;s planet sits so deep in Gargantua&#8217;s gravity that its clocks run 61,000 times slower. Romilly waits 23 years while the crew ages three hours.</p>
+        <p>Miller&#8217;s planet sits so deep in Gargantua&#8217;s gravity that its clocks run 61,000 times slower. Romilly waits 23 years while only about three hours pass on the planet.</p>
       </article>
       <article>
         <h3>Could that really happen?</h3>
@@ -2631,7 +2631,7 @@ void main(){
     setClocksRunning(false);
     scene.phase = 'end';
     $('storyReplay').hidden = false; $('storySkip').hidden = true;
-    setCap(2, `Back on board. Romilly has waited 23 years, 4 months and 8 days. The crew has aged about ${fmtWords(millerClock().e)}.`);
+    setCap(2, `Back on board. Romilly has waited 23 years, 4 months and 8 days: ${fmtWords(millerClock().e)} on the planet’s clock. The crew aged a little more, because their clocks ran faster on the way down and back.`);
     updateStory();
   }
   function closeScene() { scene = null; $('story').hidden = true; }
