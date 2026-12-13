@@ -430,6 +430,27 @@ select { -webkit-appearance: none; appearance: none; padding-right: 38px; text-o
 .dg .path-t { fill: none; stroke: var(--scale); stroke-width: 1.6; stroke-dasharray: 5 4; }
 .dg .mass { fill: var(--fg); }
 .gravity-fig { margin: 0; display: grid; gap: 12px; }
+/* Cooper's dive: his ray-traced view beside what the Endurance sees */
+.dive-fig { margin: 0; display: grid; gap: 14px; scroll-margin-top: 72px; }
+.dive-fig h3 { font-family: var(--display); font-weight: 500; font-size: 19px; margin: 0; }
+.dive-fig > p { margin: 0; max-width: 75ch; color: var(--fg2); }
+.dive-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(270px, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 900px) { .dive-grid { grid-template-columns: minmax(0, 1fr); } }
+.dive-main { display: grid; gap: 8px; min-width: 0; }
+.dive-head { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 12px; flex-wrap: wrap; }
+.dive-head b { font: 500 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.dive-head span { font: 12px var(--mono); color: var(--muted); }
+.dive-view { aspect-ratio: 16 / 10; }
+.dive-side { align-content: start; }
+.dive-side h4 { margin: 0; font-family: var(--display); font-weight: 500; font-size: 16px; }
+#diveEnd { width: 100%; aspect-ratio: 16 / 9; display: block; border-radius: 12px; background: #000; border: 1px solid var(--line); }
+.dive-read { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 14px; margin: 0; font-size: 13.5px; align-items: baseline; }
+.dive-read dt { color: var(--muted); }
+.dive-read dd { margin: 0; text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; color: var(--fg); }
+.dive-read dd.end { color: var(--time); }
+.dive-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.dive-ctl input[type=range] { flex: 1 1 240px; min-width: 0; }
+.dive-cap { margin: 0; min-height: 3.2em; font-size: 15.5px; color: var(--fg); max-width: 80ch; }
 .gravity-fig h3 { font-family: var(--display); font-weight: 500; font-size: 17px; margin: 0; }
 .gf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 @media (max-width: 900px) { .gf-grid { grid-template-columns: 1fr; } }
@@ -1148,6 +1169,45 @@ select { -webkit-appearance: none; appearance: none; padding-right: 38px; text-o
       </div>
     </div>
 
+    <figure class="dive-fig" id="dive" aria-labelledby="diveHead">
+      <h3 id="diveHead">Cooper&#8217;s dive into Gargantua</h3>
+      <p>At the end of the film, Cooper falls into Gargantua. Follow his fall, ray-traced live: what he sees from the Ranger, and what the Endurance, waiting farther out, sees of him.</p>
+      <div class="dive-grid">
+        <div class="dive-main">
+          <div class="dive-head"><b>Cooper&#8217;s view</b><span id="diveLook">looking ahead, at Gargantua</span></div>
+          <div class="view dive-view" id="diveWrap"><canvas id="diveGl" aria-label="Ray-traced view from Cooper&#8217;s Ranger as it falls into Gargantua"></canvas></div>
+          <dl class="dive-read">
+            <dt>Height above the event horizon</dt><dd id="dvH"></dd>
+            <dt>Speed past anything hovering there</dt><dd id="dvV"></dd>
+            <dt>Cooper&#8217;s clock since he left</dt><dd id="dvT"></dd>
+          </dl>
+        </div>
+        <div class="card dive-side">
+          <h4>What the Endurance sees</h4>
+          <canvas id="diveEnd" aria-label="The Ranger as seen from the Endurance: its light reddens and fades"></canvas>
+          <dl class="dive-read">
+            <dt>Endurance&#8217;s clock when it sees this moment</dt><dd id="dvU"></dd>
+            <dt>Its light waves are stretched</dt><dd id="dvZ"></dd>
+            <dt>Brightness, compared with when it left</dt><dd id="dvB"></dd>
+          </dl>
+        </div>
+      </div>
+      <p class="dive-cap" id="diveCap" aria-live="polite"></p>
+      <div class="dive-ctl">
+        <button type="button" class="primary" id="divePlay"></button>
+        <button type="button" id="diveBack" aria-pressed="false"></button>
+        <label class="sr-only" for="diveS">How far into the fall</label>
+        <input type="range" id="diveS" min="0" max="1000" step="1" value="0">
+      </div>
+      <ol class="why two" aria-label="Why">
+        <li>Falling freely feels like floating: Cooper, the Ranger and everything in it fall together, so nothing presses on him. Gargantua is so big that the stretch from head to feet stays below a hundred-thousandth of Earth&#8217;s gravity, even at the horizon.</li>
+        <li>Ahead, Gargantua&#8217;s shadow grows as he falls: more and more of the directions he can look in lead into the hole. Close to the horizon, light from the disk&#8217;s inner edge, bent round and round the hole, fills most of the view. Where it fades to black, its waves were stretched too far to see.</li>
+        <li>Behind him, the universe does not vanish. Press <b>Look back</b>: the Endurance and the stars stay in view all the way down. He does not see the universe&#8217;s whole future flash past. Only something hovering just above the horizon would.</li>
+        <li>Light from each moment has farther to climb out. From close to the horizon it takes days, then years, to reach the Endurance, so the Endurance sees the Ranger slow down, redden, fade and freeze.</li>
+        <li>The horizon has no surface and no marker. Cooper crosses it after 5 hours 39 minutes on his own clock and notices nothing. After that, no light he sends can get out. What he finds inside, the film&#8217;s tesseract, is fiction.</li>
+      </ol>
+    </figure>
+
     <figure class="gravity-fig" aria-labelledby="gfHead">
       <h3 id="gfHead">Not a cosmic vacuum cleaner</h3>
       <div class="gf-grid">
@@ -1486,14 +1546,16 @@ select { -webkit-appearance: none; appearance: none; padding-right: 38px; text-o
 
   /* ---------------- WebGL ray tracer ---------------- */
   const gl = $('gl').getContext('webgl', { antialias: false, preserveDrawingBuffer: false });
-  let prog, uni = {};
+  const uni = {};
   const FS = `
 precision highp float;
 uniform vec2 uRes; uniform float uInc; uniform float uK; uniform float uTime; uniform float uMode; uniform float uDop;
 uniform vec3 uShip; uniform vec3 uShipN; uniform float uA; uniform float uRin; uniform float uRp;
+uniform float uDive; uniform vec3 uCam; uniform vec4 uU; uniform vec4 uER; uniform vec4 uEU; uniform vec4 uEF; uniform float uFov;
 const float RIN=${RIN.toFixed(1)}; const float ROUT=${ROUT.toFixed(1)}; const float DIST=${DIST.toFixed(1)}; const float TH=${TH};
 const float SWIRL=16.;   // seconds of winding before a disk texture is replaced
 float M;   // the hole's mass, in units where the horizon radius is 2M = 1 at full gravity
+float PT;  // the ray's p_t: -1 for the main view (energy 1); for Cooper's dive it is set per pixel
 float hash(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
 float noise(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
   float a=hash(i), b=hash(i+vec2(1.,0.)), c=hash(i+vec2(0.,1.)), d=hash(i+vec2(1.,1.));
@@ -1516,7 +1578,7 @@ void deriv(vec3 x, vec3 p, out vec3 dx, out vec3 dp){
   float D=r2*r2+a2*z*z; float B=r2+a2;
   float f=2.*M*r2*r/D;
   vec3 l=vec3((r*x.x+a*x.y)/B,(r*x.y-a*x.x)/B,z/r);
-  float s=1.+dot(l,p);
+  float s=-PT+dot(l,p);
   dx=p-f*s*l;
   vec3 g=vec3(x.x*r2*r, x.y*r2*r, z*r*B)/D;                    // gradient of r
   float w=x.x*p.x+x.y*p.y; float A=r*w+a*(x.y*p.x-x.x*p.y);
@@ -1565,16 +1627,18 @@ vec3 shade(vec3 hit, float rh, int n, bool fromAbove, vec3 kh, vec3 kp){
   }
   I*=smoothstep(ROUT,ROUT-3.,rh)*smoothstep(uRin,uRin*(1.+.35/RIN),rh);
   float temp=pow(RIN/rh,.8);
-  if(uDop>.5){
-    // gas on a circular orbit turning with the hole: g = 1 / (u^t (1 - Omega L)), L = the photon's angular momentum
-    float a=-uA, sm=sqrt(M);                         // the real hole spins opposite to the integrator's (see main)
-    float Om=-sm/(pow(rh,1.5)+abs(a)*sm);
-    float gtt=-(1.-2.*M/rh), gtp=-2.*M*a/rh, gpp=rh*rh+a*a+2.*M*a*a/rh;
-    float ut=1./sqrt(max(-gtt-2.*Om*gtp-Om*Om*gpp,1e-6));
-    float L=-(kh.x*kp.y-kh.y*kp.x);                  // the real photon travels the other way
-    float g=1./(ut*(1.-Om*L));
-    I*=pow(g,3.)*1.8; temp*=g*1.2;
-  }
+  // gas on a circular orbit turning with the hole: g = 1 / (u^t (E - Omega L)), E and L the photon's energy and
+  // angular momentum (E = 1 for the main view; for the dive, the energy of light Cooper sees at energy 1)
+  float a=uDive>.5?uA:-uA, sm=sqrt(M);               // main view: the real hole spins opposite to the integrator's (see main)
+  float Om=-sm/(pow(rh,1.5)+abs(a)*sm);
+  float gtt=-(1.-2.*M/rh), gtp=-2.*M*a/rh, gpp=rh*rh+a*a+2.*M*a*a/rh;
+  float ut=1./sqrt(max(-gtt-2.*Om*gtp-Om*Om*gpp,1e-6));
+  float L=-(kh.x*kp.y-kh.y*kp.x);                    // the real photon travels the other way
+  float g=1./(ut*((uDive>.5?PT:1.)-Om*L));
+  if(uDop>.5){ I*=pow(g,3.)*1.8; temp*=g*1.2; }
+  // Cooper's view: light from gas deep in the throat, just outside the horizon, arrives stretched far beyond what
+  // eyes can see, so fade it out (the film's look keeps the other colours unshifted)
+  else if(uDive>.5) I*=smoothstep(.04,.3,g);
   vec3 c=ramp(temp)*I*2.2;
   if(uMode>.5){
     vec3 tint;
@@ -1617,25 +1681,50 @@ vec3 shadeShip(vec3 q){
   float modules=.72+.28*step(0.,sin(ang*12.+uTime*.8));
   return vec3(.86,.89,.96)*(.18+.55*sky)*modules+warm;
 }
+// radial acceleration in Mino time, r'' = R'(r)/2, for R(r) = (E(r^2+a^2) - aL)^2 - (r^2 - 2Mr + a^2)((L - aE)^2 + Q)
+float minoAcc(float r, float E, float L, float K, float a){ return 2.*E*r*(E*(r*r+a*a)-a*L)-(r-M)*K; }
+// the radial part of the turning rate in Mino time, a (P + r') / Delta, P = E(r^2+a^2) - aL, written so it stays
+// finite at the horizon for light heading in (there r' = -sqrt(R) and P + r' = Delta K / (P - r'))
+float minoPhi(float r, float v, float E, float L, float K, float a){
+  float P=E*(r*r+a*a)-a*L; return v<0. ? a*K/(P-v) : a*(P+v)/(r*r-2.*M*r+a*a); }
 void main(){
   vec2 uv=(gl_FragCoord.xy-.5*uRes)/uRes.y;
-  float ci=cos(uInc), si=sin(uInc);
-  M=.5*uK;
-  vec3 x=DIST*vec3(ci,0.,si);
-  vec3 fw=vec3(-ci,0.,-si), rt=vec3(0.,1.,0.), up=vec3(-si,0.,ci);
-  vec3 dir=normalize(fw+(uv.x*rt+uv.y*up)*2.*TH);
-  // start moving along dir with energy 1 and H = 0
+  M=.5*uK; PT=-1.;
   float a=uA, a2=a*a;
-  float r=kerrR(x); float r2=r*r; float fk=2.*M*r2*r/(r2*r2+a2*x.z*x.z);
-  vec3 l=vec3((r*x.x+a*x.y)/(r2+a2),(r*x.y-a*x.x)/(r2+a2),x.z/r);
-  float ld=dot(l,dir);
-  float mu=1./sqrt(1.-fk*(1.-ld*ld));
-  vec3 p=mu*dir+(fk*(1.+mu*ld)/(1.-fk))*l;
-  vec3 col=vec3(0.); int n=0; bool ended=false; float rr=r;
+  vec3 x, p;
+  if(uDive>.5){
+    // Cooper's dive: the camera falls freely. uU is his 4-velocity and uER, uEU, uEF his right, up and forward
+    // directions, all lowered, as (t, x, y, z), in the real hole's Kerr-Schild coordinates (spin uA). Light reaching
+    // him from direction d has p = E(u - d); tracing it back in time follows q = d - u with the same equations.
+    x=uCam;
+    vec3 d=normalize(vec3(uv*2.*uFov,1.));
+    vec4 q=d.x*uER+d.y*uEU+d.z*uEF-uU;
+    PT=q.x; p=q.yzw;
+  } else {
+    float ci=cos(uInc), si=sin(uInc);
+    x=DIST*vec3(ci,0.,si);
+    vec3 fw=vec3(-ci,0.,-si), rt=vec3(0.,1.,0.), up=vec3(-si,0.,ci);
+    vec3 dir=normalize(fw+(uv.x*rt+uv.y*up)*2.*TH);
+    // start moving along dir with energy 1 and H = 0
+    float r=kerrR(x); float r2=r*r; float fk=2.*M*r2*r/(r2*r2+a2*x.z*x.z);
+    vec3 l=vec3((r*x.x+a*x.y)/(r2+a2),(r*x.y-a*x.x)/(r2+a2),x.z/r);
+    float ld=dot(l,dir);
+    float mu=1./sqrt(1.-fk*(1.-ld*ld));
+    p=mu*dir+(fk*(1.+mu*ld)/(1.-fk))*l;
+  }
+  vec3 col=vec3(0.); int n=0; bool ended=false; float rr=kerrR(x);
+  // Cooper's view, for the shortcut below: the photon's energy E, angular momentum L and Carter constant Q
+  float cE=-PT, cL=x.x*p.y-x.y*p.x, cQ=0.; bool tested=uDive<.5;
+  { float r0=rr, ct=x.z/r0, st=sqrt(max(1.-ct*ct,1e-8)); float pth=(ct/st)*(x.x*p.x+x.y*p.y)-r0*st*p.z;
+    cQ=pth*pth+ct*ct*(cL*cL/(st*st)-a2*cE*cE); }
+  float cK=(cL-a*cE)*(cL-a*cE)+cQ;
   for(int i=0;i<560;i++){
     float h=clamp(min(mix(STEPK,STEPF,smoothstep(STEPR0,STEPR1,rr))*rr,.6*(rr-uRp)+.004),.004,3.);
     vec3 k1x,k1p,k2x,k2p,k3x,k3p,k4x,k4p;
     deriv(x,p,k1x,k1p);
+    // Cooper's view traces light back in time. Near the horizon its coordinates race ahead of the step size,
+    // so shorten the step to keep each one small in space
+    if(uDive>.5) h/=max(1.,length(k1x));
     deriv(x+.5*h*k1x,p+.5*h*k1p,k2x,k2p);
     deriv(x+.5*h*k2x,p+.5*h*k2p,k3x,k3p);
     deriv(x+h*k3x,p+h*k3p,k4x,k4p);
@@ -1656,7 +1745,49 @@ void main(){
       if(rh>uRin && rh<ROUT){ col=shade(hit,rh,n,P.y>0.,mix(x,xn,t),mix(p,pn,t)); ended=true; break; }
     }
     float rn=kerrR(xn);
-    if(rn<uRp+.004){ ended=true; break; }
+    if(rn<uRp+.004 && rn<rr){ ended=true; break; }   // falling in (a camera just above the horizon can still look out)
+    // Cooper's view, near the horizon: light lingers there, circling many times, and stepping along it costs
+    // hundreds of steps. Instead, once (the first time the ray heads inwards within 1.5, or comes within 0.1 of the horizon),
+    // solve its motion exactly. The Kerr metric keeps E, L and Q, so in "Mino time" the height above the equator
+    // and the radius move independently: (d cos(theta))^2 = U(cos(theta)), r'' = R'(r)/2. Find when the ray next
+    // crosses the equator, then where it is at that moment: at the horizon (dark), on the disk (shade it there), or
+    // farther out than 2 (carry on tracing).
+    if(!tested && (rn<uRp+.1 || (rn<rr && rn<1.5))){
+      tested=true;
+      vec3 vx, vp; deriv(xn,pn,vx,vp);
+      float r3=rn*rn*rn, Dn=rn*rn*rn*rn+a2*xn.z*xn.z;
+      float drl=dot(vec3(xn.x*r3/Dn, xn.y*r3/Dn, xn.z*rn*(rn*rn+a2)/Dn), vx);      // dr/dlambda
+      float cu=xn.z/rn, du=(vx.z-cu*drl)/rn;
+      if(cQ>0.){
+        float A=a2*cE*cE, B=cQ+cL*cL-A, K=.5*(B+sqrt(B*B+4.*A*cQ)), wt=cQ/K;
+        float psi0=asin(min(1.,abs(cu)/sqrt(wt))), F0=0., F1=0., G0=0., G1=0.;
+        for(int k=0;k<16;k++){ float sk=(float(k)+.5)/16.; float s0=sin(psi0*sk), s1=sin(1.5707963*sk);
+          float i0=inversesqrt(A*wt*s0*s0+K), i1=inversesqrt(A*wt*s1*s1+K);
+          F0+=i0; F1+=i1; G0+=cL*i0/(1.-wt*s0*s0); G1+=cL*i1/(1.-wt*s1*s1); }
+        F0*=psi0/16.; F1*=1.5707963/16.; G0*=psi0/16.; G1*=1.5707963/16.;
+        bool toward=cu*du<0.;
+        float tt=toward ? F0 : 2.*F1-F0;                                          // Mino time to the equator
+        float phi=atan(xn.y,xn.x)-atan(a,rn)+(toward ? G0 : 2.*G1-G0)-a*cE*tt;  // its angle: the polar part
+        int NK=int(clamp(ceil(tt/.02),16.,256.)); float hm=tt/float(NK);
+        float r=rn, v=(rn*rn+a2*cu*cu)*drl; int fate=0;                         // 0 disk, 1 horizon, 2 carry on
+        for(int k=0;k<256;k++){
+          if(k>=NK) break;
+          float b1=minoAcc(r,cE,cL,cK,a), r2_=r+.5*hm*v, v2=v+.5*hm*b1, b2=minoAcc(r2_,cE,cL,cK,a), r3_=r+.5*hm*v2, v3=v+.5*hm*b2,
+                b3=minoAcc(r3_,cE,cL,cK,a), r4_=r+hm*v3, v4=v+hm*b3, b4=minoAcc(r4_,cE,cL,cK,a);
+          phi+=hm/6.*(minoPhi(r,v,cE,cL,cK,a)+2.*minoPhi(r2_,v2,cE,cL,cK,a)+2.*minoPhi(r3_,v3,cE,cL,cK,a)+minoPhi(r4_,v4,cE,cL,cK,a));
+          r+=hm/6.*(v+2.*v2+2.*v3+v4); v+=hm/6.*(b1+2.*b2+2.*b3+b4);
+          if(r<uRp+1e-6){ fate=1; break; }
+          if(r>2.){ fate=2; break; }
+        }
+        if(fate==1){ ended=true; break; }
+        if(fate==0){
+          if(r>uRin && r<ROUT){ float ph=-(phi+atan(a,r));                       // the scene's angle runs the other way
+            col=shade(vec3(cos(ph),0.,sin(ph))*sqrt(r*r+a2),r,n+1,cu>0.,xn,pn); }
+          ended=true; break;
+        }
+      }
+    }
+    if(uDive>.5 && dot(pn,pn)>1e6){ ended=true; break; }                    // safety: no light comes back from here
     if(rn>DIST+3. && dot(xn,xn-x)>0.){ col=stars(sdir); ended=true; break; }
     x=xn; p=pn; rr=rn;
   }
@@ -1665,22 +1796,25 @@ void main(){
 }`;
   const VS = 'attribute vec2 p; void main(){ gl_Position=vec4(p,0.,1.); }';
 
-  function initGL() {
-    if (!gl) return false;
-    const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
-      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { console.error(gl.getShaderInfoLog(s)); return null; } return s; };
-    const vs = sh(gl.VERTEX_SHADER, VS), fs = sh(gl.FRAGMENT_SHADER, FS);
+  const UNIS = ['uRes', 'uInc', 'uK', 'uTime', 'uMode', 'uDop', 'uShip', 'uShipN', 'uA', 'uRin', 'uRp',
+    'uDive', 'uCam', 'uU', 'uER', 'uEU', 'uEF', 'uFov'];
+  // compiles the ray tracer for a WebGL context and fills `into` with its uniform locations
+  function initGL(g, into) {
+    if (!g) return false;
+    const sh = (type, src) => { const s = g.createShader(type); g.shaderSource(s, src); g.compileShader(s);
+      if (!g.getShaderParameter(s, g.COMPILE_STATUS)) { console.error(g.getShaderInfoLog(s)); return null; } return s; };
+    const vs = sh(g.VERTEX_SHADER, VS), fs = sh(g.FRAGMENT_SHADER, FS);
     if (!vs || !fs) return false;
-    prog = gl.createProgram(); gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog);
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { console.error(gl.getProgramInfoLog(prog)); return false; }
-    gl.useProgram(prog);
-    const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-    const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    ['uRes', 'uInc', 'uK', 'uTime', 'uMode', 'uDop', 'uShip', 'uShipN', 'uA', 'uRin', 'uRp'].forEach(n => uni[n] = gl.getUniformLocation(prog, n));
+    const prog = g.createProgram(); g.attachShader(prog, vs); g.attachShader(prog, fs); g.linkProgram(prog);
+    if (!g.getProgramParameter(prog, g.LINK_STATUS)) { console.error(g.getProgramInfoLog(prog)); return false; }
+    g.useProgram(prog);
+    const buf = g.createBuffer(); g.bindBuffer(g.ARRAY_BUFFER, buf);
+    g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), g.STATIC_DRAW);
+    const loc = g.getAttribLocation(prog, 'p'); g.enableVertexAttribArray(loc); g.vertexAttribPointer(loc, 2, g.FLOAT, false, 0, 0);
+    UNIS.forEach(n => into[n] = g.getUniformLocation(prog, n));
     return true;
   }
-  const glOK = initGL();
+  const glOK = initGL(gl, uni);
   if (!glOK) {
     const d = document.createElement('div'); d.className = 'glerr';
     d.textContent = 'This browser could not start WebGL, so the ray-traced picture is unavailable. The side view on the right still works.';
@@ -2812,13 +2946,201 @@ void main(){
   $('legNext').addEventListener('click', () => legStep(1));
   showLeg(0);
 
+  /* ---------------- Cooper's dive into Gargantua ---------------- */
+  // Cooper falls freely from 10 horizon radii, 15 degrees above the disk, as if dropped from rest far away with no
+  // sideways motion (energy 1, angular momentum 0). Around a spinning hole such a fall keeps a fixed angle above the
+  // disk, so he never meets it. His path is worked out once, in the ray tracer's Kerr-Schild coordinates, with the
+  // same Hamilton's equations the shader uses for light (p_t = -1, and g^uv p_u p_v = -1 for a body with mass).
+  // The real hole spins at Kip Thorne's Gargantua spin; as the integrator sees it, a = -spin (see the main view).
+  const dive = (() => {
+    const M = SM, a = -GARGANTUA_SPIN * SM, a2 = a * a;
+    const rp = horizonR(GARGANTUA_SPIN), R0 = 10, TH0 = (90 - 15) * Math.PI / 180, R_E = 14, END = 1e-6;
+    const dot3 = (u, v) => u[0] * v[0] + u[1] * v[1] + u[2] * v[2];
+    function geo(x) {
+      const b = dot3(x, x) - a2, r = Math.sqrt(0.5 * (b + Math.sqrt(b * b + 4 * a2 * x[2] * x[2])));
+      const r2 = r * r, z = x[2], D = r2 * r2 + a2 * z * z, B = r2 + a2;
+      return { r, D, B, f: 2 * M * r2 * r / D, l: [(r * x[0] + a * x[1]) / B, (r * x[1] - a * x[0]) / B, z / r],
+        g: [x[0] * r2 * r / D, x[1] * r2 * r / D, z * r * B / D] };
+    }
+    function deriv(x, p, Pt) {
+      const { r, D, B, f, l, g } = geo(x), r2 = r * r, z = x[2], s = -Pt + dot3(l, p);
+      const w = x[0] * p[0] + x[1] * p[1], A = r * w + a * (x[1] * p[0] - x[0] * p[1]);
+      const dA = [r * p[0] - a * p[1] + w * g[0], r * p[1] + a * p[0] + w * g[1], w * g[2]];
+      const dq = [0, 1, 2].map(i => (dA[i] - (A / B) * 2 * r * g[i]) / B + (i === 2 ? p[2] / r : 0) - (z * p[2] / r2) * g[i]);
+      const D2 = D * D, c1 = 2 * M * r2 * (3 * a2 * z * z - r2 * r2) / D2;
+      const df = [c1 * g[0], c1 * g[1], c1 * g[2] - 4 * M * a2 * z * r2 * r / D2];
+      return { dx: [0, 1, 2].map(i => p[i] - f * s * l[i]), dp: [0, 1, 2].map(i => 0.5 * s * s * df[i] + f * s * dq[i]), dt: -Pt + f * s };
+    }
+    const at = r => [r * Math.sin(TH0), a * Math.sin(TH0), r * Math.cos(TH0)];
+    // start: u_t = -1 and u_i along grad r (no sideways motion), the root that falls inwards
+    let x = at(R0), p = null;
+    { const { f, l, g } = geo(x), G2 = dot3(g, g), L = dot3(l, g), A = G2 - f * L * L, B = -2 * f * L, q = Math.sqrt(B * B + 4 * A * f);
+      for (const al of [(-B + q) / (2 * A), (-B - q) / (2 * A)]) { const pp = g.map(c => al * c); if (dot3(deriv(x, pp, -1).dx, g) < 0) p = pp; } }
+    // March down to just above the horizon. U is the far-away time at which light from each moment arrives:
+    // t - r*, with t the Kerr-Schild time and dr*/dr = (r^2 + a^2 + 2Mr)/Delta for light climbing straight out.
+    const F1 = r => (r * r + a2 + 2 * M * r) / (r * r - 2 * M * r + a2);
+    const R = [], T = [], X = [], P = [], Uf = [];
+    let tau = 0, u = 0, r = geo(x).r;
+    const keep = () => { R.push(r); T.push(tau); X.push(x); P.push(p); Uf.push(u); };
+    keep();
+    const add = (v, d, h) => v.map((c, j) => c + h * d[j]);
+    while (r > rp + END) {
+      const h = Math.min(0.02, 0.05 * (r - rp));
+      const k1 = deriv(x, p, -1), k2 = deriv(add(x, k1.dx, h / 2), add(p, k1.dp, h / 2), -1);
+      const k3 = deriv(add(x, k2.dx, h / 2), add(p, k2.dp, h / 2), -1), k4 = deriv(add(x, k3.dx, h), add(p, k3.dp, h), -1);
+      const xn = x.map((c, j) => c + h / 6 * (k1.dx[j] + 2 * k2.dx[j] + 2 * k3.dx[j] + k4.dx[j]));
+      const pn = p.map((c, j) => c + h / 6 * (k1.dp[j] + 2 * k2.dp[j] + 2 * k3.dp[j] + k4.dp[j]));
+      const dt = h / 6 * (k1.dt + 2 * k2.dt + 2 * k3.dt + k4.dt), rn = geo(xn).r;
+      u += dt - 0.5 * (F1(r) + F1(rn)) * (rn - r);
+      x = xn; p = pn; r = rn; tau += h; keep();
+    }
+    // the Endurance waits farther out on the same line, holding still; its clock runs at sqrt(-g_tt) of a far one's
+    const rateE = Math.sqrt(1 - 2 * M * R_E / (R_E * R_E + a2 * Math.cos(TH0) ** 2));
+    const N = R.length - 1;
+    // progress s in [0, 1] -> a point on the path; the last stretch is slowed down so the approach can be watched
+    function sample(s) {
+      const target = Math.max(rp + END, rp + (R[0] - rp) * Math.pow(1 - s, 1.5));
+      let lo = 0, hi = N;
+      while (hi - lo > 1) { const m = (lo + hi) >> 1; if (R[m] >= target) lo = m; else hi = m; }
+      const w = R[lo] === R[hi] ? 0 : (R[lo] - target) / (R[lo] - R[hi]), mix = (A, B) => A.map((c, j) => c + w * (B[j] - c));
+      const zf = (Uf[hi] - Uf[lo]) / Math.max(1e-12, T[hi] - T[lo]) * rateE;   // 1 + z, as the Endurance sees it
+      return { x: mix(X[lo], X[hi]), p: mix(P[lo], P[hi]), r: R[lo] + w * (R[hi] - R[lo]), tau: T[lo] + w * (T[hi] - T[lo]),
+        u: (Uf[lo] + w * (Uf[hi] - Uf[lo])) * rateE, z1: zf };
+    }
+    const z0 = sample(0).z1;
+    // Cooper's frame: 4-velocity, then forward (towards the hole, or away), up (the spin axis) and right, made
+    // orthonormal with the metric; all returned lowered, as (t, x, y, z) for the shader
+    function frame(x, pl, back) {
+      const { f, l } = geo(x), k = [1, ...l], kU = [-1, ...l];
+      const G = (i, j) => (i === j ? (i ? 1 : -1) : 0) + f * k[i] * k[j];
+      const Gi = (i, j) => (i === j ? (i ? 1 : -1) : 0) - f * kU[i] * kU[j];
+      const uL = [-1, ...pl], uU = [0, 1, 2, 3].map(i => uL.reduce((s, c, j) => s + Gi(i, j) * c, 0));
+      const dot = (v, w) => { let s = 0; for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) s += G(i, j) * v[i] * w[j]; return s; };
+      const gs = (v, basis) => {
+        let w = v.slice();
+        for (const e of basis) { const c = dot(w, e) / dot(e, e); w = w.map((q, i) => q - c * e[i]); }
+        const n = Math.sqrt(Math.abs(dot(w, w))); return w.map(q => q / n);
+      };
+      const xl = Math.hypot(...x), sg = back ? -1 : 1;
+      const fw = x.map(c => -sg * c / xl), up = [0, 0, 1], rt = [fw[1] * up[2] - fw[2] * up[1], fw[2] * up[0] - fw[0] * up[2], fw[0] * up[1] - fw[1] * up[0]];
+      const eF = gs([0, ...fw], [uU]), eU = gs([0, ...up], [uU, eF]), eR = gs([0, ...rt], [uU, eF, eU]);
+      const low = v => [0, 1, 2, 3].map(i => v.reduce((s, c, j) => s + G(i, j) * c, 0));
+      return { uL, eF: low(eF), eU: low(eU), eR: low(eR) };
+    }
+    // the speed at which he passes an observer hovering there (one carried round by the spin): v = sqrt(1 - alpha^2)
+    function speed(r) {
+      const D = r * r - 2 * M * r + a2, S = r * r + a2 * Math.cos(TH0) ** 2, A = (r * r + a2) ** 2 - a2 * D * Math.sin(TH0) ** 2;
+      return Math.sqrt(Math.max(0, 1 - D * S / A));
+    }
+    const xE = at(R_E);
+    return { a, rp, sample, frame, speed, z0, ship: [xE[0], xE[2], -xE[1]], tauEnd: T[N] };
+  })();
+  const diveEls = { wrap: $('diveWrap'), cv: $('diveGl'), end: $('diveEnd'), play: $('divePlay'), back: $('diveBack'), s: $('diveS') };
+  const dv = { s: 0, playing: false, back: false, gl: null, uni: {}, lastKey: '' };
+  const DIVE_SECS = 30;   // screen seconds for the whole fall
+  const syncDiveBtns = () => {
+    setBtn(diveEls.play, dv.playing ? 'pause' : dv.s >= 1 ? 'reset' : 'play', dv.playing ? 'Pause' : dv.s >= 1 ? 'Fall again' : dv.s > 0 ? 'Keep falling' : 'Start the fall');
+    setBtn(diveEls.back, 'back', dv.back ? 'Look ahead' : 'Look back');
+    diveEls.back.setAttribute('aria-pressed', String(dv.back));
+    $('diveLook').textContent = dv.back ? 'looking back, towards the Endurance' : 'looking ahead, at Gargantua';
+  };
+  diveEls.play.addEventListener('click', () => {
+    if (dv.s >= 1) dv.s = 0;
+    dv.playing = !dv.playing; syncDiveBtns();
+  });
+  diveEls.back.addEventListener('click', () => { dv.back = !dv.back; syncDiveBtns(); });
+  diveEls.s.addEventListener('input', () => { dv.s = +diveEls.s.value / 1000; dv.playing = false; syncDiveBtns(); });
+  syncDiveBtns();
+  if (viewWatch) [diveEls.wrap, diveEls.end].forEach(el => viewWatch.observe(el));
+  // colour of a white-hot source (6,500 K) seen with its light stretched by 1 + z: a black body at 6,500 K / (1 + z)
+  function bodyRGB(T) {
+    const t = T / 100, cl = v => Math.max(0, Math.min(255, v));
+    const r = t <= 66 ? 255 : cl(329.7 * Math.pow(t - 60, -0.1332));
+    const g = t <= 66 ? cl(99.47 * Math.log(Math.max(t, 1)) - 161.12) : cl(288.12 * Math.pow(t - 60, -0.0755));
+    const b = t >= 66 ? 255 : t <= 19 ? 0 : cl(138.52 * Math.log(t - 10) - 305.04);
+    return [r, g, b];
+  }
+  const endStars = Array.from({ length: 90 }, (_, i) => [((i * 7919) % 997) / 997, ((i * 104729) % 991) / 991, 0.3 + ((i * 31) % 7) / 10]);
+  function drawDiveEnd(st, crossed) {
+    const cv = diveEls.end, g = cv.getContext('2d'), W = cv.width, H = cv.height;
+    if (!W) return;
+    g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#000'; g.fillRect(0, 0, W, H);
+    for (const [sx, sy, sb] of endStars) { g.fillStyle = `rgba(210,220,255,${0.35 * sb})`; g.fillRect(sx * W, sy * H, 1.2, 1.2); }
+    const bright = crossed ? 0 : Math.min(1, Math.pow(dive.z0 / st.z1, 4));
+    const T = 6500 / st.z1, [cr, cg, cb] = bodyRGB(T);
+    const dpr = W / cv.clientWidth, cx = W / 2, cy = H / 2;
+    // the glow: its size and strength follow the brightness; below about 1% it has faded from view
+    const vis = Math.min(1, bright * 1.15), rad = (10 + 34 * Math.pow(vis, 0.35)) * dpr;
+    const grd = g.createRadialGradient(cx, cy, 0, cx, cy, rad);
+    grd.addColorStop(0, `rgba(${cr},${cg},${cb},${0.95 * Math.pow(vis, 0.5)})`);
+    grd.addColorStop(0.25, `rgba(${cr},${cg},${cb},${0.45 * Math.pow(vis, 0.5)})`);
+    grd.addColorStop(1, `rgba(${cr},${cg},${cb},0)`);
+    g.fillStyle = grd; g.beginPath(); g.arc(cx, cy, rad, 0, Math.PI * 2); g.fill();
+    // the Ranger: a small delta wing, lit only by its own light
+    g.save(); g.translate(cx, cy); g.scale(dpr, dpr);
+    g.beginPath(); g.moveTo(0, -7); g.lineTo(9, 6); g.lineTo(0, 3); g.lineTo(-9, 6); g.closePath();
+    g.fillStyle = `rgba(${Math.round(cr * 0.35 + 60)},${Math.round(cg * 0.35 + 60)},${Math.round(cb * 0.35 + 60)},${0.15 + 0.85 * Math.pow(vis, 0.5)})`; g.fill();
+    g.restore();
+    g.font = `500 ${11 * dpr}px ${getComputedStyle(document.body).getPropertyValue('--mono') || 'monospace'}`;
+    g.fillStyle = 'rgba(231,233,240,0.75)'; g.textAlign = 'center';
+    g.fillText(crossed ? 'never seen to cross: frozen and faded' : vis < 0.01 ? 'too faint to see: only infrared and radio' : 'the Ranger, seen from the Endurance', cx, H - 12 * dpr);
+  }
+  function setTxt(id, t) { const el = $(id); if (el.textContent !== t) el.textContent = t; }
+  function diveTick(dt) {
+    const visible = isOn(diveEls.wrap), sideOn = isOn(diveEls.end);
+    if (dv.playing) {
+      dv.s = Math.min(1, dv.s + dt / DIVE_SECS);
+      if (dv.s >= 1) { dv.playing = false; syncDiveBtns(); }
+      diveEls.s.value = Math.round(dv.s * 1000);
+    }
+    if (!visible && !sideOn) return;
+    const st = dive.sample(dv.s), crossed = dv.s >= 1, rs = SCALES.gargantua.rs, TU = rs / C;
+    if (visible) {
+      if (!dv.gl) {                           // compile the second ray tracer the first time it comes into view
+        const g = diveEls.cv.getContext('webgl', { antialias: false, preserveDrawingBuffer: false });
+        dv.gl = g && initGL(g, dv.uni) ? g : false;
+      }
+      if (dv.gl) {
+        const g = dv.gl, u = dv.uni, c = diveEls.cv, fr = dive.frame(st.x, st.p, dv.back);
+        g.viewport(0, 0, c.width, c.height);
+        g.uniform2f(u.uRes, c.width, c.height);
+        g.uniform1f(u.uK, 1); g.uniform1f(u.uTime, state.time); g.uniform1f(u.uMode, 0); g.uniform1f(u.uDop, 0); g.uniform1f(u.uInc, 0);
+        g.uniform1f(u.uA, dive.a); g.uniform1f(u.uRin, iscoR(GARGANTUA_SPIN)); g.uniform1f(u.uRp, dive.rp);
+        g.uniform1f(u.uDive, 1); g.uniform1f(u.uFov, 0.42);
+        g.uniform3f(u.uCam, st.x[0], st.x[1], st.x[2]);
+        g.uniform4f(u.uU, ...fr.uL); g.uniform4f(u.uER, ...fr.eR); g.uniform4f(u.uEU, ...fr.eU); g.uniform4f(u.uEF, ...fr.eF);
+        const sp = dive.ship, sl = Math.hypot(...sp);
+        g.uniform3f(u.uShip, ...sp); g.uniform3f(u.uShipN, sp[0] / sl, sp[1] / sl, sp[2] / sl);
+        g.drawArrays(g.TRIANGLES, 0, 3);
+      }
+    }
+    if (sideOn) drawDiveEnd(st, crossed);
+    // readouts
+    const h = (st.r - dive.rp) * rs, v = dive.speed(st.r);
+    setTxt('dvH', crossed ? '0: crossing it' : fmtLen(h));
+    setTxt('dvV', v > 0.999999 ? 'over 99.9999% of light speed' : v > 0.99 ? `${(v * 100).toFixed(Math.min(4, Math.max(1, Math.ceil(-Math.log10(1 - v)) - 1)))}% of light speed` : `${Math.round(v * 100)}% of light speed`);
+    setTxt('dvT', fmtWords(Math.max(0, st.tau * TU)));
+    setTxt('dvU', crossed ? 'never' : fmtWords(Math.max(0, st.u * TU)));
+    $('dvU').classList.toggle('end', crossed);
+    setTxt('dvZ', crossed ? 'without limit' : st.z1 < 10 ? `${st.z1.toFixed(2)}×` : `${fmtNum(st.z1 < 1e4 ? Math.round(st.z1) : +st.z1.toPrecision(2))}×`);
+    const b = crossed ? 0 : Math.pow(dive.z0 / st.z1, 4) * 100;
+    setTxt('dvB', crossed ? 'none' : b >= 1 ? `${Math.round(b)}%` : b >= 1e-3 ? `${+b.toPrecision(2)}%` : 'less than a thousandth of 1%');
+    const above = st.r - dive.rp;
+    setTxt('diveCap', dv.s === 0 ? 'Cooper leaves the Endurance and falls towards Gargantua, with no engines running. Press Start the fall.'
+      : crossed ? 'Cooper crosses the event horizon and notices nothing special. From here, no light he sends can ever get out, so the Endurance never sees him cross.'
+      : above > 3 ? 'Falling freely, Cooper feels no weight at all: the Ranger and everything in it fall together.'
+      : above > 0.3 ? 'Gargantua fills more and more of the view. The disk’s light bends over and under it.'
+      : above > 0.003 ? 'Cooper is now passing anything hovering here at almost light speed. To the Endurance, his light comes out stretched redder and dimmer.'
+      : 'Almost at the horizon. Light from here takes days, then years, to climb out, so the Endurance sees the Ranger slow, freeze and fade.');
+  }
+
   /* ---------------- sizing + loop ---------------- */
   function resize() {
     const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    for (const c of [$('gl'), side, labelsCv, tmap]) {
+    for (const c of [$('gl'), side, labelsCv, tmap, $('diveGl'), $('diveEnd')]) {
       // the ray tracer costs per pixel: keep its backing store under ~1.6 million pixels
       const budget = 1.6e6;   // full quality everywhere, tablets included
-      const k = c.id === 'gl' ? Math.min(dpr, Math.sqrt(budget / Math.max(1, c.clientWidth * c.clientHeight))) : dpr;
+      const k = c.id === 'gl' || c.id === 'diveGl' ? Math.min(dpr, Math.sqrt(budget / Math.max(1, c.clientWidth * c.clientHeight))) : dpr;
       const w = Math.round(c.clientWidth * k), h = Math.round(c.clientHeight * k);
       if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
     }
@@ -2826,6 +3148,8 @@ void main(){
   new ResizeObserver(resize).observe(side);
   new ResizeObserver(resize).observe(tmap);
   new ResizeObserver(resize).observe($('gl'));
+  new ResizeObserver(resize).observe($('diveGl'));
+  new ResizeObserver(resize).observe($('diveEnd'));
   resize();
 
   let last = performance.now();
@@ -2856,6 +3180,7 @@ void main(){
       gl.uniform1f(uni.uA, state.spin * SM * state.k);
       gl.uniform1f(uni.uRin, diskIn());
       gl.uniform1f(uni.uRp, horizonR(state.spin));
+      gl.uniform1f(uni.uDive, 0);
       const sh = shipPose();
       gl.uniform3f(uni.uShip, sh.p[0], sh.p[1], sh.p[2]); gl.uniform3f(uni.uShipN, sh.n[0], sh.n[1], sh.n[2]);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -2866,6 +3191,7 @@ void main(){
     syncMiller();
     if (isOn(side)) drawSide();
     if (isOn(tmap)) drawTimeMap();
+    diveTick(dt);
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
