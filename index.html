@@ -1784,7 +1784,6 @@ void main(){
       if(rh>uRin && rh<ROUT){ gE=-normalize(PN-P); gPath+=t*sl; col=shade(hit,rh,n,P.y>0.,mix(x,xn,t),mix(p,pn,t)); ended=true; break; }
     }
     float rn=kerrR(xn);
-    if(rn<uRp+.004 && rn<rr){ ended=true; break; }   // falling in (a camera just above the horizon can still look out)
     // Cooper's view, near the horizon: light lingers there, circling many times, and stepping along it costs
     // hundreds of steps. Instead, once (the first time the ray heads inwards within 1.5, or comes within 0.1 of the horizon),
     // solve its motion exactly. The Kerr metric keeps E, L and Q, so in "Mino time" the height above the equator
@@ -1797,7 +1796,9 @@ void main(){
       float r3=rn*rn*rn, Dn=rn*rn*rn*rn+a2*xn.z*xn.z;
       float drl=dot(vec3(xn.x*r3/Dn, xn.y*r3/Dn, xn.z*rn*(rn*rn+a2)/Dn), vx);      // dr/dlambda
       float cu=xn.z/rn, du=(vx.z-cu*drl)/rn;
-      if(cQ>0.){
+      // with Q <= 0 the ray never reaches the equator: only ask whether it ends at the horizon
+      bool cross=cQ>0.; float tt=5.12, phi=0.;
+      if(cross){
         float A=a2*cE*cE, B=cQ+cL*cL-A, K=.5*(B+sqrt(B*B+4.*A*cQ)), wt=cQ/K;
         float psi0=asin(min(1.,abs(cu)/sqrt(wt))), F0=0., F1=0., G0=0., G1=0.;
         for(int k=0;k<16;k++){ float sk=(float(k)+.5)/16.; float s0=sin(psi0*sk), s1=sin(1.5707963*sk);
@@ -1805,8 +1806,10 @@ void main(){
           F0+=i0; F1+=i1; G0+=cL*i0/(1.-wt*s0*s0); G1+=cL*i1/(1.-wt*s1*s1); }
         F0*=psi0/16.; F1*=1.5707963/16.; G0*=psi0/16.; G1*=1.5707963/16.;
         bool toward=cu*du<0.;
-        float tt=toward ? F0 : 2.*F1-F0;                                          // Mino time to the equator
-        float phi=atan(xn.y,xn.x)-atan(a,rn)+(toward ? G0 : 2.*G1-G0)-a*cE*tt;  // its angle: the polar part
+        tt=toward ? F0 : 2.*F1-F0;                                                // Mino time to the equator
+        phi=atan(xn.y,xn.x)-atan(a,rn)+(toward ? G0 : 2.*G1-G0)-a*cE*tt;        // its angle: the polar part
+      }
+      {
         int NK=int(clamp(ceil(tt/.02),16.,256.)); float hm=tt/float(NK);
         float r=rn, v=(rn*rn+a2*cu*cu)*drl; int fate=0;                         // 0 disk, 1 horizon, 2 carry on
         for(int k=0;k<256;k++){
@@ -1818,6 +1821,7 @@ void main(){
           if(r<uRp+1e-6){ fate=1; break; }
           if(r>2.){ fate=2; break; }
         }
+        if(fate==0 && !cross) fate=2;
         if(fate==1){ ended=true; break; }
         if(fate==0){
           if(r>uRin && r<ROUT){ float ph=-(phi+atan(a,r));                       // the scene's angle runs the other way
@@ -1832,6 +1836,10 @@ void main(){
       }
     }
     if(uDive>.5 && dot(pn,pn)>1e6){ ended=true; break; }                    // safety: no light comes back from here
+    // falling in. For Cooper's view the exact test above decides this first: from a camera at the horizon, light
+    // that starts by heading in can still have come from the disk
+    if(rn<uRp+.004 && rn<rr){ ended=true; break; }   // falling in (a camera just above the horizon can still look out)
+
     if(rn>DIST+3. && dot(xn,xn-x)>0.){ col=stars(sdir); ended=true; break; }
     x=xn; p=pn; rr=rn; gPath+=sl;
   }
