@@ -282,6 +282,9 @@ button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-v
 
 .options { background: var(--panel); border: 1px solid var(--line); border-radius: var(--sq-panel); corner-shape: squircle; padding: 0 18px; }
 .options summary { cursor: pointer; padding: 14px 0; font-weight: 500; font-size: 14px; }
+.options h3 { margin: 0; padding: 16px 0 10px; font-family: var(--display); font-weight: 500; font-size: 16px; }
+.try-next { margin: 0 0 6px; font-size: 14px; color: var(--muted); }
+.options a { color: var(--accent); }
 .opt-groups { display: flex; flex-wrap: wrap; gap: 8px 40px; padding-bottom: 14px; }
 .options fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 2px; min-width: 0; }
 .options legend { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 0 0 4px; }
@@ -639,9 +642,9 @@ select { -webkit-appearance: none; appearance: none; padding-right: 38px; text-o
 .route + .chapter { padding-top: 6px; border-top: 0; }
 @media (max-width: 699px) { .onward { grid-template-columns: 1fr; } .onward .next { order: -1; } }
 
-/* the three collapsibles under the picture sit in one row */
-.extras { display: flex; flex-wrap: wrap; gap: 12px; align-items: start; }
-.extras > details { flex: 1 1 300px; min-width: 0; }
+/* the three panels under the picture sit in one row, all the same height */
+.extras { display: flex; flex-wrap: wrap; gap: 12px; align-items: stretch; }
+.extras > .options { flex: 1 1 300px; min-width: 0; }
 .extras .legend, .extras .try { padding-bottom: 16px; }
 
 /* slider tick marks; 9px each side lines them up with the thumb's travel */
@@ -780,8 +783,8 @@ select { -webkit-appearance: none; appearance: none; padding-right: 38px; text-o
     </section>
 
     <div class="extras">
-      <details class="options">
-        <summary>More options</summary>
+      <section class="options" aria-labelledby="optHead">
+        <h3 id="optHead">Options</h3>
         <div class="opt-groups">
         <fieldset>
           <legend>Show on the pictures</legend>
@@ -794,9 +797,9 @@ select { -webkit-appearance: none; appearance: none; padding-right: 38px; text-o
           <label><input type="checkbox" id="dop"> Doppler brightening: the side coming towards you glows brighter</label>
         </fieldset>
       </div>
-    </details>
-      <details class="options">
-        <summary>Key to the light paths</summary>
+      </section>
+      <section class="options" aria-labelledby="keyHead">
+        <h3 id="keyHead">Key to the light paths</h3>
         <ul class="legend">
           <li><i style="background:var(--direct)"></i><span><b>Direct.</b> Near side of the disk, almost a straight line to you.</span></li>
           <li><i style="background:var(--over)"></i><span><b>Bent over the top.</b> Far side of the disk, top surface. This is the arch above the hole.</span></li>
@@ -804,11 +807,10 @@ select { -webkit-appearance: none; appearance: none; padding-right: 38px; text-o
           <li><i style="background:var(--ring)"></i><span><b>Wrapped around.</b> Light that circled the hole before escaping: the thin photon ring.</span></li>
           <li><i style="background:var(--fall)"></i><span><b>Falls in.</b> Look in these directions and nothing comes back. That is the black shadow. The grey dots are light sent that way, falling in.</span></li>
           <li><i style="background:transparent;border-top:1px dashed var(--fg);height:0"></i><span><b>Dashed circle.</b> The event horizon at its true size. Bending of light makes the black shadow around it about 2.6 times wider.</span></li>
-          <li><i style="background:var(--time)"></i><span><b>Time rings</b> (time map). How fast a clock hovering there ticks, compared with yours far away.</span></li>
         </ul>
-      </details>
-      <details class="options">
-        <summary>Things to try</summary>
+      </section>
+      <section class="options" aria-labelledby="tryHead">
+        <h3 id="tryHead">Things to try</h3>
         <ol class="try">
           <li>Drag <b>gravity</b> to 0%, then slowly back up.</li>
           <li>Press <b>Sweep the angle</b>.</li>
@@ -816,12 +818,15 @@ select { -webkit-appearance: none; appearance: none; padding-right: 38px; text-o
           <li>Tick <b>Doppler brightening</b>.</li>
           <li>Drag <b>spin</b> down to none at a low angle: the shadow rounds out and the disk&#8217;s inner edge moves away from the hole.</li>
           <li>Pick <b>Sagittarius A*</b> or <b>M87*</b> as the black hole to see a real one at its own spin and size.</li>
-          <li>Drag the <b>Endurance</b> on the time map towards the hole, and watch the map zoom in.</li>
-            <li>Lower the <b>spin</b> and watch Miller&#8217;s planet get pushed out, and its clock speed up.</li>
-          <li>Press <b>Play the Miller&#8217;s planet scene</b>.</li>
-          <li>Pick <b>a black hole of 10 Suns</b> and look at the forces on the Endurance in chapter 2.</li>
         </ol>
-      </details>
+        <p class="try-next">Then, on the <a href="#millers-planet">Time page</a> (your settings come with you):</p>
+        <ol class="try" start="7">
+          <li>Drag the <b>Endurance</b> on the time map towards the hole, and watch the map zoom in.</li>
+          <li>Lower the <b>spin</b> and watch Miller&#8217;s planet get pushed out, and its clock speed up.</li>
+          <li>Press <b>Play the Miller&#8217;s planet scene</b>.</li>
+          <li>Pick <b>a black hole of 10 Suns</b> and look at the forces on the Endurance.</li>
+        </ol>
+      </section>
     </div>
   </section>
 
