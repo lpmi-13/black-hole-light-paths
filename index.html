@@ -98,7 +98,7 @@
   "keywords": "black hole simulator, Interstellar, Gargantua, Miller's planet, time dilation, gravitational lensing, accretion disk, general relativity, Schwarzschild black hole, photon sphere, event horizon, Kip Thorne, ray tracing"
 }
 </script>
-<link rel="stylesheet" href="assets/site.css?v=64915ad2f6">
+<link rel="stylesheet" href="assets/site.css?v=bbd3ac571a">
 <script>(function(){var m={"timeHead":"time/#timeHead","tmapUnits":"time/#tmapUnits","tmap":"time/#tmap","scale":"time/#scale","scaleInfo":"time/#scaleInfo","millerRate":"time/#millerRate","millerInfo":"time/#millerInfo","miller":"time/#miller","probeOut":"time/#probeOut","probeR":"time/#probeR","tickDisk":"time/#tickDisk","tickHorizon":"time/#tickHorizon","tickPhoton":"time/#tickPhoton","probeHint":"time/#probeHint","storyCap":"time/#storyCap","sFillShip":"time/#sFillShip","sTimeShip":"time/#sTimeShip","sFillPlanet":"time/#sFillPlanet","sTimePlanet":"time/#sTimePlanet","storySkip":"time/#storySkip","storyReplay":"time/#storyReplay","storyBack":"time/#storyBack","story":"time/#story","lapseOut":"time/#lapseOut","lapse":"time/#lapse","clockPause":"time/#clockPause","resetClocks":"time/#resetClocks","ledger":"time/#ledger","pauseHint":"time/#pauseHint","slWhere":"time/#slWhere","slTide":"time/#slTide","slTideV":"time/#slTideV","slTideDot":"time/#slTideDot","slHover":"time/#slHover","slHoverV":"time/#slHoverV","slHoverDot":"time/#slHoverDot","slOrbit":"time/#slOrbit","timeLive":"time/#timeLive","millers-planet":"time/","filmHead":"interstellar/#filmHead","why-spin":"interstellar/#why-spin","interstellar":"interstellar/","surviveHead":"trip/#surviveHead","lg1t":"trip/#lg1t","slingPath":"trip/#slingPath","leg1":"trip/#leg1","lg2t":"trip/#lg2t","dkBusy":"trip/#dkBusy","dkQuiet":"trip/#dkQuiet","thermoG":"trip/#thermoG","dkFront":"trip/#dkFront","dk2":"trip/#dk2","gasSpiral":"trip/#gasSpiral","divePath":"trip/#divePath","leg2":"trip/#leg2","lg3t":"trip/#lg3t","ar-r3":"trip/#ar-r3","ar-t3":"trip/#ar-t3","clipL":"trip/#clipL","clipR":"trip/#clipR","leg3":"trip/#leg3","lg4t":"trip/#lg4t","stairA":"trip/#stairA","orbitB":"trip/#orbitB","leg4":"trip/#leg4","gfHead":"trip/#gfHead","gf1t":"trip/#gf1t","sunG2":"trip/#sunG2","ar-g1":"trip/#ar-g1","ar-g2":"trip/#ar-g2","gf2t":"trip/#gf2t","sunBall":"trip/#sunBall","sunLane":"trip/#sunLane","bhHalf":"trip/#bhHalf","survive":"trip/","diveHead":"dive/#diveHead","diveLook":"dive/#diveLook","diveGl":"dive/#diveGl","diveDust":"dive/#diveDust","diveWrap":"dive/#diveWrap","dvH":"dive/#dvH","dvV":"dive/#dvV","dvT":"dive/#dvT","dvD":"dive/#dvD","diveEnd":"dive/#diveEnd","dvU":"dive/#dvU","dvZ":"dive/#dvZ","dvB":"dive/#dvB","diveCap":"dive/#diveCap","divePlay":"dive/#divePlay","diveBack":"dive/#diveBack","diveS":"dive/#diveS","diveTau":"dive/#diveTau","dive":"dive/#dive","dive-chapter":"dive/","mathsHead":"maths/#mathsHead","maths":"maths/"},h=decodeURIComponent(location.hash.slice(1));if(h&&m[h]!==undefined)location.replace(m[h]);})();</script>
 </head>
 <body>
@@ -127,7 +127,7 @@
     <div class="chead">
       <span class="ckicker">Chapter 1 · The picture</span>
       <h2 id="picHead">Why you can see the back of the disk</h2>
-      <p>The main picture traces light rays through the curved space around a black hole; the spin control below sets how fast it turns. The side view cuts the scene along the dashed line and shows the paths those rays take.</p>
+      <p>The main picture traces light rays through the curved space around a black hole; the spin control sets how fast it turns. The side view cuts the scene along the dashed line and shows the paths those rays take.</p>
     </div>
 
     <div class="stage">
@@ -137,50 +137,51 @@
         <figcaption>Every pixel is one light ray traced backwards from your eye until it hits the disk, falls into the hole, or escapes to the stars.</figcaption>
         <p class="ship-key"><svg viewBox="-14 -14 28 28" aria-hidden="true"><use href="#sym-endurance" x="-14" y="-14" width="28" height="28"/></svg><span><b>Endurance</b>, the ring in the disk. It is drawn far larger than its real size so you can see it; its light bends around the hole like everything else, so it rides over the top when it passes behind.</span></p>
       </figure>
-      <figure>
-        <div class="cap"><span class="eyebrow">Side view: the light paths</span><span class="readout" id="sideUnits">units: event-horizon radius</span></div>
-        <div class="view light-view"><canvas id="side" aria-label="Cross-section showing curved light paths from the disk to the observer"></canvas></div>
-        <ul class="mini-key" aria-label="Key to the light paths">
-          <li><i style="background:var(--direct)"></i>Direct</li>
-          <li><i style="background:var(--over)"></i>Over the top</li>
-          <li><i style="background:var(--under)"></i>Underneath</li>
-          <li><i style="background:var(--ring)"></i>Wrapped around</li>
-          <li><i style="background:var(--fall)"></i>Falls in</li>
-        </ul>
-        <figcaption>Glowing dots are photons travelling from the disk to you. Each ray lands at the same height in the main picture as it has on the dashed line. Grey dots with tails are light going the other way: aimed at the shadow, it falls in and never comes back. You are farther out than drawn, 34 horizon radii away, so the rays fade before they reach your eye.</figcaption>
-      </figure>
-    </div>
-
-    <section class="dock" aria-label="Main controls">
-      <div class="ctl hole-ctl">
-        <label for="hole">Black hole</label>
-        <select id="hole" class="hole-pick"></select>
-        <div class="preset" data-preset>
-          <span class="preset-state" aria-live="polite"></span>
-          <button type="button" class="restore" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.35-5.65"/><path d="M4 4.5V9h4.5"/></svg><span>Restore</span></button>
+      <div class="rail">
+        <figure>
+          <div class="cap"><span class="eyebrow">Side view: the light paths</span><span class="readout" id="sideUnits">units: event-horizon radius</span></div>
+          <div class="view light-view"><canvas id="side" aria-label="Cross-section showing curved light paths from the disk to the observer"></canvas></div>
+          <ul class="mini-key" aria-label="Key to the light paths">
+            <li><i style="background:var(--direct)"></i>Direct</li>
+            <li><i style="background:var(--over)"></i>Over the top</li>
+            <li><i style="background:var(--under)"></i>Underneath</li>
+            <li><i style="background:var(--ring)"></i>Wrapped around</li>
+            <li><i style="background:var(--fall)"></i>Falls in</li>
+          </ul>
+          <figcaption>Glowing dots are photons travelling from the disk to you. Each ray lands at the same height in the main picture as it has on the dashed line. Grey dots with tails are light going the other way: aimed at the shadow, it falls in and never comes back. You are farther out than drawn, 34 horizon radii away, so the rays fade before they reach your eye.</figcaption>
+        </figure>
+      <section class="dock" aria-label="Main controls">
+        <div class="ctl hole-ctl">
+          <label for="hole">Black hole</label>
+          <select id="hole" class="hole-pick"></select>
+          <div class="preset" data-preset>
+            <span class="preset-state" aria-live="polite"></span>
+            <button type="button" class="restore" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.35-5.65"/><path d="M4 4.5V9h4.5"/></svg><span>Restore</span></button>
+          </div>
         </div>
+        <div class="ctl">
+          <label for="inc"><span>Viewing angle</span> <output id="incOut">8°</output></label>
+          <input type="range" id="inc" min="0" max="90" step="1" value="8">
+          <div class="ticks" aria-hidden="true" data-n="6" data-labels="0:0° edge-on|6:90° from above"></div>
+        </div>
+        <div class="ctl">
+          <label for="k"><span><span class="xl">Strength of gravity</span><span class="sm">Gravity</span></span> <output id="kOut">100%</output></label>
+          <input type="range" id="k" min="0" max="100" step="10" value="100">
+          <div class="ticks" aria-hidden="true" data-n="10" data-labels="0:off|5:50%|10:100%"></div>
+        </div>
+        <div class="ctl spin-ctl">
+          <label for="spin"><span><span class="xl">Spin of the black hole</span><span class="sm">Spin</span></span> <output id="spinOut">none</output></label>
+          <input type="range" id="spin" min="0" max="13" step="1" value="6" aria-describedby="spinHint">
+          <div class="ticks" aria-hidden="true" id="spinTicks"></div>
+          <span class="hint" id="spinHint"></span>
+        </div>
+        <div class="btns">
+          <button id="sweep" class="tbtn" type="button" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/></svg><span>Sweep the angle</span></button>
+          <button id="play" class="tbtn" type="button" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="4" height="15" rx="1" fill="currentColor" stroke="none"/><rect x="14" y="4.5" width="4" height="15" rx="1" fill="currentColor" stroke="none"/></svg><span>Pause animation</span></button>
+        </div>
+      </section>
       </div>
-      <div class="ctl">
-        <label for="inc"><span>Viewing angle</span> <output id="incOut">8°</output></label>
-        <input type="range" id="inc" min="0" max="90" step="1" value="8">
-        <div class="ticks" aria-hidden="true" data-n="6" data-labels="0:0° edge-on|6:90° from above"></div>
-      </div>
-      <div class="ctl">
-        <label for="k"><span><span class="xl">Strength of gravity</span><span class="sm">Gravity</span></span> <output id="kOut">100%</output></label>
-        <input type="range" id="k" min="0" max="100" step="10" value="100">
-        <div class="ticks" aria-hidden="true" data-n="10" data-labels="0:off|5:50%|10:100%"></div>
-      </div>
-      <div class="ctl spin-ctl">
-        <label for="spin"><span><span class="xl">Spin of the black hole</span><span class="sm">Spin</span></span> <output id="spinOut">none</output></label>
-        <input type="range" id="spin" min="0" max="13" step="1" value="6" aria-describedby="spinHint">
-        <div class="ticks" aria-hidden="true" id="spinTicks"></div>
-        <span class="hint" id="spinHint"></span>
-      </div>
-      <div class="btns">
-        <button id="sweep" class="tbtn" type="button" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/></svg><span>Sweep the angle</span></button>
-        <button id="play" class="tbtn" type="button" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="4" height="15" rx="1" fill="currentColor" stroke="none"/><rect x="14" y="4.5" width="4" height="15" rx="1" fill="currentColor" stroke="none"/></svg><span>Pause animation</span></button>
-      </div>
-    </section>
+    </div>
 
     <div class="extras">
       <section class="options" aria-labelledby="optHead">

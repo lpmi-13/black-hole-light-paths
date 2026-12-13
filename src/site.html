@@ -203,11 +203,22 @@ header { display: grid; gap: 8px; max-width: 70ch; }
 h1 { font-family: var(--display); font-weight: 600; font-size: clamp(26px, 4vw, 38px); line-height: 1.12; margin: 0; text-wrap: balance; }
 header p { margin: 0; color: var(--muted); }
 
-/* Diagrams stack by default, each as large as fits the screen height (4:3).
-   Only on wide screens do they sit side by side. */
-.stage { display: grid; grid-template-columns: 1fr; gap: 24px; }
-.stage > figure { align-content: start; width: 100%; max-width: min(100%, calc((100svh - 140px) * 4 / 3)); margin-inline: auto; }
-@media (min-width: 1600px) { .stage { grid-template-columns: 1fr 1fr; gap: 20px; } .stage > figure { max-width: none; } }
+/* The picture is the page's centrepiece. On wide screens the side view and the controls sit in a rail beside it, so
+   all three fit on one screen and nothing has to be pinned; on narrower ones they stack: picture, controls, side view. */
+.stage { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+.rail { display: contents; }
+.stage > figure { order: 1; }
+.rail > .dock { order: 2; }
+.rail > figure { order: 3; }
+.stage figure { align-content: start; width: 100%; max-width: min(100%, calc((100svh - 140px) * 4 / 3)); margin-inline: auto; }
+/* on tablets, small enough that the picture, its caption and the controls under it fit on one screen */
+@media (min-width: 600px) and (max-width: 999px) { .stage > figure { max-width: min(100%, calc((100svh - 490px) * 4 / 3)); } }
+@media (min-width: 1000px) {
+  .stage { grid-template-columns: minmax(0, 1.55fr) minmax(330px, 1fr); align-items: start; }
+  .rail { order: 2; display: grid; gap: 16px; align-content: start; min-width: 0; }
+  .rail figure { max-width: none; }
+  .stage > figure { max-width: min(100%, calc((100svh - 110px) * 4 / 3)); }
+}
 figure { margin: 0; min-width: 0; display: grid; gap: 8px; }
 .cap { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
 .eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--fg); }
@@ -225,25 +236,28 @@ figcaption { font-size: 13px; color: var(--muted); max-width: 62ch; }
 
 .jump { justify-self: start; font-size: 14px; color: var(--accent); text-underline-offset: 3px; }
 
-/* ---- controls: a compact dock that stays at the bottom of the screen while the diagrams are in view ---- */
+/* ---- controls: one panel, in the rail beside the picture on wide screens, between the two views on narrow ones ---- */
 .dock {
-  position: sticky; bottom: 0; z-index: 15;
-  display: grid; grid-template-columns: minmax(0, 1.1fr) 1fr 1fr minmax(0, 1.25fr) auto; gap: 12px 28px; align-items: start;
-  background: rgba(13,16,23,0.96); border: 1px solid var(--line); border-radius: var(--sq-panel); corner-shape: squircle;
-  padding: 12px 18px calc(12px + env(safe-area-inset-bottom, 0px));
-  box-shadow: 0 -8px 24px rgba(0,0,0,0.45);
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px 22px; align-items: start;
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--sq-panel); corner-shape: squircle;
+  padding: 14px 18px;
 }
-@media (min-width: 1600px) { .dock { position: static; box-shadow: none; } }
-@media (max-width: 1240px) { .dock { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px 22px; } .dock .btns { grid-column: 1 / -1; justify-content: flex-end; } .dock .hint { display: none; }
-  .dock .ctl .xl { display: none; } .dock .ctl .sm { display: inline; } .dock .btns button { min-height: 34px; padding: 5px 14px; } }
+.dock .btns { grid-column: 1 / -1; justify-content: flex-end; }
+.dock .btns button { min-height: 34px; padding: 5px 14px; }
+.dock .hint { display: none; }
+.dock .ctl .xl { display: none; }
+.dock .ctl .sm { display: inline; }
+@media (min-width: 1000px) {
+  .dock { grid-template-columns: 1fr 1fr; gap: 12px 20px; }
+  .dock .hole-ctl, .dock .spin-ctl { grid-column: 1 / -1; }
+  .dock .hint { display: block; }
+  .dock .btns button { flex: 1 1 0; }
+}
 @media (max-width: 900px) and (min-width: 600px) { .dock { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 599px) {
-  .dock { grid-template-columns: 1fr; gap: 4px; padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px)); }
-  .dock .hint { display: none; }
+  .dock { grid-template-columns: 1fr; gap: 4px; padding: 8px 12px; }
   .dock .ctl { gap: 0 12px; grid-template-columns: 7.6em minmax(0, 1fr); align-items: center; }
   .dock .ctl label { font-size: 13px; }
-  .dock .ctl .xl { display: none; }
-  .dock .ctl .sm { display: inline; }
   .dock .hole-ctl { grid-template-columns: 7.6em minmax(0, 1fr); }
   .dock .hole-ctl .preset { grid-column: 1 / -1; }
   .dock .ticks { display: none; }
@@ -727,7 +741,7 @@ select { -webkit-appearance: none; appearance: none; padding-right: 38px; text-o
     <div class="chead">
       <span class="ckicker">Chapter 1 · The picture</span>
       <h2 id="picHead">Why you can see the back of the disk</h2>
-      <p>The main picture traces light rays through the curved space around a black hole; the spin control below sets how fast it turns. The side view cuts the scene along the dashed line and shows the paths those rays take.</p>
+      <p>The main picture traces light rays through the curved space around a black hole; the spin control sets how fast it turns. The side view cuts the scene along the dashed line and shows the paths those rays take.</p>
     </div>
 
     <div class="stage">
@@ -737,50 +751,51 @@ select { -webkit-appearance: none; appearance: none; padding-right: 38px; text-o
         <figcaption>Every pixel is one light ray traced backwards from your eye until it hits the disk, falls into the hole, or escapes to the stars.</figcaption>
         <p class="ship-key"><svg viewBox="-14 -14 28 28" aria-hidden="true"><use href="#sym-endurance" x="-14" y="-14" width="28" height="28"/></svg><span><b>Endurance</b>, the ring in the disk. It is drawn far larger than its real size so you can see it; its light bends around the hole like everything else, so it rides over the top when it passes behind.</span></p>
       </figure>
-      <figure>
-        <div class="cap"><span class="eyebrow">Side view: the light paths</span><span class="readout" id="sideUnits">units: event-horizon radius</span></div>
-        <div class="view light-view"><canvas id="side" aria-label="Cross-section showing curved light paths from the disk to the observer"></canvas></div>
-        <ul class="mini-key" aria-label="Key to the light paths">
-          <li><i style="background:var(--direct)"></i>Direct</li>
-          <li><i style="background:var(--over)"></i>Over the top</li>
-          <li><i style="background:var(--under)"></i>Underneath</li>
-          <li><i style="background:var(--ring)"></i>Wrapped around</li>
-          <li><i style="background:var(--fall)"></i>Falls in</li>
-        </ul>
-        <figcaption>Glowing dots are photons travelling from the disk to you. Each ray lands at the same height in the main picture as it has on the dashed line. Grey dots with tails are light going the other way: aimed at the shadow, it falls in and never comes back. You are farther out than drawn, 34 horizon radii away, so the rays fade before they reach your eye.</figcaption>
-      </figure>
-    </div>
-
-    <section class="dock" aria-label="Main controls">
-      <div class="ctl hole-ctl">
-        <label for="hole">Black hole</label>
-        <select id="hole" class="hole-pick"></select>
-        <div class="preset" data-preset>
-          <span class="preset-state" aria-live="polite"></span>
-          <button type="button" class="restore" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.35-5.65"/><path d="M4 4.5V9h4.5"/></svg><span>Restore</span></button>
+      <div class="rail">
+        <figure>
+          <div class="cap"><span class="eyebrow">Side view: the light paths</span><span class="readout" id="sideUnits">units: event-horizon radius</span></div>
+          <div class="view light-view"><canvas id="side" aria-label="Cross-section showing curved light paths from the disk to the observer"></canvas></div>
+          <ul class="mini-key" aria-label="Key to the light paths">
+            <li><i style="background:var(--direct)"></i>Direct</li>
+            <li><i style="background:var(--over)"></i>Over the top</li>
+            <li><i style="background:var(--under)"></i>Underneath</li>
+            <li><i style="background:var(--ring)"></i>Wrapped around</li>
+            <li><i style="background:var(--fall)"></i>Falls in</li>
+          </ul>
+          <figcaption>Glowing dots are photons travelling from the disk to you. Each ray lands at the same height in the main picture as it has on the dashed line. Grey dots with tails are light going the other way: aimed at the shadow, it falls in and never comes back. You are farther out than drawn, 34 horizon radii away, so the rays fade before they reach your eye.</figcaption>
+        </figure>
+      <section class="dock" aria-label="Main controls">
+        <div class="ctl hole-ctl">
+          <label for="hole">Black hole</label>
+          <select id="hole" class="hole-pick"></select>
+          <div class="preset" data-preset>
+            <span class="preset-state" aria-live="polite"></span>
+            <button type="button" class="restore" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.35-5.65"/><path d="M4 4.5V9h4.5"/></svg><span>Restore</span></button>
+          </div>
         </div>
+        <div class="ctl">
+          <label for="inc"><span>Viewing angle</span> <output id="incOut">8°</output></label>
+          <input type="range" id="inc" min="0" max="90" step="1" value="8">
+          <div class="ticks" aria-hidden="true" data-n="6" data-labels="0:0° edge-on|6:90° from above"></div>
+        </div>
+        <div class="ctl">
+          <label for="k"><span><span class="xl">Strength of gravity</span><span class="sm">Gravity</span></span> <output id="kOut">100%</output></label>
+          <input type="range" id="k" min="0" max="100" step="10" value="100">
+          <div class="ticks" aria-hidden="true" data-n="10" data-labels="0:off|5:50%|10:100%"></div>
+        </div>
+        <div class="ctl spin-ctl">
+          <label for="spin"><span><span class="xl">Spin of the black hole</span><span class="sm">Spin</span></span> <output id="spinOut">none</output></label>
+          <input type="range" id="spin" min="0" max="13" step="1" value="6" aria-describedby="spinHint">
+          <div class="ticks" aria-hidden="true" id="spinTicks"></div>
+          <span class="hint" id="spinHint"></span>
+        </div>
+        <div class="btns">
+          <button id="sweep" class="tbtn" type="button" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/></svg><span>Sweep the angle</span></button>
+          <button id="play" class="tbtn" type="button" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="4" height="15" rx="1" fill="currentColor" stroke="none"/><rect x="14" y="4.5" width="4" height="15" rx="1" fill="currentColor" stroke="none"/></svg><span>Pause animation</span></button>
+        </div>
+      </section>
       </div>
-      <div class="ctl">
-        <label for="inc"><span>Viewing angle</span> <output id="incOut">8°</output></label>
-        <input type="range" id="inc" min="0" max="90" step="1" value="8">
-        <div class="ticks" aria-hidden="true" data-n="6" data-labels="0:0° edge-on|6:90° from above"></div>
-      </div>
-      <div class="ctl">
-        <label for="k"><span><span class="xl">Strength of gravity</span><span class="sm">Gravity</span></span> <output id="kOut">100%</output></label>
-        <input type="range" id="k" min="0" max="100" step="10" value="100">
-        <div class="ticks" aria-hidden="true" data-n="10" data-labels="0:off|5:50%|10:100%"></div>
-      </div>
-      <div class="ctl spin-ctl">
-        <label for="spin"><span><span class="xl">Spin of the black hole</span><span class="sm">Spin</span></span> <output id="spinOut">none</output></label>
-        <input type="range" id="spin" min="0" max="13" step="1" value="6" aria-describedby="spinHint">
-        <div class="ticks" aria-hidden="true" id="spinTicks"></div>
-        <span class="hint" id="spinHint"></span>
-      </div>
-      <div class="btns">
-        <button id="sweep" class="tbtn" type="button" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/></svg><span>Sweep the angle</span></button>
-        <button id="play" class="tbtn" type="button" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="4" height="15" rx="1" fill="currentColor" stroke="none"/><rect x="14" y="4.5" width="4" height="15" rx="1" fill="currentColor" stroke="none"/></svg><span>Pause animation</span></button>
-      </div>
-    </section>
+    </div>
 
     <div class="extras">
       <section class="options" aria-labelledby="optHead">
