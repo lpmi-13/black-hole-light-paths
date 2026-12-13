@@ -88,7 +88,7 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="../assets/site.css?v=bbd3ac571a">
+<link rel="stylesheet" href="../assets/site.css?v=35db42898d">
 </head>
 <body>
 <noscript><p style="padding:16px;color:#e7e9f0">This interactive simulation needs JavaScript and WebGL. Please enable JavaScript to see the black hole.</p></noscript>
@@ -111,29 +111,137 @@
       <span class="ckicker">Chapter 3 · Interstellar</span>
       <h1 id="filmHead">Interstellar, explained</h1>
     </div>
-    <div class="film-grid">
-      <article>
-        <h3>Why Gargantua looks like this</h3>
-        <p>The halo over the top and the arch underneath are the back of the disk, bent around the hole. In <a href="../">the picture</a>, set the angle to a few degrees for the film&#8217;s view.</p>
-      </article>
-      <article>
-        <h3>Why an hour costs seven years</h3>
-        <p>Miller&#8217;s planet sits so deep in Gargantua&#8217;s gravity that its clocks run 61,000 times slower. Romilly waits 23 years while only about three hours pass on the planet.</p>
-      </article>
-      <article>
-        <h3>Could that really happen?</h3>
-        <p>Only around a black hole spinning almost as fast as physics allows, as Gargantua does. A non-spinning one can&#8217;t hold an orbit that deep. <a href="#why-spin">Why spin matters</a>.</p>
-      </article>
+    <div class="film-row">
+      <figure class="film-view" aria-labelledby="fgHead">
+        <div class="cap"><span class="eyebrow">Gargantua, ray-traced live</span><span class="readout">4&#176; above the disk, as in the film</span></div>
+        <div class="view film-wrap" id="filmWrap"><canvas id="filmGl" aria-label="Ray-traced view of Gargantua from just above its disk, as in the film"></canvas>
+          <span class="fl fl-halo">halo: the back of the disk, bent over the top</span>
+          <span class="fl fl-arch">arch: the back of the disk, bent underneath</span>
+          <span class="fl fl-front">front of the disk</span>
+        </div>
+        <div class="film-ctl" role="group" aria-label="How to draw Gargantua">
+          <button type="button" class="tbtn" data-film="film" aria-pressed="true">As in the film</button>
+          <button type="button" class="tbtn" data-film="thorne" aria-pressed="false">With Thorne&#8217;s spin</button>
+          <button type="button" class="tbtn" data-film="real" aria-pressed="false">Plus Doppler brightening</button>
+          <button type="button" class="tbtn bend" id="filmBend" aria-pressed="false">Turn off light bending</button>
+        </div>
+        <figcaption id="filmCap" aria-live="polite"></figcaption>
+      </figure>
+      <div class="film-text">
+        <h3 id="fgHead">Why Gargantua looks like this</h3>
+        <p>The halo over the top and the arch underneath are not extra rings around the hole. They are the back of the disk, seen by light that gravity has bent around the hole on its way to you.</p>
+        <p class="film-note">The film makers drew Gargantua with a gentler spin, 0.6 of the maximum, and left out the Doppler brightening, to keep the image easy to read. Switch between the versions to see what that changed. In <a href="../">the picture</a> you can set any angle, spin and black hole.</p>
+      </div>
     </div>
-    <div class="film-spin" id="why-spin">
-      <h3>Why Gargantua has to spin</h3>
-      <ol class="why two" aria-label="Why">
-        <li>Around a black hole that doesn&#8217;t spin, nothing can orbit closer than 3 horizon radii; any closer and it spirals in. There, an hour costs only about 1 hour 25 minutes.</li>
-        <li>To lose 7 years every hour without orbiting, you&#8217;d have to hover about 78 m above the horizon on rockets. A planet can&#8217;t hover. It can only orbit.</li>
-        <li>A spinning black hole drags space around with it. Orbits going the same way as the spin are carried along, so they stay stable much closer in.</li>
-        <li>Near the fastest possible spin, stable orbits reach almost down to the horizon, deep enough for an hour to cost 7 years. Worked out from the orbit formulas, that needs a spin within 1.3 &#215; 10<sup>&#8722;14</sup> of the maximum: one part in 75 trillion. The Miller&#8217;s planet scene uses it.</li>
-      </ol>
-      <p class="film-note">Spin changes the picture too: the shadow flattens on the side turning towards you. To keep the images easy to read, the film makers drew Gargantua with a gentler spin, 0.6 of the maximum, where that change is slight, and left out the Doppler brightening. The black hole list has both: Gargantua as the film drew it, and with Kip Thorne&#8217;s spin, which Miller&#8217;s planet needs.</p>
+
+    <div class="film-row flip">
+        <svg class="dg film-paths" viewBox="0 0 440 260" role="img" aria-labelledby="fpT">
+          <title id="fpT">Animation: the disk seen edge-on with the black hole in the middle and your eye on the right. Light from the front of the disk comes straight to you. Light from the back of the disk's top surface bends over the hole and reaches you from above it: the halo. Light from the back of the disk's underside bends under the hole and reaches you from below it: the arch.</title>
+          <defs>
+            <marker id="fpA1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--over)"/></marker>
+            <marker id="fpA2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--under)"/></marker>
+            <marker id="fpA3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--direct)"/></marker>
+          </defs>
+          <text x="16" y="26" class="hd">Seen from the side</text>
+          <line x1="40" y1="132" x2="356" y2="132" stroke="#ffb25e" stroke-width="3" stroke-linecap="round" opacity=".85"/>
+          <text x="22" y="152" class="small mut">back of disk</text>
+          <text x="236" y="152" class="small mut">front of disk</text>
+          <circle cx="200" cy="132" r="22" class="hole"/>
+          <path id="fpOver" d="M92,129 C125,62 285,52 398,114" fill="none" stroke="var(--over)" stroke-width="1.6" marker-end="url(#fpA1)"/>
+          <path id="fpUnder" d="M104,135 C140,214 292,206 398,124" fill="none" stroke="var(--under)" stroke-width="1.6" marker-end="url(#fpA2)"/>
+          <path id="fpDirect" d="M300,129 L396,119" fill="none" stroke="var(--direct)" stroke-width="1.6" marker-end="url(#fpA3)"/>
+          <circle r="3.6" fill="var(--over)"><animateMotion dur="3.2s" repeatCount="indefinite"><mpath href="#fpOver"/></animateMotion></circle>
+          <circle r="3.6" fill="var(--over)"><animateMotion dur="3.2s" begin="-1.6s" repeatCount="indefinite"><mpath href="#fpOver"/></animateMotion></circle>
+          <circle r="3.6" fill="var(--under)"><animateMotion dur="3.2s" begin="-0.8s" repeatCount="indefinite"><mpath href="#fpUnder"/></animateMotion></circle>
+          <circle r="3.6" fill="var(--under)"><animateMotion dur="3.2s" begin="-2.4s" repeatCount="indefinite"><mpath href="#fpUnder"/></animateMotion></circle>
+          <circle r="3.6" fill="var(--direct)"><animateMotion dur="1.2s" repeatCount="indefinite"><mpath href="#fpDirect"/></animateMotion></circle>
+          <g transform="translate(414,119)"><path d="M-12 0 Q0 -9 12 0 Q0 9 -12 0Z" fill="none" stroke="var(--fg)" stroke-width="1.4"/><circle r="3.4" fill="var(--fg)"/></g>
+          <text x="414" y="140" text-anchor="middle" class="small">you</text>
+          <text x="210" y="54" text-anchor="middle" class="small" fill="var(--over)" style="fill:var(--over)">bent over the top: you see it above the hole, the halo</text>
+          <text x="214" y="214" text-anchor="middle" class="small" style="fill:var(--under)">bent underneath: you see it below the hole, the arch</text>
+          <text x="338" y="113" text-anchor="middle" class="small" style="fill:var(--direct)">straight to you</text>
+          <text x="220" y="246" text-anchor="middle" class="cap-t">Light from behind the hole bends round it on its way to you.</text>
+        </svg>
+      <div class="film-text">
+        <h3>How light from behind the hole reaches you</h3>
+        <ol class="why" aria-label="Why">
+          <li>You look at the disk almost edge-on, as the film&#8217;s camera does. Light from the front of the disk comes almost straight to you (orange).</li>
+          <li>Light from the back of the disk&#8217;s top surface would pass over the hole. Gravity bends it down towards you, so the back of the disk shows above the hole: the halo (blue).</li>
+          <li>Light from the back of the disk&#8217;s underside is bent up under the hole, and shows below it: the thinner arch (red).</li>
+          <li>Press <b>Turn off light bending</b> above: the halo and the arch vanish, and only a flat disk is left.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="film-row">
+        <svg class="dg film-clocks" viewBox="0 0 440 240" role="img" aria-labelledby="fcT">
+          <title id="fcT">Animation: on the left, a clock on Miller's planet whose minute hand makes one full turn, one hour. On the right, the Endurance's year counter runs from 0 to 7 years in the same moments.</title>
+          <text x="24" y="28" class="hd">On Miller&#8217;s planet</text>
+          <text x="244" y="28" class="hd">On the Endurance</text>
+          <line x1="220" y1="44" x2="220" y2="200" class="sep"/>
+          <circle cx="110" cy="118" r="56" fill="#0d1017" stroke="var(--time)" stroke-width="2"/>
+          <line x1="110" y1="63" x2="110" y2="73" stroke="var(--muted)" stroke-width="1.6" transform="rotate(0 110 118)"/><line x1="110" y1="63" x2="110" y2="69" stroke="var(--muted)" stroke-width="1" transform="rotate(30 110 118)"/><line x1="110" y1="63" x2="110" y2="69" stroke="var(--muted)" stroke-width="1" transform="rotate(60 110 118)"/><line x1="110" y1="63" x2="110" y2="73" stroke="var(--muted)" stroke-width="1.6" transform="rotate(90 110 118)"/><line x1="110" y1="63" x2="110" y2="69" stroke="var(--muted)" stroke-width="1" transform="rotate(120 110 118)"/><line x1="110" y1="63" x2="110" y2="69" stroke="var(--muted)" stroke-width="1" transform="rotate(150 110 118)"/><line x1="110" y1="63" x2="110" y2="73" stroke="var(--muted)" stroke-width="1.6" transform="rotate(180 110 118)"/><line x1="110" y1="63" x2="110" y2="69" stroke="var(--muted)" stroke-width="1" transform="rotate(210 110 118)"/><line x1="110" y1="63" x2="110" y2="69" stroke="var(--muted)" stroke-width="1" transform="rotate(240 110 118)"/><line x1="110" y1="63" x2="110" y2="73" stroke="var(--muted)" stroke-width="1.6" transform="rotate(270 110 118)"/><line x1="110" y1="63" x2="110" y2="69" stroke="var(--muted)" stroke-width="1" transform="rotate(300 110 118)"/><line x1="110" y1="63" x2="110" y2="69" stroke="var(--muted)" stroke-width="1" transform="rotate(330 110 118)"/>
+          <line x1="110" y1="118" x2="110" y2="92" stroke="var(--fg)" stroke-width="3" stroke-linecap="round" transform="rotate(20 110 118)"/>
+          <line x1="110" y1="118" x2="110" y2="72" stroke="var(--time)" stroke-width="2" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" values="0 110 118;360 110 118;360 110 118" keyTimes="0;0.85;1" dur="12s" repeatCount="indefinite"/></line>
+          <circle cx="110" cy="118" r="3.5" fill="var(--fg)"/>
+          <text x="110" y="196" text-anchor="middle" class="small">the minute hand goes round once:</text>
+          <text x="110" y="211" text-anchor="middle" class="small" style="fill:var(--time)">1 hour</text>
+          <text x="330" y="112" text-anchor="middle" class="big-num" opacity="1">0 years<animate attributeName="opacity" calcMode="discrete" values="1;0" keyTimes="0;0.1214" dur="12s" repeatCount="indefinite"/></text><text x="330" y="112" text-anchor="middle" class="big-num" opacity="0">1 year<animate attributeName="opacity" calcMode="discrete" values="0;1;0" keyTimes="0;0.1214;0.2429" dur="12s" repeatCount="indefinite"/></text><text x="330" y="112" text-anchor="middle" class="big-num" opacity="0">2 years<animate attributeName="opacity" calcMode="discrete" values="0;1;0" keyTimes="0;0.2429;0.3643" dur="12s" repeatCount="indefinite"/></text><text x="330" y="112" text-anchor="middle" class="big-num" opacity="0">3 years<animate attributeName="opacity" calcMode="discrete" values="0;1;0" keyTimes="0;0.3643;0.4857" dur="12s" repeatCount="indefinite"/></text><text x="330" y="112" text-anchor="middle" class="big-num" opacity="0">4 years<animate attributeName="opacity" calcMode="discrete" values="0;1;0" keyTimes="0;0.4857;0.6071" dur="12s" repeatCount="indefinite"/></text><text x="330" y="112" text-anchor="middle" class="big-num" opacity="0">5 years<animate attributeName="opacity" calcMode="discrete" values="0;1;0" keyTimes="0;0.6071;0.7286" dur="12s" repeatCount="indefinite"/></text><text x="330" y="112" text-anchor="middle" class="big-num" opacity="0">6 years<animate attributeName="opacity" calcMode="discrete" values="0;1;0" keyTimes="0;0.7286;0.85" dur="12s" repeatCount="indefinite"/></text><text x="330" y="112" text-anchor="middle" class="big-num" opacity="0">7 years<animate attributeName="opacity" calcMode="discrete" values="0;1" keyTimes="0;0.85" dur="12s" repeatCount="indefinite"/></text>
+          <rect x="250" y="128" width="160" height="6" rx="3" fill="var(--line)"/>
+          <rect x="250" y="128" height="6" rx="3" width="0" fill="var(--accent)"><animate attributeName="width" values="0;160;160" keyTimes="0;0.85;1" dur="12s" repeatCount="indefinite"/></rect>
+          <line x1="250.0" y1="136" x2="250.0" y2="150" stroke="var(--muted)"/><line x1="272.9" y1="136" x2="272.9" y2="146" stroke="var(--muted)"/><line x1="295.7" y1="136" x2="295.7" y2="146" stroke="var(--muted)"/><line x1="318.6" y1="136" x2="318.6" y2="146" stroke="var(--muted)"/><line x1="341.4" y1="136" x2="341.4" y2="146" stroke="var(--muted)"/><line x1="364.3" y1="136" x2="364.3" y2="146" stroke="var(--muted)"/><line x1="387.1" y1="136" x2="387.1" y2="146" stroke="var(--muted)"/><line x1="410.0" y1="136" x2="410.0" y2="150" stroke="var(--muted)"/>
+          <text x="330" y="196" text-anchor="middle" class="small">in the same moments, the ship counts</text>
+          <text x="330" y="211" text-anchor="middle" class="small orange">7 years</text>
+          <text x="220" y="232" text-anchor="middle" class="cap-t">Clocks on the planet run 61,000 times slower than the ship&#8217;s.</text>
+        </svg>
+      <div class="film-text">
+        <h3>Why an hour costs seven years</h3>
+        <p>Miller&#8217;s planet sits so deep in Gargantua&#8217;s gravity that its clocks run 61,000 times slower than the Endurance&#8217;s. Romilly waits 23 years while only about three hours pass on the planet.</p>
+        <ol class="why" aria-label="Why">
+          <li>Gravity slows time: the deeper a clock sits, the slower it ticks compared with one far away.</li>
+          <li>Each time the minute hand on the planet goes round, about 7 years pass on the ship: 61,000 hours.</li>
+          <li>Nobody feels it. Each clock seems normal to the people beside it; only comparing them shows the gap.</li>
+        </ol>
+        <p class="film-note">Watch it happen, clock by clock, in the <a href="../time/">Miller&#8217;s planet scene</a>.</p>
+      </div>
+    </div>
+
+    <div class="film-row flip" id="why-spin">
+        <svg class="dg film-spin-dg" viewBox="0 0 440 270" role="img" aria-labelledby="fsT">
+          <title id="fsT">Animation in two panels. Left, a black hole with no spin: the closest stable orbit is three times the horizon's size, and Miller's planet circles slowly there. Right, a black hole spinning almost as fast as possible: space is dragged round the hole, and the closest stable orbit sits just outside the horizon, where the planet circles fast.</title>
+          <text x="16" y="26" class="hd">No spin</text>
+          <text x="236" y="26" class="hd">Spinning almost as fast as possible</text>
+          <line x1="220" y1="40" x2="220" y2="216" class="sep"/>
+          <circle cx="110" cy="122" r="72" fill="none" stroke="var(--time)" stroke-width="1.2" stroke-dasharray="4 4"/>
+          <circle cx="110" cy="122" r="24" class="hole"/>
+          <g><animateTransform attributeName="transform" type="rotate" values="0 110 122;360 110 122" dur="9s" repeatCount="indefinite"/><circle cx="182" cy="122" r="6.5" fill="var(--time)"/></g>
+          <text x="110" y="214" text-anchor="middle" class="small">closest stable orbit: 3&#215; the horizon</text>
+          <text x="110" y="230" text-anchor="middle" class="small mut">1 hour there = 1 h 25 min far away</text>
+          <g opacity=".75"><animateTransform attributeName="transform" type="rotate" values="0 330 122;360 330 122" dur="5s" repeatCount="indefinite"/>
+            <path d="M330,78 A44,44 0 0 1 371,107" fill="none" stroke="var(--scale)" stroke-width="1.4" marker-end="url(#fsA)"/>
+            <path d="M366,151 A44,44 0 0 1 320,165" fill="none" stroke="var(--scale)" stroke-width="1.4" marker-end="url(#fsA)"/>
+            <path d="M290,143 A44,44 0 0 1 297,92" fill="none" stroke="var(--scale)" stroke-width="1.4" marker-end="url(#fsA)"/>
+          </g>
+          <defs><marker id="fsA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--scale)"/></marker></defs>
+          <text x="396" y="64" text-anchor="end" class="small teal">space dragged round</text>
+          <circle cx="330" cy="122" r="31" fill="none" stroke="var(--time)" stroke-width="1.2" stroke-dasharray="4 4"/>
+          <circle cx="330" cy="122" r="24" class="hole"/>
+          <g><animateTransform attributeName="transform" type="rotate" values="0 330 122;360 330 122" dur="2.2s" repeatCount="indefinite"/><circle cx="361" cy="122" r="5.5" fill="var(--time)"/></g>
+          <text x="330" y="198" text-anchor="middle" class="small">closest stable orbit: just outside the horizon</text>
+          <text x="330" y="214" text-anchor="middle" class="small mut">(even closer than drawn)</text>
+          <text x="330" y="230" text-anchor="middle" class="small orange">1 hour there = 7 years far away</text>
+          <text x="220" y="258" text-anchor="middle" class="cap-t">Spin lets a planet orbit deep enough for an hour to cost seven years.</text>
+        </svg>
+      <div class="film-text">
+        <h3>Why Gargantua has to spin</h3>
+        <p>Could that really happen? Only around a black hole spinning almost as fast as physics allows, as Gargantua does.</p>
+      <ol class="why" aria-label="Why">
+          <li>Around a black hole that doesn&#8217;t spin, nothing can orbit closer than 3 horizon radii; any closer and it spirals in. There, an hour costs only about 1 hour 25 minutes.</li>
+          <li>To lose 7 years every hour without orbiting, you&#8217;d have to hover about 78 m above the horizon on rockets. A planet can&#8217;t hover. It can only orbit.</li>
+          <li>A spinning black hole drags space around with it. Orbits going the same way as the spin are carried along, so they stay stable much closer in.</li>
+          <li>Near the fastest possible spin, stable orbits reach almost down to the horizon, deep enough for an hour to cost 7 years. Worked out from the orbit formulas, that needs a spin within 1.3 &#215; 10<sup>&#8722;14</sup> of the maximum: one part in 75 trillion. The Miller&#8217;s planet scene uses it.</li>
+        </ol>
+      </div>
     </div>
     <details class="sources"><summary>Sources and further reading</summary><p class="refs">Rendered for the film by Double Negative with physicist Kip Thorne. Further reading: Kip Thorne, <i>The Science of Interstellar</i> (W. W. Norton, 2014); O. James, E. von Tunzelmann, P. Franklin and K. S. Thorne, &#8220;<a href="https://doi.org/10.1088/0264-9381/32/6/065001">Gravitational lensing by spinning black holes in astrophysics, and in the movie Interstellar</a>&#8221;, <i>Classical and Quantum Gravity</i> 32, 065001 (2015). How spin lets orbits reach so deep: J. M. Bardeen, W. H. Press and S. A. Teukolsky, &#8220;<a href="https://doi.org/10.1086/151796">Rotating black holes</a>&#8221;, <i>The Astrophysical Journal</i> 178, 347 (1972). This site is an independent educational project and is not affiliated with the film or its makers.</p></details>
   </section>
@@ -148,6 +256,6 @@
     <p><a href="https://github.com/nader-eloshaiker/black-hole-light-paths">Source code on GitHub</a> · <a href="https://github.com/nader-eloshaiker/black-hole-light-paths/blob/main/LICENSE">MIT licence</a> · <a href="https://github.com/nader-eloshaiker/black-hole-light-paths/issues">Report a problem</a></p>
   </footer>
 </main>
-<script src="../assets/app.js?v=a3fd8c53e6"></script>
+<script src="../assets/app.js?v=61029aac2e"></script>
 </body>
 </html>
