@@ -54,7 +54,7 @@ Time dilation uses the same geometry, in the disk's plane (Bardeen, Press & Teuk
 
 Cooper's dive uses Kip Thorne's spin. He falls from rest at 10 horizon radii, 3° above the disk, with no angular momentum (energy 1, Carter constant 0), so he keeps that angle and reaches the horizon after 5 hours 38 minutes on his own clock. His view traces each ray back in time through the real hole, starting from his own 4-velocity and an orthonormal frame. Light that lingers near the horizon would take hundreds of steps, so once a ray heads inwards within 1.5 (or comes within 0.1 of the horizon) the tracer uses the photon's conserved energy, angular momentum and Carter constant: in Mino time the polar and radial motions separate, which gives when the ray next crosses the disk, and at what radius and angle. At Gargantua's spin the horizon lies within 10⁻⁷ of r = M, finer than the GPU's single precision can resolve, so this step carries the height above the horizon (exact from JavaScript at the camera) instead of r, and picks whichever of two equal forms of the angle's rate does not subtract nearly equal numbers. In the film's look, light stretched more than about 3 times starts to fade, and beyond 25 times it is black. The Endurance's panel uses the time light from each moment takes to reach it, and its redshift.
 
-The dive also shows debris. Rocks sit in the disk on a grid of cells, each band turning at its own speed. Where a ray meets the disk, the shader walks up to six cells back towards the camera and checks whether the ray passes through a rock first, so the rocks are lensed like the disk at almost no cost. Each rock is an oblong body stretched along a tumbling axis, with an outline of 5 to 7 irregular corners that turns as it tumbles; it is lit only by the gas it sits in, brightest at its base, with each face catching a different share of that light. Sizes run from gravel to a few boulders. Rocks smaller than a pixel fade out, measured with screen-space derivatives so lensed images count too. Dust around the Ranger is a 2D layer of a few hundred streaks in Cooper's own frame, moving in the direction the debris really moves past him (circular orbits against his straight fall); the readout gives that speed. The rocks and dust are drawn far larger than real and the dust's motion is slowed so it can be seen.
+The dive also shows debris. Rocks sit in the disk on a grid of cells, each band turning at its own speed. Where a ray meets the disk, the shader walks up to six cells back towards the camera and checks whether the ray passes through a rock first, so the rocks are lensed like the disk at almost no cost. Each rock is an oblong body stretched along a tumbling axis, with an outline of 5 to 7 irregular corners that turns as it tumbles; sitting in the gas, it is heated to about the gas's temperature and glows like an ember: hottest at its base, cooler and redder towards the top, where it loses heat to space. (Real rock would melt and boil away in gas hot enough to glow; the page lists this among its simplifications.) Sizes run from gravel to a few boulders. Rocks smaller than a pixel fade out, measured with screen-space derivatives so lensed images count too. Dust around the Ranger is a 2D layer of a few hundred streaks in Cooper's own frame, moving in the direction the debris really moves past him (circular orbits against his straight fall); the readout gives that speed. The rocks and dust are drawn far larger than real and the dust's motion is slowed so it can be seen.
 
 Simplifications: near a spinning hole, heights above the horizon are differences in the r coordinate, the head-to-feet stretch is the value in the frame turning with the hole, the side view's photon timing ignores spin, the disk is infinitely thin and reaches out to 12 horizon radii, the disk colours and texture are artistic, and the Doppler option has hand-tuned brightness.
 
@@ -64,12 +64,15 @@ The picture of a lensed accretion disk is the effect behind the look of Gargantu
 
 ## Running locally
 
-It is a single self-contained page with no build step and no dependencies. Clone the repo and open `index.html` in any modern browser:
+The site has five pages, one per chapter, joined by a route bar at the top: the picture (`index.html`), `time/`, `interstellar/`, `trip/` and `maths/`. They share one stylesheet and one script in `assets/`. There are no dependencies. Serve the folder and open it in any modern browser:
 
 ```bash
 git clone https://github.com/nader-eloshaiker/black-hole-light-paths.git
-open black-hole-light-paths/index.html
+cd black-hole-light-paths
+python3 -m http.server 8000      # then open http://localhost:8000/
 ```
+
+The pages are written from one source file, `src/site.html`, which holds every chapter, the styles and the script. After editing it, run `python3 tools/build.py` (Python 3, standard library only). The build points links between chapters at the right page, sends old single-page links such as `/#survive` on to their new page, and writes `sitemap.xml`, where each page's date changes only when its content does.
 
 ## Author
 

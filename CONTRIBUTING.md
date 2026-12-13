@@ -17,11 +17,12 @@ If something in the simulation or the explanations is physically wrong, please o
 ## Making changes
 
 1. Fork the repository and create a branch from `main`.
-2. Edit `index.html`. It is self-contained: the styles, the WebGL shader and the side-view code are all in that one file.
-3. Open the file in a browser and check the picture at 0°, around 8° and at 90°, with gravity at 0% and 100%.
-4. Open a pull request describing what changed and why.
+2. Edit `src/site.html`. It holds the whole site: the styles, every chapter, the WebGL shader and the side-view code.
+3. Run `python3 tools/build.py` to write the pages, the shared `assets/site.css` and `assets/app.js`, and `sitemap.xml`. Commit what it writes.
+4. Serve the folder (`python3 -m http.server`) and check every page. On the picture page, check the picture at 0°, around 8° and at 90°, with gravity at 0% and 100%.
+5. Open a pull request describing what changed and why.
 
-Keep the page dependency-free and working without a build step.
+Keep the site dependency-free: the build uses only Python's standard library, and the pages need nothing beyond a browser.
 
 ## Code of conduct
 

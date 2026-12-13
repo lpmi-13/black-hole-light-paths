@@ -1,0 +1,26 @@
+{
+  "": {
+    "hash": "710faae0a5f42de179e402c119d7fe4bc83dfaaf",
+    "lastmod": "2026-12-13"
+  },
+  "interstellar/": {
+    "hash": "d983be2de877167a88b16ab56b77aff8b275cde8",
+    "lastmod": "2026-12-13"
+  },
+  "maths/": {
+    "hash": "86c6166ca9c8d55f74f46ca71dd6be28db52c40b",
+    "lastmod": "2026-12-13"
+  },
+  "privacy.html": {
+    "hash": "b1c4f340dc362e5aaa02e5ef4f706ea5632a091d",
+    "lastmod": "2026-12-11"
+  },
+  "time/": {
+    "hash": "b4eb7a999c8c213654e5aea7c132babf78008642",
+    "lastmod": "2026-12-13"
+  },
+  "trip/": {
+    "hash": "fe3ed7c8bab1b0ca51f25fcb33add79a7535d4d7",
+    "lastmod": "2026-12-13"
+  }
+}

@@ -2,10 +2,26 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://nader-eloshaiker.github.io/black-hole-light-paths/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-13</lastmod>
+  </url>
+  <url>
+    <loc>https://nader-eloshaiker.github.io/black-hole-light-paths/time/</loc>
+    <lastmod>2026-12-13</lastmod>
+  </url>
+  <url>
+    <loc>https://nader-eloshaiker.github.io/black-hole-light-paths/interstellar/</loc>
+    <lastmod>2026-12-13</lastmod>
+  </url>
+  <url>
+    <loc>https://nader-eloshaiker.github.io/black-hole-light-paths/trip/</loc>
+    <lastmod>2026-12-13</lastmod>
+  </url>
+  <url>
+    <loc>https://nader-eloshaiker.github.io/black-hole-light-paths/maths/</loc>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://nader-eloshaiker.github.io/black-hole-light-paths/privacy.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
 </urlset>

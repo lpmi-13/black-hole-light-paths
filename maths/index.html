@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- GoatCounter: privacy-friendly visit counter, no cookies, no personal data -->
+<script data-goatcounter="https://black-hole-light-paths.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Maths of a Spinning Black Hole · Black Hole Light Paths</title>
+<meta name="description" content="The equations behind the simulator: Kerr light paths, clock rates, orbits and tidal forces around a spinning black hole, with sources and where the page simplifies.">
+<meta name="author" content="Nader Eloshaiker">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://nader-eloshaiker.github.io/black-hole-light-paths/maths/">
+<meta name="theme-color" content="#06070b">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Black Hole Light Paths">
+<meta property="og:title" content="The Maths of a Spinning Black Hole">
+<meta property="og:description" content="The equations behind the simulator: Kerr light paths, clock rates, orbits and tidal forces around a spinning black hole, with sources and where the page simplifies.">
+<meta property="og:url" content="https://nader-eloshaiker.github.io/black-hole-light-paths/maths/">
+<meta property="og:image" content="https://nader-eloshaiker.github.io/black-hole-light-paths/assets/social-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ray-traced black hole with its accretion disk bent over and under the shadow.">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Maths of a Spinning Black Hole">
+<meta name="twitter:description" content="The equations behind the simulator: Kerr light paths, clock rates, orbits and tidal forces around a spinning black hole, with sources and where the page simplifies.">
+<meta name="twitter:image" content="https://nader-eloshaiker.github.io/black-hole-light-paths/assets/social-preview.png">
+<meta name="twitter:image:alt" content="Ray-traced black hole with its accretion disk bent over and under the shadow.">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Black Hole Light Paths",
+      "item": "https://nader-eloshaiker.github.io/black-hole-light-paths/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "The maths behind this",
+      "item": "https://nader-eloshaiker.github.io/black-hole-light-paths/maths/"
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../assets/site.css?v=576b41e868">
+</head>
+<body>
+<noscript><p style="padding:16px;color:#e7e9f0">This interactive simulation needs JavaScript and WebGL. Please enable JavaScript to see the black hole.</p></noscript>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <defs>
+        <symbol id="sym-endurance" viewBox="-14 -14 28 28"><line x1="0" y1="0" x2="7.07" y2="7.07" stroke="#8c94a8" stroke-width="0.8"/><line x1="0" y1="0" x2="-7.07" y2="7.07" stroke="#8c94a8" stroke-width="0.8"/><line x1="0" y1="0" x2="-7.07" y2="-7.07" stroke="#8c94a8" stroke-width="0.8"/><line x1="0" y1="0" x2="7.07" y2="-7.07" stroke="#8c94a8" stroke-width="0.8"/><circle r="10" fill="none" stroke="#e7e9f0" stroke-width="1.4"/><rect x="7.80" y="-2.20" width="4.4" height="4.4" rx="1" fill="#e7e9f0"/><rect x="6.46" y="2.80" width="4.4" height="4.4" rx="1" fill="#e7e9f0"/><rect x="2.80" y="6.46" width="4.4" height="4.4" rx="1" fill="#e7e9f0"/><rect x="-2.20" y="7.80" width="4.4" height="4.4" rx="1" fill="#e7e9f0"/><rect x="-7.20" y="6.46" width="4.4" height="4.4" rx="1" fill="#e7e9f0"/><rect x="-10.86" y="2.80" width="4.4" height="4.4" rx="1" fill="#e7e9f0"/><rect x="-12.20" y="-2.20" width="4.4" height="4.4" rx="1" fill="#e7e9f0"/><rect x="-10.86" y="-7.20" width="4.4" height="4.4" rx="1" fill="#e7e9f0"/><rect x="-7.20" y="-10.86" width="4.4" height="4.4" rx="1" fill="#e7e9f0"/><rect x="-2.20" y="-12.20" width="4.4" height="4.4" rx="1" fill="#e7e9f0"/><rect x="2.80" y="-10.86" width="4.4" height="4.4" rx="1" fill="#e7e9f0"/><rect x="6.46" y="-7.20" width="4.4" height="4.4" rx="1" fill="#e7e9f0"/><circle r="2.6" fill="#5fd4c4"/></symbol>
+        <symbol id="sym-ranger" viewBox="-14 -8 28 16"><path d="M-11 3 L-7 -4 L6 -3.5 L12 0 L6 3.5 Z" fill="#e7e9f0"/><path d="M-3 3.2 L-7 7 L1 3.4 Z" fill="#b9c0cf"/><path d="M-3 -3.4 L-7 -7 L1 -3.6 Z" fill="#b9c0cf"/><rect x="3" y="-1.6" width="4" height="2.2" rx="0.8" fill="#5fd4c4"/></symbol>
+        <symbol id="sym-tars" viewBox="-8 -12 16 24"><rect x="-7.2" y="-11" width="3.2" height="22" rx="0.6" fill="#a9b1c2"/><rect x="-3.6" y="-11" width="3.2" height="22" rx="0.6" fill="#c3c9d6"/><rect x="0" y="-11" width="3.2" height="22" rx="0.6" fill="#a9b1c2"/><rect x="3.6" y="-11" width="3.2" height="22" rx="0.6" fill="#c3c9d6"/><rect x="-6.6" y="-7" width="13.2" height="2.4" rx="0.6" fill="#5fd4c4"/></symbol>
+        <symbol id="sym-miller" viewBox="-10 -10 20 20"><circle r="9" fill="#2f6fbf"/><path d="M-8.06 4 C-5.4 2.6 -4.8 -5.8 1 -5.8 C5.2 -5.8 7 -2.4 5.4 .6 C5 -1.6 3.4 -2.8 1.8 -2.1 C-.7 -1 -.4 4 4 4.4 C5.6 4.5 7 4.3 8.06 4 A9 9 0 0 1 -8.06 4 Z" fill="#d9ecff"/><circle r="9" fill="none" stroke="#9cc6ff" stroke-width="1"/></symbol>
+      </defs>
+    </svg>
+<main class="wrap">
+  <nav class="route" aria-label="Pages">
+    <a class="route-home" href="../"><b>Black Hole</b><span>Light Paths</span></a>
+    <ol><li class="done"><a href="../"><span class="stop"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="currentColor" stroke="none"/><ellipse cx="12" cy="13" rx="9.5" ry="2.6"/><path d="M5.2 11.2a7 7 0 0 1 13.6 0"/></svg></span><span class="lab"><i>01</i><span>The picture</span></span></a></li><li class="done"><a href="../time/"><span class="stop"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.2 2"/></svg></span><span class="lab"><i>02</i><span>Time</span></span></a></li><li class="done"><a href="../interstellar/"><span class="stop"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="1.8"/><path d="M12 4v6.2M12 13.8V20M4 12h6.2M13.8 12H20"/></svg></span><span class="lab"><i>03</i><span>Interstellar</span></span></a></li><li class="done"><a href="../trip/"><span class="stop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.5c6 0 11 3.5 12.5 9"/><path d="M13.6 13.4l2.6 2.4 1.4-3.3"/><circle cx="18.5" cy="18.5" r="2" fill="currentColor" stroke="none"/></svg></span><span class="lab"><i>04</i><span>The trip</span></span></a></li><li class="here"><a href="./" aria-current="page"><span class="stop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 4.5c-1.6-.8-3.3 0-3.6 2l-1.8 11c-.3 2-2 2.8-3.6 2"/><path d="M8.5 11.5h6"/></svg></span><span class="lab"><i>05</i><span>The maths</span></span></a></li></ol>
+    <p class="route-count" aria-hidden="true">Stop <b>05</b> of 05 · The maths</p>
+  </nav>
+  <section class="eqs chapter" id="maths" aria-labelledby="mathsHead">
+    <div class="eqs-head chead">
+      <span class="ckicker">Chapter 5 · The maths</span>
+      <h1 id="mathsHead">The maths behind this</h1>
+      <p>Everything that moves on this page follows from a few standard results of general relativity. The page uses a spinning black hole, which becomes the non-spinning one when the spin is set to none. r<sub>s</sub> is the event horizon&#8217;s radius without spin, r is the distance from the centre, M is the mass and c is the speed of light.</p>
+    </div>
+    <div class="eqs-grid">
+      <div class="eqcard">
+        <h3>Size of the horizon</h3>
+        <code class="eq"><span>r<sub>s</sub> = 2GM / c&#178;</span><span>spinning: r<sub>+</sub> = &#189;r<sub>s</sub><span class="nb">(1 + &#8730;(1 &#8722; &#967;&#178;))</span></span></code>
+        <p>The mass sets the size. This gives every real-world size, from a 10-Sun black hole to Gargantua. &#967; is the spin as a fraction of the maximum: at full spin the horizon halves, and the disk&#8217;s inner edge, the closest gas can orbit, moves in from 3 r<sub>s</sub> to almost &#189; r<sub>s</sub>.</p>
+        <p class="src">Schwarzschild (1916); Kerr (1963); Bardeen, Press and Teukolsky (1972)</p>
+      </div>
+      <div class="eqcard">
+        <h3>How light bends</h3>
+        <code class="eq"><span>d&#178;u/d&#966;&#178; + u = (3/2) r<sub>s</sub> u&#178;</span><span>u = 1/r, no spin</span></code>
+        <p>The path of light around a hole without spin, where &#966; is the angle around the hole. With spin there is no equation this simple, so both views follow each ray step by step through the curved space of a spinning black hole, written in Kerr&#8211;Schild coordinates: short steps near the hole, where light bends hard, and longer ones far out. Spin drags rays slightly out of the side view&#8217;s slice, so it shows each path flattened onto it.</p>
+        <p class="src">Schwarzschild (1916); Kerr (1963); Misner, Thorne and Wheeler; Hartle</p>
+      </div>
+      <div class="eqcard">
+        <h3>Doppler brightening</h3>
+        <code class="eq"><span>g = 1 / <span class="nb">(u<sup>t</sup>(1 &#8722; &#937;L))</span></span><span>&#937; = &#8730;M / <span class="nb">(r<sup>3/2</sup> + a&#8730;M)</span></span></code>
+        <p>Light from gas orbiting at angular speed &#937; is shifted by g. u<sup>t</sup> is how much slower the gas&#8217;s clock runs, which weakens the light; L is the light&#8217;s angular momentum around the spin axis, which makes gas coming towards you brighter. a is the spin, in units where G = c = 1. Brightness scales with g&#179;, colour with g.</p>
+        <p class="src">Bardeen, Press and Teukolsky (1972); Rybicki and Lightman; Misner, Thorne and Wheeler</p>
+      </div>
+      <div class="eqcard">
+        <h3>How fast clocks run</h3>
+        <code class="eq"><span>no spin, hovering: &#8730;(1 &#8722; r<sub>s</sub>/r)</span><span>no spin, orbiting: &#8730;(1 &#8722; 3r<sub>s</sub>/2r)</span><span>spin, hovering: <span class="nb">&#8730;(&#916;r&#178; / A)</span></span><span>spin, orbiting: <span class="nb">r<sup>3/4</sup>&#8730;(r<sup>3/2</sup> &#8722; 3M&#8730;r + 2a&#8730;M)</span> / <span class="nb">(r<sup>3/2</sup> + a&#8730;M)</span></span></code>
+        <p>A clock&#8217;s rate compared with yours far away, in the disk&#8217;s plane. An orbiting clock is slower still, because its speed adds to the slowdown. With spin, <span class="nb">&#916; = r&#178; &#8722; 2Mr + a&#178;</span> and <span class="nb">A = (r&#178; + a&#178;)&#178; &#8722; a&#178;&#916;</span>, in units where G = c = 1; close in, nothing can stay still, so a hovering clock is carried round by the spin. These drive the time map, the clocks and Miller&#8217;s planet, whose orbit needs a spin within 1.3 &#215; 10<sup>&#8722;14</sup> of the maximum.</p>
+        <p class="src">Hartle; Misner, Thorne and Wheeler; Bardeen, Press and Teukolsky (1972)</p>
+      </div>
+      <div class="eqcard">
+        <h3>Light slows near the hole</h3>
+        <code class="eq"><span>c&#8242; = c(1 &#8722; u) / <span class="nb">&#8730;(cos&#178;&#945; + (1 &#8722; u) sin&#178;&#945;)</span></span><span>u = r<sub>s</sub>/r</span></code>
+        <p>The speed of light timed by your distant clock, for light heading at angle &#945; to the line to the centre. This is why the photons in the side view slow down near the hole.</p>
+        <p class="src">Shapiro (1964)</p>
+      </div>
+      <div class="eqcard">
+        <h3>Forces on the Endurance</h3>
+        <code class="eq"><span>hover: a = c&#178;r<sub>s</sub> / <span class="nb">(2r&#178;&#8730;(1 &#8722; r<sub>s</sub>/r))</span></span><span>with spin: <span class="nb">a = c&#178; (&#8730;&#916; / r) d(ln &#945;)/dr</span></span><span>stretch: &#916;a = c&#178;r<sub>s</sub> L / r&#179;</span></code>
+        <p>The thrust needed to hover, where &#945; is the hovering clock&#8217;s rate, and the difference in pull between your head and feet across your height L (2 m). These drive the survival section.</p>
+        <p class="src">Misner, Thorne and Wheeler; Hartle</p>
+      </div>
+    </div>
+    <div class="eqs-limits">
+      <h3>Where this page simplifies</h3>
+      <ul>
+        <li>Near a spinning hole, heights above the horizon are differences in the distance coordinate r, not lengths a ruler would measure. The stretch is the value for an observer turning with the hole; a ship carried round faster feels a little more. The side view times its photons with the non-spinning formula.</li>
+        <li>The disk&#8217;s brightness, colours, texture and rotation speed are artistic, chosen so the light paths are easy to see.</li>
+        <li>Doppler brightening has hand-tuned brightness. Inside 3 r<sub>s</sub>, where only a spinning hole keeps gas, the disk is dimmed so its extra heat shows as colour rather than glare.</li>
+        <li>Gravity settings between 0% and 100% aren&#8217;t a real black hole. They show how the bending grows.</li>
+        <li>The disk has no thickness, and each frame of the main picture is a snapshot that ignores the time light takes to travel.</li>
+        <li>In Cooper&#8217;s dive, rocks glow at about the gas&#8217;s temperature. Real rock would melt and boil away in gas hot enough to glow, so only the cooler outer disk could keep any. The rocks and dust are drawn far larger than real, and the dust&#8217;s speed is slowed down so it can be seen. Its direction, and the speed in the readout, are real.</li>
+      </ul>
+    </div>
+    <details class="sources"><summary>Sources</summary><p class="refs">Sources: K. Schwarzschild, &#8220;<a href="https://arxiv.org/abs/physics/9905030">On the gravitational field of a mass point according to Einstein&#8217;s theory</a>&#8221;, <i>Sitzungsberichte der K&#246;niglich Preussischen Akademie der Wissenschaften</i> (1916), 189 (English translation); R. P. Kerr, &#8220;<a href="https://doi.org/10.1103/PhysRevLett.11.237">Gravitational field of a spinning mass as an example of algebraically special metrics</a>&#8221;, <i>Physical Review Letters</i> 11, 237 (1963), whose coordinates both views use; C. W. Misner, K. S. Thorne and J. A. Wheeler, <i>Gravitation</i> (W. H. Freeman, 1973); J. B. Hartle, <i>Gravity: An Introduction to Einstein&#8217;s General Relativity</i> (Addison-Wesley, 2003); G. B. Rybicki and A. P. Lightman, <i>Radiative Processes in Astrophysics</i> (Wiley, 1979); I. I. Shapiro, &#8220;<a href="https://doi.org/10.1103/PhysRevLett.13.789">Fourth test of general relativity</a>&#8221;, <i>Physical Review Letters</i> 13, 789 (1964); J.-P. Luminet, &#8220;<a href="https://ui.adsabs.harvard.edu/abs/1979A%26A....75..228L/abstract">Image of a spherical black hole with thin accretion disk</a>&#8221;, <i>Astronomy and Astrophysics</i> 75, 228 (1979), the first computed picture of a black hole and its disk; J. M. Bardeen, W. H. Press and S. A. Teukolsky, &#8220;<a href="https://doi.org/10.1086/151796">Rotating black holes</a>&#8221;, <i>The Astrophysical Journal</i> 178, 347 (1972), for orbits around spinning black holes. Spins of the black holes you can pick: GW150914, B. P. Abbott et al. (LIGO and Virgo), &#8220;<a href="https://doi.org/10.1103/PhysRevLett.116.241102">Properties of the binary black hole merger GW150914</a>&#8221;, <i>Physical Review Letters</i> 116, 241102 (2016); M87*, M. Drew et al., &#8220;<a href="https://doi.org/10.3847/2041-8213/adc90e">New estimates of the spin and accretion rate of the black hole M87*</a>&#8221;, <i>The Astrophysical Journal Letters</i> 984, L31 (2025), which reads its value as probably a lower limit; Sagittarius A*, R. A. Daly et al., &#8220;<a href="https://doi.org/10.1093/mnras/stad3228">New black hole spin values for Sagittarius A* obtained with the outflow method</a>&#8221;, <i>Monthly Notices of the Royal Astronomical Society</i> 527, 428 (2024), 0.90 &#177; 0.06; Cygnus X-1, X. Zhao et al., &#8220;<a href="https://doi.org/10.3847/1538-4357/abbcd6">Re-estimating the spin parameter of the black hole in Cygnus X-1</a>&#8221;, <i>The Astrophysical Journal</i> 908, 117 (2021), above 0.9985, with its mass of 21 Suns from J. C. A. Miller-Jones et al., &#8220;<a href="https://doi.org/10.1126/science.abb3363">Cygnus X-1 contains a 21&#8211;solar mass black hole</a>&#8221;, <i>Science</i> 371, 1046 (2021).</p></details>
+  </section>
+  <nav class="onward" aria-label="Next page">
+    <a class="prev" href="../trip/"><small>&#8592; Back to stop 04</small><b>Could you survive a trip to Miller&#8217;s planet?</b></a>
+    <a class="next" href="../"><small>Back to the start · 01 of 05</small><b>Why you can see the back of the disk</b><span>Trace light around a spinning black hole, and see the far side of the disk bent over and under it.</span></a>
+  </nav>
+  <footer class="site-foot">
+    <p>Created by Nader Eloshaiker · <a href="https://www.linkedin.com/in/nadereloshaiker" rel="author">LinkedIn</a> · <a href="https://github.com/nader-eloshaiker">GitHub</a></p>
+    <p>Built with WebGL. Light paths follow the Kerr solution of general relativity, for a spinning black hole; disk colours are artistic. <a href="#maths">The maths behind this</a></p>
+    <p>Visits are counted with <a href="https://www.goatcounter.com/">GoatCounter</a>, which uses no cookies and collects no personal data. <a href="../privacy.html">Privacy</a></p>
+    <p><a href="https://github.com/nader-eloshaiker/black-hole-light-paths">Source code on GitHub</a> · <a href="https://github.com/nader-eloshaiker/black-hole-light-paths/blob/main/LICENSE">MIT licence</a> · <a href="https://github.com/nader-eloshaiker/black-hole-light-paths/issues">Report a problem</a></p>
+  </footer>
+</main>
+<script src="../assets/app.js?v=888df7418e"></script>
+</body>
+</html>
