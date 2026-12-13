@@ -582,7 +582,7 @@ select { -webkit-appearance: none; appearance: none; padding-right: 38px; text-o
 .route-home { display: grid; line-height: 1.15; text-decoration: none; color: var(--fg); flex: none; }
 .route-home b { font: 600 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; }
 .route-home span { font: 11px var(--mono); letter-spacing: .08em; color: var(--muted); }
-.route ol { list-style: none; margin: 0; padding: 0; flex: 1; display: grid; grid-template-columns: repeat(5, 1fr); position: relative; min-width: 0; }
+.route ol { list-style: none; margin: 0; padding: 0; flex: 1; display: grid; grid-template-columns: repeat(6, 1fr); position: relative; min-width: 0; }
 .route li { position: relative; display: flex; justify-content: center; min-width: 0; }
 /* the leg to the next stop: solid amber behind you, dashed grey ahead */
 .route li + li::before { content: ""; position: absolute; top: 17px; right: calc(50% + 21px); width: calc(100% - 42px); height: 0;
@@ -685,24 +685,22 @@ select { -webkit-appearance: none; appearance: none; padding-right: 38px; text-o
 .lrow.miller .fill, .lrow.miller .dot { background: #6aa5ef; }
 .lrow.miller .ltrack .band.on { background: rgba(106,165,239,0.2); }
 
-/* chapter 4: one leg of the trip at a time */
+/* chapter 4: the legs of the trip, one after another, with an index of them at the top */
 .legs { display: grid; gap: 18px; }
-.leg-tabs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
-.leg-tabs::-webkit-scrollbar { display: none; }
-.leg-tabs [role="tab"] { flex: 1 1 0; justify-content: flex-start; gap: 10px; min-height: 48px; padding: 8px 14px; background: transparent; box-shadow: none; color: var(--muted); }
-.leg-tabs [role="tab"]:hover { color: var(--fg); }
-.leg-tabs [role="tab"][aria-selected="true"] { background: var(--panel); border-color: var(--scale); color: var(--fg); }
+.leg-index { display: flex; flex-wrap: wrap; gap: 6px; }
+.leg-index a { flex: 1 1 0; display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 14px; border: 1px solid var(--line); border-radius: var(--sq-ctl); corner-shape: squircle; color: var(--muted); text-decoration: none; white-space: nowrap; }
+.leg-index a:hover { color: var(--fg); border-color: var(--scale); }
 .lnum { display: grid; place-items: center; width: 24px; height: 24px; flex: none; border-radius: 8px; corner-shape: squircle; font: 600 12px var(--mono); background: var(--btn); color: var(--fg); }
-[aria-selected="true"] .lnum { background: var(--scale); color: #06070b; }
-@media (max-width: 760px) { .leg-tabs [role="tab"] { flex: 0 0 auto; } }
-.leg-panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px 40px; align-items: start; }
+.leg-index a:hover .lnum { background: var(--scale); color: #06070b; }
+@media (max-width: 760px) { .leg-index a { flex: 1 1 40%; padding: 8px 10px; } }
+.leg-panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px 40px; align-items: start; scroll-margin-top: 90px; }
+.leg-panel + .leg-panel { border-top: 1px solid var(--line); padding-top: 28px; }
+.legs { gap: 28px; }
 @media (min-width: 900px) { .leg-panel { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 .leg-fig .dg { margin: 0; }
 .leg-text { display: grid; gap: 10px; align-content: start; }
 .leg-text h3 { font-family: var(--display); font-weight: 500; font-size: 21px; margin: 0; text-wrap: balance; }
 .leg-text .why { margin-top: 4px; }
-.leg-nav { display: flex; justify-content: space-between; gap: 10px; }
-.leg-nav button[disabled] { visibility: hidden; }
 
 /* sources and long reference lists: one click away */
 .sources summary { cursor: pointer; font-size: 14px; font-weight: 500; color: var(--muted); }
@@ -990,13 +988,13 @@ select { -webkit-appearance: none; appearance: none; padding-right: 38px; text-o
         <p>Follow the Endurance crew from arrival to the planet. Each leg of the trip has its own danger, and gravity itself is not the one you&#8217;d expect.</p>
     </div>
     <div class="legs">
-      <div class="leg-tabs" role="tablist" aria-label="Legs of the trip">
-      <button type="button" role="tab" id="legTab1" aria-controls="leg1" aria-selected="true"><span class="lnum">1</span><span class="lname2">Catch the planet</span></button>
-      <button type="button" role="tab" id="legTab2" aria-controls="leg2" aria-selected="false" tabindex="-1"><span class="lnum">2</span><span class="lname2">Cross the disk</span></button>
-      <button type="button" role="tab" id="legTab3" aria-controls="leg3" aria-selected="false" tabindex="-1"><span class="lnum">3</span><span class="lname2">Get close</span></button>
-      <button type="button" role="tab" id="legTab4" aria-controls="leg4" aria-selected="false" tabindex="-1"><span class="lnum">4</span><span class="lname2">Stay there</span></button>
-      </div>
-    <div class="leg-panel" role="tabpanel" id="leg1" aria-labelledby="legTab1">
+      <nav class="leg-index" aria-label="Legs of the trip">
+        <a href="#leg1"><span class="lnum">1</span><span class="lname2">Catch the planet</span></a>
+        <a href="#leg2"><span class="lnum">2</span><span class="lname2">Cross the disk</span></a>
+        <a href="#leg3"><span class="lnum">3</span><span class="lname2">Get close</span></a>
+        <a href="#leg4"><span class="lnum">4</span><span class="lname2">Stay there</span></a>
+      </nav>
+    <article class="leg-panel" id="leg1">
       <div class="leg-fig">
           <svg class="dg" viewBox="0 0 320 190" role="img" aria-labelledby="lg1t">
             <title id="lg1t">Animation: the Endurance arrives from far away, whips around a massive object in a gravitational slingshot, and drops into a fast orbit around Gargantua beside Miller's planet.</title>
@@ -1023,8 +1021,8 @@ select { -webkit-appearance: none; appearance: none; padding-right: 38px; text-o
             <li>That object is itself moving around Gargantua, so the new direction adds to (or takes away from) the ship&#8217;s speed around Gargantua. Think of a tennis ball coming off a swinging racquet. In the film, Cooper plans to use a neutron star.</li>
           </ol>
       </div>
-    </div>
-    <div class="leg-panel" role="tabpanel" id="leg2" aria-labelledby="legTab2" hidden>
+    </article>
+    <article class="leg-panel" id="leg2">
       <div class="leg-fig">
           <svg class="dg" viewBox="0 0 320 190" role="img" aria-labelledby="lg2t">
             <title id="lg2t">Animation in two parts. First a busy disk: a clump of gas spirals in, heats from red to white to X-ray hot, and X-rays hit the Ranger diving over the disk. Then Gargantua's quiet disk: the gas only gets as hot as the Sun's surface, gives off ordinary light and no X-rays, and the Ranger is safe.</title>
@@ -1095,8 +1093,8 @@ select { -webkit-appearance: none; appearance: none; padding-right: 38px; text-o
             <li>Kip Thorne, the film&#8217;s science adviser, gave Gargantua an &#8220;anemic&#8221; disk: only a trickle of gas, about as hot as the Sun&#8217;s surface. It shines in ordinary light rather than X-rays, so the crew can survive close to it.</li>
           </ol>
       </div>
-    </div>
-    <div class="leg-panel" role="tabpanel" id="leg3" aria-labelledby="legTab3" hidden>
+    </article>
+    <article class="leg-panel" id="leg3">
       <div class="leg-fig">
           <svg class="dg" viewBox="0 0 320 190" role="img" aria-labelledby="lg3t">
             <title id="lg3t">Animation: an astronaut falling feet-first into a 10-Sun black hole is stretched like a noodle. Cooper and TARS falling towards Gargantua stay unharmed.</title>
@@ -1144,8 +1142,8 @@ select { -webkit-appearance: none; appearance: none; padding-right: 38px; text-o
             <li>Gargantua&#8217;s edge is 300 million km out. Your 2 m is nothing by comparison, so head and feet feel the same pull.</li>
           </ol>
       </div>
-    </div>
-    <div class="leg-panel" role="tabpanel" id="leg4" aria-labelledby="legTab4" hidden>
+    </article>
+    <article class="leg-panel" id="leg4">
       <div class="leg-fig">
           <svg class="dg" viewBox="0 0 320 190" role="img" aria-labelledby="lg4t">
             <title id="lg4t">Animation in two parts. First, Miller's planet's orbit split into steps: it coasts sideways in a straight line and drifts farther from Gargantua, then falls back in by exactly the same amount, so it ends each step at the same distance. A gauge shows the distance rising and returning. Then the steps shrink until both happen at once: a smooth circular orbit at a constant distance.</title>
@@ -1206,54 +1204,8 @@ select { -webkit-appearance: none; appearance: none; padding-right: 38px; text-o
             <li>Because everything falls together, nobody aboard feels a thing, just as astronauts float on the Space Station. That&#8217;s how the Endurance can wait in orbit while Romilly ages 23 years, without burning any fuel.</li>
           </ol>
       </div>
+    </article>
     </div>
-      <div class="leg-nav">
-        <button type="button" id="legPrev"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>Previous leg</span></button>
-        <button type="button" id="legNext" class="primary"><span>Next leg</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-      </div>
-    </div>
-
-    <figure class="dive-fig" id="dive" aria-labelledby="diveHead">
-      <h3 id="diveHead">Cooper&#8217;s dive into Gargantua</h3>
-      <p>At the end of the film, Cooper falls into Gargantua. Follow his fall, ray-traced live: what he sees from the Ranger, and what the Endurance, waiting farther out, sees of him.</p>
-      <div class="dive-grid">
-        <div class="dive-main">
-          <div class="dive-head"><b>Cooper&#8217;s view</b><span id="diveLook">looking ahead, at Gargantua</span></div>
-          <div class="view dive-view" id="diveWrap"><canvas id="diveGl" aria-label="Ray-traced view from Cooper&#8217;s Ranger as it falls into Gargantua"></canvas><canvas id="diveDust" aria-hidden="true"></canvas></div>
-          <dl class="dive-read">
-            <dt>Height above the event horizon</dt><dd id="dvH"></dd>
-            <dt>Speed past anything hovering there</dt><dd id="dvV"></dd>
-            <dt>Cooper&#8217;s clock since he left</dt><dd id="dvT"></dd>
-            <dt>Dust streaming past him</dt><dd id="dvD"></dd>
-          </dl>
-        </div>
-        <div class="card dive-side">
-          <h4>What the Endurance sees</h4>
-          <p class="dive-note">The Endurance waits farther out on the same line, watching the Ranger fall away from it towards Gargantua. Light from the Ranger has to climb out of ever deeper gravity to reach the ship, so it arrives later, redder and fainter. The strip underneath shows where the Ranger really is.</p>
-          <canvas id="diveEnd" aria-label="The Endurance's view towards Gargantua: the Ranger falls away towards the black hole's shadow, its light reddening and fading. Below, a strip shows the Endurance, the Ranger and the horizon on one line."></canvas>
-          <dl class="dive-read">
-            <dt>Endurance&#8217;s clock when it sees this moment</dt><dd id="dvU"></dd>
-            <dt>Its light waves are stretched</dt><dd id="dvZ"></dd>
-            <dt>Brightness, compared with when it left</dt><dd id="dvB"></dd>
-          </dl>
-        </div>
-      </div>
-      <p class="dive-cap" id="diveCap" aria-live="polite"></p>
-      <div class="dive-ctl">
-        <button type="button" class="primary" id="divePlay"></button>
-        <button type="button" id="diveBack" aria-pressed="false"></button>
-        <label class="sr-only" for="diveS">How far into the fall</label>
-        <input type="range" id="diveS" min="0" max="1000" step="1" value="0">
-      </div>
-      <ol class="why two" aria-label="Why">
-        <li>Falling freely feels like floating: Cooper, the Ranger and everything in it fall together, so nothing presses on him. Gargantua is so big that the stretch from head to feet stays below a hundred-thousandth of Earth&#8217;s gravity, even at the horizon.</li>
-        <li>He skims 3&#176; above the disk, through the dust and gravel over it, with rocks in the disk just below. They circle the hole while he falls straight in, so they stream past him, close to light speed near the end. The streaks show which way they go. A single gram of it would hit with the energy of a small nuclear bomb.</li>
-        <li>Ahead, Gargantua&#8217;s shadow grows as he falls: more and more of the directions he can look in lead into the hole. Close to the horizon, light from the disk&#8217;s inner edge, bent round and round the hole, fills most of the view. Where it fades to black, its waves were stretched too far to see.</li>
-        <li>Behind him, the universe does not vanish. Press <b>Look back</b>: the Endurance and the stars stay in view all the way down. He does not see the universe&#8217;s whole future flash past. Only something hovering just above the horizon would.</li>
-        <li>Light from each moment has farther to climb out. From close to the horizon it takes days, then years, to reach the Endurance, so the Endurance sees the Ranger slow down, redden, fade and freeze.</li>
-        <li>The horizon has no surface and no marker. Cooper crosses it after <span id="diveTau">5 hours 39 minutes</span> on his own clock and notices nothing. After that, no light he sends can get out. What he finds inside, the film&#8217;s tesseract, is fiction.</li>
-      </ol>
-    </figure>
 
     <figure class="gravity-fig" aria-labelledby="gfHead">
       <h3 id="gfHead">Not a cosmic vacuum cleaner</h3>
@@ -1342,9 +1294,56 @@ select { -webkit-appearance: none; appearance: none; padding-right: 38px; text-o
     </figure>
   </section>
 
+  <section class="fall chapter" id="dive-chapter" aria-labelledby="diveHead">
+    <div class="chead">
+      <span class="ckicker">Chapter 5 · The dive</span>
+      <h2 id="diveHead">Cooper&#8217;s dive into Gargantua</h2>
+        <p>At the end of the film, Cooper falls into Gargantua. Follow his fall, ray-traced live: what he sees from the Ranger, and what the Endurance, waiting farther out, sees of him.</p>
+    </div>
+    <figure class="dive-fig" id="dive" aria-label="Cooper&#8217;s dive, ray-traced live">
+      <div class="dive-grid">
+        <div class="dive-main">
+          <div class="dive-head"><b>Cooper&#8217;s view</b><span id="diveLook">looking ahead, at Gargantua</span></div>
+          <div class="view dive-view" id="diveWrap"><canvas id="diveGl" aria-label="Ray-traced view from Cooper&#8217;s Ranger as it falls into Gargantua"></canvas><canvas id="diveDust" aria-hidden="true"></canvas></div>
+          <dl class="dive-read">
+            <dt>Height above the event horizon</dt><dd id="dvH"></dd>
+            <dt>Speed past anything hovering there</dt><dd id="dvV"></dd>
+            <dt>Cooper&#8217;s clock since he left</dt><dd id="dvT"></dd>
+            <dt>Dust streaming past him</dt><dd id="dvD"></dd>
+          </dl>
+        </div>
+        <div class="card dive-side">
+          <h4>What the Endurance sees</h4>
+          <p class="dive-note">The Endurance waits farther out on the same line, watching the Ranger fall away from it towards Gargantua. Light from the Ranger has to climb out of ever deeper gravity to reach the ship, so it arrives later, redder and fainter. The strip underneath shows where the Ranger really is.</p>
+          <canvas id="diveEnd" aria-label="The Endurance's view towards Gargantua: the Ranger falls away towards the black hole's shadow, its light reddening and fading. Below, a strip shows the Endurance, the Ranger and the horizon on one line."></canvas>
+          <dl class="dive-read">
+            <dt>Endurance&#8217;s clock when it sees this moment</dt><dd id="dvU"></dd>
+            <dt>Its light waves are stretched</dt><dd id="dvZ"></dd>
+            <dt>Brightness, compared with when it left</dt><dd id="dvB"></dd>
+          </dl>
+        </div>
+      </div>
+      <p class="dive-cap" id="diveCap" aria-live="polite"></p>
+      <div class="dive-ctl">
+        <button type="button" class="primary" id="divePlay"></button>
+        <button type="button" id="diveBack" aria-pressed="false"></button>
+        <label class="sr-only" for="diveS">How far into the fall</label>
+        <input type="range" id="diveS" min="0" max="1000" step="1" value="0">
+      </div>
+      <ol class="why two" aria-label="Why">
+        <li>Falling freely feels like floating: Cooper, the Ranger and everything in it fall together, so nothing presses on him. Gargantua is so big that the stretch from head to feet stays below a hundred-thousandth of Earth&#8217;s gravity, even at the horizon.</li>
+        <li>He skims 3&#176; above the disk, through the dust and gravel over it, with rocks in the disk just below. They circle the hole while he falls straight in, so they stream past him, close to light speed near the end. The streaks show which way they go. A single gram of it would hit with the energy of a small nuclear bomb.</li>
+        <li>Ahead, Gargantua&#8217;s shadow grows as he falls: more and more of the directions he can look in lead into the hole. Close to the horizon, light from the disk&#8217;s inner edge, bent round and round the hole, fills most of the view. Where it fades to black, its waves were stretched too far to see.</li>
+        <li>Behind him, the universe does not vanish. Press <b>Look back</b>: the Endurance and the stars stay in view all the way down. He does not see the universe&#8217;s whole future flash past. Only something hovering just above the horizon would.</li>
+        <li>Light from each moment has farther to climb out. From close to the horizon it takes days, then years, to reach the Endurance, so the Endurance sees the Ranger slow down, redden, fade and freeze.</li>
+        <li>The horizon has no surface and no marker. Cooper crosses it after <span id="diveTau">5 hours 39 minutes</span> on his own clock and notices nothing. After that, no light he sends can get out. What he finds inside, the film&#8217;s tesseract, is fiction.</li>
+      </ol>
+    </figure>
+  </section>
+
   <section class="eqs chapter" id="maths" aria-labelledby="mathsHead">
     <div class="eqs-head chead">
-      <span class="ckicker">Chapter 5 · The maths</span>
+      <span class="ckicker">Chapter 6 · The maths</span>
       <h2 id="mathsHead">The maths behind this</h2>
       <p>Everything that moves on this page follows from a few standard results of general relativity. The page uses a spinning black hole, which becomes the non-spinning one when the spin is set to none. r<sub>s</sub> is the event horizon&#8217;s radius without spin, r is the distance from the centre, M is the mass and c is the speed of light.</p>
     </div>
@@ -3072,31 +3071,6 @@ void main(){
     }, { passive: true });
     route.addEventListener('focusin', () => route.classList.remove('away'));
   }
-
-  /* ---------------- the trip, one leg at a time ---------------- */
-  const legTabs = [...document.querySelectorAll('.leg-tabs [role="tab"]')];
-  let legI = 0;
-  function showLeg(i, focus) {
-    legI = i;
-    legTabs.forEach((t, j) => {
-      t.setAttribute('aria-selected', String(i === j)); t.tabIndex = i === j ? 0 : -1;
-      $(t.getAttribute('aria-controls')).hidden = i !== j;
-    });
-    $('legPrev').disabled = i === 0; $('legNext').disabled = i === legTabs.length - 1;
-    if (focus) legTabs[i].focus();
-  }
-  legTabs.forEach((t, i) => {
-    t.addEventListener('click', () => showLeg(i));
-    t.addEventListener('keydown', ev => {
-      const n = legTabs.length, k = { ArrowRight: 1, ArrowLeft: -1 }[ev.key];
-      if (k) { ev.preventDefault(); showLeg((i + k + n) % n, true); }
-      else if (ev.key === 'Home' || ev.key === 'End') { ev.preventDefault(); showLeg(ev.key === 'Home' ? 0 : n - 1, true); }
-    });
-  });
-  const legStep = d => { showLeg(legI + d); const box = document.querySelector('.legs'); if (box.getBoundingClientRect().top < 0) box.scrollIntoView({ block: 'start', behavior: reduceMotion ? 'auto' : 'smooth' }); };
-  $('legPrev').addEventListener('click', () => legStep(-1));
-  $('legNext').addEventListener('click', () => legStep(1));
-  showLeg(0);
 
   /* ---------------- Cooper's dive into Gargantua ---------------- */
   // Cooper falls freely from 10 horizon radii, 3 degrees above the disk, as if dropped from rest far away with no

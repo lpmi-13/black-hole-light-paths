@@ -35,6 +35,8 @@ ICONS = {
     'interstellar': '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="1.8"/><path d="M12 4v6.2M12 13.8V20M4 12h6.2M13.8 12H20"/>',
     # a trajectory falling inwards
     'survive': '<path d="M3.5 5.5c6 0 11 3.5 12.5 9"/><path d="M13.6 13.4l2.6 2.4 1.4-3.3"/><circle cx="18.5" cy="18.5" r="2" fill="currentColor" stroke="none"/>',
+    # a small craft falling straight down into a hole
+    'dive-chapter': '<ellipse cx="12" cy="18" rx="8.5" ry="2.4"/><circle cx="12" cy="17.6" r="2.2" fill="currentColor" stroke="none"/><path d="M12 3.5v8.5"/><path d="M9.2 9.4l2.8 2.8 2.8-2.8"/>',
     # an integral sign
     'maths': '<path d="M15.5 4.5c-1.6-.8-3.3 0-3.6 2l-1.8 11c-.3 2-2 2.8-3.6 2"/><path d="M8.5 11.5h6"/>',
 }
@@ -51,9 +53,13 @@ PAGES = [
          desc='Why Interstellar&#39;s Gargantua has a halo over the top and an arch underneath, why an hour on Miller&#39;s planet costs seven years, and why that needs a black hole spinning almost as fast as physics allows.',
          blurb='Why Gargantua looks the way it does, and why it has to spin so fast.'),
     dict(id='survive', slug='trip/', nav='The trip',
-         title='Could You Survive a Trip to Miller&#39;s Planet? Cooper&#39;s Dive · Black Hole Light Paths',
-         desc='Could a crew survive the trip to Miller&#39;s planet? Tidal forces, X-rays and the disk&#39;s heat, then Cooper&#39;s fall into Gargantua, ray-traced live from the Ranger.',
-         blurb='Gravity, X-rays and heat on the way in, then ride along on Cooper&#8217;s fall into Gargantua.'),
+         title='Could You Survive a Trip to Miller&#39;s Planet? · Black Hole Light Paths',
+         desc='Could a crew survive the trip to Miller&#39;s planet? The slingshot in, the disk&#39;s X-rays and heat, tidal forces up close, and why the planet stays in orbit.',
+         blurb='Gravity, X-rays and heat on the way in, one leg at a time.'),
+    dict(id='dive-chapter', slug='dive/', nav='The dive',
+         title='Falling Into a Black Hole: Cooper&#39;s Dive Into Gargantua · Black Hole Light Paths',
+         desc='Ride along as Cooper falls into Gargantua, ray-traced live from the Ranger: what he sees ahead and behind, and how the Endurance sees him redden, fade and freeze.',
+         blurb='Ride along as Cooper falls into Gargantua, and see what the Endurance sees of him.'),
     dict(id='maths', slug='maths/', nav='The maths',
          title='The Maths of a Spinning Black Hole · Black Hole Light Paths',
          desc='The equations behind the simulator: Kerr light paths, clock rates, orbits and tidal forces around a spinning black hole, with sources and where the page simplifies.',
@@ -212,8 +218,8 @@ def route(p):
     return ('  <nav class="route" aria-label="Pages">\n'
             '    <a class="route-home" href="%s"><b>Black Hole</b><span>Light Paths</span></a>\n'
             '    <ol>%s</ol>\n'
-            '    <p class="route-count" aria-hidden="true">Stop <b>%02d</b> of 05 · %s</p>\n'
-            '  </nav>\n') % (href_to(p, PAGES[0]) or './', ''.join(items), k + 1, p['nav'])
+            '    <p class="route-count" aria-hidden="true">Stop <b>%02d</b> of %02d · %s</p>\n'
+            '  </nav>\n') % (href_to(p, PAGES[0]) or './', ''.join(items), k + 1, len(PAGES), p['nav'])
 
 
 def onward(p):
@@ -225,11 +231,11 @@ def onward(p):
                    % ('' if k < len(PAGES) - 1 else '', href_to(p, q), k, heading(q)))
     if k < len(PAGES) - 1:
         q = PAGES[k + 1]
-        out.append('<a class="next%s" href="%s"><small>Next stop · %02d of 05</small><b>%s</b><span>%s</span></a>'
-                   % ('' if k > 0 else ' only', href_to(p, q), k + 2, heading(q), q['blurb']))
+        out.append('<a class="next%s" href="%s"><small>Next stop · %02d of %02d</small><b>%s</b><span>%s</span></a>'
+                   % ('' if k > 0 else ' only', href_to(p, q), k + 2, len(PAGES), heading(q), q['blurb']))
     else:
-        out.append('<a class="next" href="%s"><small>Back to the start · 01 of 05</small><b>%s</b><span>%s</span></a>'
-                   % (href_to(p, PAGES[0]), heading(PAGES[0]), PAGES[0]['blurb']))
+        out.append('<a class="next" href="%s"><small>Back to the start · 01 of %02d</small><b>%s</b><span>%s</span></a>'
+                   % (href_to(p, PAGES[0]), len(PAGES), heading(PAGES[0]), PAGES[0]['blurb']))
     return '  <nav class="onward" aria-label="Next page">\n    %s\n  </nav>\n' % '\n    '.join(out)
 
 
