@@ -441,6 +441,7 @@ select { -webkit-appearance: none; appearance: none; padding-right: 38px; text-o
 .dive-head b { font: 500 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
 .dive-head span { font: 12px var(--mono); color: var(--muted); }
 .dive-view { aspect-ratio: 16 / 10; }
+#diveDust { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .dive-side { align-content: start; }
 .dive-side h4 { margin: 0; font-family: var(--display); font-weight: 500; font-size: 16px; }
 #diveEnd { width: 100%; aspect-ratio: 16 / 9; display: block; border-radius: 12px; background: #000; border: 1px solid var(--line); }
@@ -1175,11 +1176,12 @@ select { -webkit-appearance: none; appearance: none; padding-right: 38px; text-o
       <div class="dive-grid">
         <div class="dive-main">
           <div class="dive-head"><b>Cooper&#8217;s view</b><span id="diveLook">looking ahead, at Gargantua</span></div>
-          <div class="view dive-view" id="diveWrap"><canvas id="diveGl" aria-label="Ray-traced view from Cooper&#8217;s Ranger as it falls into Gargantua"></canvas></div>
+          <div class="view dive-view" id="diveWrap"><canvas id="diveGl" aria-label="Ray-traced view from Cooper&#8217;s Ranger as it falls into Gargantua"></canvas><canvas id="diveDust" aria-hidden="true"></canvas></div>
           <dl class="dive-read">
             <dt>Height above the event horizon</dt><dd id="dvH"></dd>
             <dt>Speed past anything hovering there</dt><dd id="dvV"></dd>
             <dt>Cooper&#8217;s clock since he left</dt><dd id="dvT"></dd>
+            <dt>Dust streaming past him</dt><dd id="dvD"></dd>
           </dl>
         </div>
         <div class="card dive-side">
@@ -1201,10 +1203,11 @@ select { -webkit-appearance: none; appearance: none; padding-right: 38px; text-o
       </div>
       <ol class="why two" aria-label="Why">
         <li>Falling freely feels like floating: Cooper, the Ranger and everything in it fall together, so nothing presses on him. Gargantua is so big that the stretch from head to feet stays below a hundred-thousandth of Earth&#8217;s gravity, even at the horizon.</li>
+        <li>He skims 3&#176; above the disk, through the dust and gravel over it, with rocks in the disk just below. They circle the hole while he falls straight in, so they stream past him, close to light speed near the end. The streaks show which way they go. A single gram of it would hit with the energy of a small nuclear bomb.</li>
         <li>Ahead, Gargantua&#8217;s shadow grows as he falls: more and more of the directions he can look in lead into the hole. Close to the horizon, light from the disk&#8217;s inner edge, bent round and round the hole, fills most of the view. Where it fades to black, its waves were stretched too far to see.</li>
         <li>Behind him, the universe does not vanish. Press <b>Look back</b>: the Endurance and the stars stay in view all the way down. He does not see the universe&#8217;s whole future flash past. Only something hovering just above the horizon would.</li>
         <li>Light from each moment has farther to climb out. From close to the horizon it takes days, then years, to reach the Endurance, so the Endurance sees the Ranger slow down, redden, fade and freeze.</li>
-        <li>The horizon has no surface and no marker. Cooper crosses it after 5 hours 39 minutes on his own clock and notices nothing. After that, no light he sends can get out. What he finds inside, the film&#8217;s tesseract, is fiction.</li>
+        <li>The horizon has no surface and no marker. Cooper crosses it after <span id="diveTau">5 hours 39 minutes</span> on his own clock and notices nothing. After that, no light he sends can get out. What he finds inside, the film&#8217;s tesseract, is fiction.</li>
       </ol>
     </figure>
 
@@ -1347,6 +1350,7 @@ select { -webkit-appearance: none; appearance: none; padding-right: 38px; text-o
         <li>Doppler brightening has hand-tuned brightness. Inside 3 r<sub>s</sub>, where only a spinning hole keeps gas, the disk is dimmed so its extra heat shows as colour rather than glare.</li>
         <li>Gravity settings between 0% and 100% aren&#8217;t a real black hole. They show how the bending grows.</li>
         <li>The disk has no thickness, and each frame of the main picture is a snapshot that ignores the time light takes to travel.</li>
+          <li>In Cooper&#8217;s dive, the rocks and dust are drawn far larger than real, and the dust&#8217;s speed is slowed down so it can be seen. Its direction, and the speed in the readout, are real.</li>
       </ul>
     </div>
     <details class="sources"><summary>Sources</summary><p class="refs">Sources: K. Schwarzschild, &#8220;<a href="https://arxiv.org/abs/physics/9905030">On the gravitational field of a mass point according to Einstein&#8217;s theory</a>&#8221;, <i>Sitzungsberichte der K&#246;niglich Preussischen Akademie der Wissenschaften</i> (1916), 189 (English translation); R. P. Kerr, &#8220;<a href="https://doi.org/10.1103/PhysRevLett.11.237">Gravitational field of a spinning mass as an example of algebraically special metrics</a>&#8221;, <i>Physical Review Letters</i> 11, 237 (1963), whose coordinates both views use; C. W. Misner, K. S. Thorne and J. A. Wheeler, <i>Gravitation</i> (W. H. Freeman, 1973); J. B. Hartle, <i>Gravity: An Introduction to Einstein&#8217;s General Relativity</i> (Addison-Wesley, 2003); G. B. Rybicki and A. P. Lightman, <i>Radiative Processes in Astrophysics</i> (Wiley, 1979); I. I. Shapiro, &#8220;<a href="https://doi.org/10.1103/PhysRevLett.13.789">Fourth test of general relativity</a>&#8221;, <i>Physical Review Letters</i> 13, 789 (1964); J.-P. Luminet, &#8220;<a href="https://ui.adsabs.harvard.edu/abs/1979A%26A....75..228L/abstract">Image of a spherical black hole with thin accretion disk</a>&#8221;, <i>Astronomy and Astrophysics</i> 75, 228 (1979), the first computed picture of a black hole and its disk; J. M. Bardeen, W. H. Press and S. A. Teukolsky, &#8220;<a href="https://doi.org/10.1086/151796">Rotating black holes</a>&#8221;, <i>The Astrophysical Journal</i> 178, 347 (1972), for orbits around spinning black holes. Spins of the black holes you can pick: GW150914, B. P. Abbott et al. (LIGO and Virgo), &#8220;<a href="https://doi.org/10.1103/PhysRevLett.116.241102">Properties of the binary black hole merger GW150914</a>&#8221;, <i>Physical Review Letters</i> 116, 241102 (2016); M87*, M. Drew et al., &#8220;<a href="https://doi.org/10.3847/2041-8213/adc90e">New estimates of the spin and accretion rate of the black hole M87*</a>&#8221;, <i>The Astrophysical Journal Letters</i> 984, L31 (2025), which reads its value as probably a lower limit; Sagittarius A*, R. A. Daly et al., &#8220;<a href="https://doi.org/10.1093/mnras/stad3228">New black hole spin values for Sagittarius A* obtained with the outflow method</a>&#8221;, <i>Monthly Notices of the Royal Astronomical Society</i> 527, 428 (2024), 0.90 &#177; 0.06; Cygnus X-1, X. Zhao et al., &#8220;<a href="https://doi.org/10.3847/1538-4357/abbcd6">Re-estimating the spin parameter of the black hole in Cygnus X-1</a>&#8221;, <i>The Astrophysical Journal</i> 908, 117 (2021), above 0.9985, with its mass of 21 Suns from J. C. A. Miller-Jones et al., &#8220;<a href="https://doi.org/10.1126/science.abb3363">Cygnus X-1 contains a 21&#8211;solar mass black hole</a>&#8221;, <i>Science</i> 371, 1046 (2021).</p></details>
@@ -1547,7 +1551,7 @@ select { -webkit-appearance: none; appearance: none; padding-right: 38px; text-o
   /* ---------------- WebGL ray tracer ---------------- */
   const gl = $('gl').getContext('webgl', { antialias: false, preserveDrawingBuffer: false });
   const uni = {};
-  const FS = `
+  const FS = `#extension GL_OES_standard_derivatives : enable
 precision highp float;
 uniform vec2 uRes; uniform float uInc; uniform float uK; uniform float uTime; uniform float uMode; uniform float uDop;
 uniform vec3 uShip; uniform vec3 uShipN; uniform float uA; uniform float uRin; uniform float uRp;
@@ -1556,7 +1560,41 @@ const float RIN=${RIN.toFixed(1)}; const float ROUT=${ROUT.toFixed(1)}; const fl
 const float SWIRL=16.;   // seconds of winding before a disk texture is replaced
 float M;   // the hole's mass, in units where the horizon radius is 2M = 1 at full gravity
 float PT;  // the ray's p_t: -1 for the main view (energy 1); for Cooper's dive it is set per pixel
+vec3 gE;   // Cooper's dive: where a disk hit is shaded, the ray's direction from the hit back towards the camera
+float gPath;  // and roughly how far the light has come, to fade rocks smaller than a pixel
+float gRock; vec2 gCell;  // how much a rock covers the hit, and the hit's place in the rock grid (in cells)
 float hash(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
+// Cooper's dive: rocks in the disk. The plane is cut into cells, 5% of the radius across (in ln r and angle), each
+// band of cells turning at its own speed, so inner rocks pass outer ones. A cell holds one rock or none: a ball
+// centred in the plane. Walk a few cells back along the ray from where it meets the disk, towards the camera, and
+// see whether it passes through a rock first. Only a handful of hashes per pixel, once per ray.
+const float DL=.05;
+float rockCover(vec3 hit, vec3 e){
+  float a2=uA*uA, cover=0.;
+  float rh0=sqrt(max(dot(hit.xz,hit.xz)-a2,1e-6));
+  float pix=2.*uFov/uRes.y;
+  if(.24*DL*rh0/max(gPath,1e-3)<.8*pix) return 0.;          // even the biggest rock here is under a pixel
+  float dt=.6*DL*rh0/max(length(e.xz),.05), tmax=.3*DL*rh0/max(abs(e.y),1e-3);
+  for(int k=0;k<6;k++){
+    float t=float(k)*dt; if(t>tmax+dt) break;
+    vec3 q=hit+e*t; float rq=sqrt(max(dot(q.xz,q.xz)-a2,1e-6));
+    float band=floor(log(rq)/DL); float rb=exp((band+.5)*DL);
+    float spin=4.*uTime/(rb*sqrt(rb));                      // same sped-up turning as the gas
+    float NC=floor(6.2831853/DL);
+    float j=floor(fract((atan(q.z,q.x)-spin)/6.2831853)*NC);
+    vec2 id=vec2(band,j);
+    if(hash(id)>.28) continue;
+    vec2 jt=vec2(hash(id+3.1),hash(id+7.7))*.5+.25;
+    float rc=exp((band+jt.x)*DL), pc=(j+jt.y)/NC*6.2831853+spin;
+    vec3 c=vec3(cos(pc),0.,sin(pc))*sqrt(rc*rc+a2);
+    float rad=(.1+.14*hash(id+11.3))*DL*rc;
+    vec3 w=c-hit; float tc=dot(w,e), d2=dot(w,w)-tc*tc;
+    // a rock smaller than about a pixel would only flicker: fade it by its size on screen
+    float px=(rad/max(gPath-tc,1e-3))/pix;
+    if(tc>-rad) cover=max(cover,smoothstep(rad*rad,rad*rad*.5,d2)*smoothstep(.8,2.5,px));
+  }
+  return cover;
+}
 float noise(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
   float a=hash(i), b=hash(i+vec2(1.,0.)), c=hash(i+vec2(0.,1.)), d=hash(i+vec2(1.,1.));
   return mix(mix(a,b,f.x),mix(c,d,f.x),f.y); }
@@ -1640,6 +1678,7 @@ vec3 shade(vec3 hit, float rh, int n, bool fromAbove, vec3 kh, vec3 kp){
   // eyes can see, so fade it out (the film's look keeps the other colours unshifted)
   else if(uDive>.5) I*=smoothstep(.04,.3,g);
   vec3 c=ramp(temp)*I*2.2;
+  if(uDive>.5 && dot(c,vec3(1.))>.03){ gRock=rockCover(hit,gE); gCell=vec2(log(rh)/DL,phi/DL); }   // rocks: darkened at the end of main
   if(uMode>.5){
     vec3 tint;
     if(n>=3 || (hit.x>0. && n>1)) tint = vec3(.62,1.,.45);
@@ -1712,7 +1751,7 @@ void main(){
     float mu=1./sqrt(1.-fk*(1.-ld*ld));
     p=mu*dir+(fk*(1.+mu*ld)/(1.-fk))*l;
   }
-  vec3 col=vec3(0.); int n=0; bool ended=false; float rr=kerrR(x);
+  vec3 col=vec3(0.); int n=0; bool ended=false; float rr=kerrR(x); gPath=0.; gRock=0.; gCell=vec2(0.);
   // Cooper's view, for the shortcut below: the photon's energy E, angular momentum L and Carter constant Q
   float cE=-PT, cL=x.x*p.y-x.y*p.x, cQ=0.; bool tested=uDive<.5;
   { float r0=rr, ct=x.z/r0, st=sqrt(max(1.-ct*ct,1e-8)); float pth=(ct/st)*(x.x*p.x+x.y*p.y)-r0*st*p.z;
@@ -1742,7 +1781,7 @@ void main(){
     }
     if(P.y*PN.y<0.){
       n++; float t=P.y/(P.y-PN.y); vec3 hit=mix(P,PN,t); float rh=sqrt(max(dot(hit.xz,hit.xz)-a2,0.));
-      if(rh>uRin && rh<ROUT){ col=shade(hit,rh,n,P.y>0.,mix(x,xn,t),mix(p,pn,t)); ended=true; break; }
+      if(rh>uRin && rh<ROUT){ gE=-normalize(PN-P); gPath+=t*sl; col=shade(hit,rh,n,P.y>0.,mix(x,xn,t),mix(p,pn,t)); ended=true; break; }
     }
     float rn=kerrR(xn);
     if(rn<uRp+.004 && rn<rr){ ended=true; break; }   // falling in (a camera just above the horizon can still look out)
@@ -1782,6 +1821,11 @@ void main(){
         if(fate==1){ ended=true; break; }
         if(fate==0){
           if(r>uRin && r<ROUT){ float ph=-(phi+atan(a,r));                       // the scene's angle runs the other way
+            // the ray's direction there, from its rates in Mino time: out (r'), round (r phi') and down (r theta')
+            float dph=-(-a*cE+cL+minoPhi(r,v,cE,cL,cK,a));
+            vec3 rhat=vec3(cos(ph),0.,sin(ph)), phat=vec3(-sin(ph),0.,cos(ph));
+            gE=-normalize(v*rhat+r*dph*phat+vec3(0.,(cu>0.?-1.:1.)*r*sqrt(cQ),0.));
+            gPath+=abs(cE)*rn*rn*tt;                                            // d(lambda) = Sigma d(Mino)
             col=shade(vec3(cos(ph),0.,sin(ph))*sqrt(r*r+a2),r,n+1,cu>0.,xn,pn); }
           ended=true; break;
         }
@@ -1789,8 +1833,17 @@ void main(){
     }
     if(uDive>.5 && dot(pn,pn)>1e6){ ended=true; break; }                    // safety: no light comes back from here
     if(rn>DIST+3. && dot(xn,xn-x)>0.){ col=stars(sdir); ended=true; break; }
-    x=xn; p=pn; rr=rn;
+    x=xn; p=pn; rr=rn; gPath+=sl;
   }
+  // rocks go dark against the glowing gas. Where one pixel spans much of a grid cell (far off, or squeezed into a
+  // thin lensed image) they would only sparkle, so fade them out; the screen-space change of the hit's grid place
+  // measures that, lensing included
+#ifdef GL_OES_standard_derivatives
+  vec2 fw=fwidth(gCell); float foot=max(fw.x,min(fw.y,abs(fw.y-6.2831853/DL)));
+#else
+  float foot=0.;
+#endif
+  col=mix(col,col*.06,gRock*(1.-smoothstep(.12,.4,foot)));
   col=1.-exp(-col*1.5);
   gl_FragColor=vec4(col,1.);
 }`;
@@ -1803,6 +1856,7 @@ void main(){
     if (!g) return false;
     const sh = (type, src) => { const s = g.createShader(type); g.shaderSource(s, src); g.compileShader(s);
       if (!g.getShaderParameter(s, g.COMPILE_STATUS)) { console.error(g.getShaderInfoLog(s)); return null; } return s; };
+    g.getExtension('OES_standard_derivatives');   // fwidth, to fade rocks smaller than a pixel (optional)
     const vs = sh(g.VERTEX_SHADER, VS), fs = sh(g.FRAGMENT_SHADER, FS);
     if (!vs || !fs) return false;
     const prog = g.createProgram(); g.attachShader(prog, vs); g.attachShader(prog, fs); g.linkProgram(prog);
@@ -2947,14 +3001,14 @@ void main(){
   showLeg(0);
 
   /* ---------------- Cooper's dive into Gargantua ---------------- */
-  // Cooper falls freely from 10 horizon radii, 15 degrees above the disk, as if dropped from rest far away with no
+  // Cooper falls freely from 10 horizon radii, 3 degrees above the disk, as if dropped from rest far away with no
   // sideways motion (energy 1, angular momentum 0). Around a spinning hole such a fall keeps a fixed angle above the
-  // disk, so he never meets it. His path is worked out once, in the ray tracer's Kerr-Schild coordinates, with the
+  // disk: he skims through the dust above it, with its rocks just below him. His path is worked out once, in the ray tracer's Kerr-Schild coordinates, with the
   // same Hamilton's equations the shader uses for light (p_t = -1, and g^uv p_u p_v = -1 for a body with mass).
   // The real hole spins at Kip Thorne's Gargantua spin; as the integrator sees it, a = -spin (see the main view).
   const dive = (() => {
     const M = SM, a = -GARGANTUA_SPIN * SM, a2 = a * a;
-    const rp = horizonR(GARGANTUA_SPIN), R0 = 10, TH0 = (90 - 15) * Math.PI / 180, R_E = 14, END = 1e-6;
+    const rp = horizonR(GARGANTUA_SPIN), R0 = 10, TH0 = (90 - 3) * Math.PI / 180, R_E = 14, END = 1e-6;
     const dot3 = (u, v) => u[0] * v[0] + u[1] * v[1] + u[2] * v[2];
     function geo(x) {
       const b = dot3(x, x) - a2, r = Math.sqrt(0.5 * (b + Math.sqrt(b * b + 4 * a2 * x[2] * x[2])));
@@ -3025,7 +3079,12 @@ void main(){
       const fw = x.map(c => -sg * c / xl), up = [0, 0, 1], rt = [fw[1] * up[2] - fw[2] * up[1], fw[2] * up[0] - fw[0] * up[2], fw[0] * up[1] - fw[1] * up[0]];
       const eF = gs([0, ...fw], [uU]), eU = gs([0, ...up], [uU, eF]), eR = gs([0, ...rt], [uU, eF, eU]);
       const low = v => [0, 1, 2, 3].map(i => v.reduce((s, c, j) => s + G(i, j) * c, 0));
-      return { uL, eF: low(eF), eU: low(eU), eR: low(eR) };
+      // debris beside him orbits with the spin at the circular-orbit rate (negative here: a < 0). Its velocity in
+      // his frame: gamma = -u.uD, v_i = e_i.uD / gamma
+      const r = geo(x).r, Om = -Math.sqrt(M) / (Math.pow(r, 1.5) + Math.abs(a) * Math.sqrt(M));
+      let uD = [1, -Om * x[1], Om * x[0], 0]; const nD = Math.sqrt(Math.max(1e-12, -dot(uD, uD))); uD = uD.map(c => c / nD);
+      const gam = -dot(uU, uD), dust = [dot(eR, uD) / gam, dot(eU, uD) / gam, dot(eF, uD) / gam];
+      return { uL, eF: low(eF), eU: low(eU), eR: low(eR), dust };
     }
     // the speed at which he passes an observer hovering there (one carried round by the spin): v = sqrt(1 - alpha^2)
     function speed(r) {
@@ -3051,6 +3110,7 @@ void main(){
   diveEls.back.addEventListener('click', () => { dv.back = !dv.back; syncDiveBtns(); });
   diveEls.s.addEventListener('input', () => { dv.s = +diveEls.s.value / 1000; dv.playing = false; syncDiveBtns(); });
   syncDiveBtns();
+  $('diveTau').textContent = fmtWords(dive.tauEnd * SCALES.gargantua.rs / C);
   if (viewWatch) [diveEls.wrap, diveEls.end].forEach(el => viewWatch.observe(el));
   // colour of a white-hot source (6,500 K) seen with its light stretched by 1 + z: a black body at 6,500 K / (1 + z)
   function bodyRGB(T) {
@@ -3086,6 +3146,32 @@ void main(){
     g.fillText(crossed ? 'never seen to cross: frozen and faded' : vis < 0.01 ? 'too faint to see: only infrared and radio' : 'the Ranger, seen from the Endurance', cx, H - 12 * dpr);
   }
   function setTxt(id, t) { const el = $(id); if (el.textContent !== t) el.textContent = t; }
+  // Dust around the Ranger: specks in a box around Cooper, in his own frame, moving at the debris's real velocity
+  // there (its direction exactly, its speed sped up to be seen). Over so short a distance light barely bends, so a
+  // plain perspective drawing on a 2D layer matches the ray tracer's lens. A few hundred lines: well under 1 ms.
+  const dustRnd = (() => { let t = 0x9e3779b9; return () => { t = (t + 0x6d2b79f5) | 0; let z = Math.imul(t ^ (t >>> 15), 1 | t); z = (z + Math.imul(z ^ (z >>> 7), 61 | z)) ^ z; return ((z ^ (z >>> 14)) >>> 0) / 4294967296; }; })();
+  const dust = Array.from({ length: 360 }, () => [dustRnd() * 2 - 1, dustRnd() * 2 - 1, dustRnd() * 2 - 1, 0.5 + dustRnd() * 0.5]);
+  function drawDust(vel, dt) {
+    const cv = $('diveDust'), g = cv.getContext('2d'), W = cv.width, H = cv.height;
+    if (!W) return;
+    g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H);
+    const K = 6, fov = 0.42, dpr = W / Math.max(1, cv.clientWidth);
+    const proj = q => [W / 2 + q[0] / q[2] / (2 * fov) * H, H / 2 - q[1] / q[2] / (2 * fov) * H];
+    g.lineCap = 'round';
+    for (const d of dust) {
+      const o = [d[0], d[1], d[2]];
+      for (let k = 0; k < 3; k++) d[k] += vel[k] * K * dt;
+      let wrapped = false;
+      for (let k = 0; k < 3; k++) { if (d[k] > 1) { d[k] -= 2; wrapped = true; } else if (d[k] < -1) { d[k] += 2; wrapped = true; } }
+      if (wrapped || o[2] < 0.08 || d[2] < 0.08) continue;
+      const [x0, y0] = proj(o), [x1, y1] = proj(d), near = 1 - Math.min(1, Math.hypot(...d) / 1.6);
+      if (near <= 0) continue;
+      g.strokeStyle = `rgba(255,232,205,${(0.25 + 0.7 * near) * d[3]})`;
+      g.lineWidth = Math.max(0.8, 2.6 * near * dpr);
+      g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1 + (x1 === x0 && y1 === y0 ? 0.6 : 0), y1); g.stroke();
+    }
+  }
+  const fmtC = v => v > 0.999999 ? 'over 99.9999% of light speed' : v > 0.99 ? `${(v * 100).toFixed(Math.min(4, Math.max(1, Math.ceil(-Math.log10(1 - v)) - 1)))}% of light speed` : `${Math.round(v * 100)}% of light speed`;
   function diveTick(dt) {
     const visible = isOn(diveEls.wrap), sideOn = isOn(diveEls.end);
     if (dv.playing) {
@@ -3102,6 +3188,7 @@ void main(){
       }
       if (dv.gl) {
         const g = dv.gl, u = dv.uni, c = diveEls.cv, fr = dive.frame(st.x, st.p, dv.back);
+        dv.dust = fr.dust; drawDust(fr.dust, Math.min(dt, 0.1));
         g.viewport(0, 0, c.width, c.height);
         g.uniform2f(u.uRes, c.width, c.height);
         g.uniform1f(u.uK, 1); g.uniform1f(u.uTime, state.time); g.uniform1f(u.uMode, 0); g.uniform1f(u.uDop, 0); g.uniform1f(u.uInc, 0);
@@ -3118,7 +3205,8 @@ void main(){
     // readouts
     const h = (st.r - dive.rp) * rs, v = dive.speed(st.r);
     setTxt('dvH', crossed ? '0: crossing it' : fmtLen(h));
-    setTxt('dvV', v > 0.999999 ? 'over 99.9999% of light speed' : v > 0.99 ? `${(v * 100).toFixed(Math.min(4, Math.max(1, Math.ceil(-Math.log10(1 - v)) - 1)))}% of light speed` : `${Math.round(v * 100)}% of light speed`);
+    setTxt('dvV', fmtC(v));
+    if (dv.dust) setTxt('dvD', fmtC(Math.hypot(...dv.dust)));
     setTxt('dvT', fmtWords(Math.max(0, st.tau * TU)));
     setTxt('dvU', crossed ? 'never' : fmtWords(Math.max(0, st.u * TU)));
     $('dvU').classList.toggle('end', crossed);
@@ -3137,7 +3225,7 @@ void main(){
   /* ---------------- sizing + loop ---------------- */
   function resize() {
     const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    for (const c of [$('gl'), side, labelsCv, tmap, $('diveGl'), $('diveEnd')]) {
+    for (const c of [$('gl'), side, labelsCv, tmap, $('diveGl'), $('diveEnd'), $('diveDust')]) {
       // the ray tracer costs per pixel: keep its backing store under ~1.6 million pixels
       const budget = 1.6e6;   // full quality everywhere, tablets included
       const k = c.id === 'gl' || c.id === 'diveGl' ? Math.min(dpr, Math.sqrt(budget / Math.max(1, c.clientWidth * c.clientHeight))) : dpr;
