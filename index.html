@@ -905,7 +905,7 @@ select { -webkit-appearance: none; appearance: none; padding-right: 38px; text-o
         <li>A spinning black hole drags space around with it. Orbits going the same way as the spin are carried along, so they stay stable much closer in.</li>
         <li>Near the fastest possible spin, stable orbits reach almost down to the horizon, deep enough for an hour to cost 7 years. Worked out from the orbit formulas, that needs a spin within 1.3 &#215; 10<sup>&#8722;14</sup> of the maximum: one part in 75 trillion. The Miller&#8217;s planet scene uses it.</li>
       </ol>
-      <p class="film-note">Spin changes the picture too: the shadow flattens on the side turning towards you. To keep the images easy to read, the film makers drew Gargantua with a gentler spin, 0.6 of the maximum, where that change is slight, and left out the Doppler brightening. This page opens at 0.6 for the same reason; Miller&#8217;s planet needs the spin all the way right.</p>
+      <p class="film-note">Spin changes the picture too: the shadow flattens on the side turning towards you. To keep the images easy to read, the film makers drew Gargantua with a gentler spin, 0.6 of the maximum, where that change is slight, and left out the Doppler brightening. The black hole list has both: Gargantua as the film drew it, and with Kip Thorne&#8217;s spin, which Miller&#8217;s planet needs.</p>
     </div>
     <details class="sources"><summary>Sources and further reading</summary><p class="refs">Rendered for the film by Double Negative with physicist Kip Thorne. Further reading: Kip Thorne, <i>The Science of Interstellar</i> (W. W. Norton, 2014); O. James, E. von Tunzelmann, P. Franklin and K. S. Thorne, &#8220;<a href="https://doi.org/10.1088/0264-9381/32/6/065001">Gravitational lensing by spinning black holes in astrophysics, and in the movie Interstellar</a>&#8221;, <i>Classical and Quantum Gravity</i> 32, 065001 (2015). How spin lets orbits reach so deep: J. M. Bardeen, W. H. Press and S. A. Teukolsky, &#8220;<a href="https://doi.org/10.1086/151796">Rotating black holes</a>&#8221;, <i>The Astrophysical Journal</i> 178, 347 (1972). This site is an independent educational project and is not affiliated with the film or its makers.</p></details>
   </section>
@@ -1314,7 +1314,7 @@ select { -webkit-appearance: none; appearance: none; padding-right: 38px; text-o
     inc: 8, k: 1, spin: 0.6, mode: false, dop: false, sweeping: false,
     playing: !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
     time: 0, sweepPhase: 0,
-    timeOn: true, labelsOn: true, shipOn: true, scale: 'gargantua', probe: { x: 2.6, y: 2.6 }
+    timeOn: true, labelsOn: true, shipOn: true, scale: 'gargfilm', probe: { x: 2.6, y: 2.6 }
   };
   const COL_TIME = '#9cc6ff';
   // The time map zooms to follow the Endurance: in close when it is near the hole, out to the whole disk when it is far.
@@ -1348,13 +1348,16 @@ select { -webkit-appearance: none; appearance: none; padding-right: 38px; text-o
   // Black holes to pick from (sources in the maths section). Picking one sets its spin, gravity to full strength and its
   // real size. Cygnus X-1 is measured above 0.9985. The last two are made-up examples, taken not to spin.
   const HOLES = [
-    { id: 'gargantua', label: 'Gargantua, Interstellar (fictional)', spin: GARGANTUA_SPIN, text: 'Gargantua: within 10⁻¹⁴ of the fastest spin possible, far faster than any real black hole.' },
-    { id: 'sgra', label: 'Sagittarius A*, our galaxy’s centre', spin: 0.9, text: 'Sagittarius A*: about 0.9, estimated from its outflows.' },
-    { id: 'm87', label: 'M87*, the first one photographed', spin: 0.8, text: 'M87*: 0.8 or more, from how fast its disk turns.' },
-    { id: 'cygx1', label: 'Cygnus X-1, the first one found', spin: SPIN_MAX, text: 'Cygnus X-1: measured above 0.998, the slider’s top.' },
-    { id: 'gw150914', label: 'GW150914, the first merger heard', spin: 0.67, text: 'GW150914’s black hole: 0.67, from its gravitational waves.' },
-    { id: 'stellar', label: 'A black hole of 10 Suns', spin: 0, text: 'A black hole of 10 Suns, taken not to spin.' },
-    { id: 'earth', label: 'Earth squeezed into a black hole', spin: 0, text: 'Earth squeezed into a black hole, taken not to spin.' }
+    { id: 'gargfilm', group: 'Interstellar (fictional)', label: 'Gargantua, as in the film', spin: FILM_SPIN, state: 'Spin 0.6, as the film drew it',
+      text: 'Gargantua as the film drew it: spin 0.6, which keeps the picture easy to read. Miller’s 1 hour = 7 years needs Kip Thorne’s spin, all the way right.' },
+    { id: 'gargantua', group: 'Interstellar (fictional)', label: 'Gargantua, Kip Thorne’s spin', spin: GARGANTUA_SPIN, state: 'Kip Thorne’s spin, for Miller’s planet',
+      text: 'Gargantua with Kip Thorne’s spin: within 10⁻¹⁴ of the fastest possible, which Miller’s 1 hour = 7 years needs. Far faster than any real black hole.' },
+    { id: 'sgra', group: 'Real black holes', label: 'Sagittarius A*, our galaxy’s centre', spin: 0.9, text: 'Sagittarius A*: about 0.9, estimated from its outflows.' },
+    { id: 'm87', group: 'Real black holes', label: 'M87*, the first one photographed', spin: 0.8, text: 'M87*: 0.8 or more, from how fast its disk turns.' },
+    { id: 'cygx1', group: 'Real black holes', label: 'Cygnus X-1, the first one found', spin: SPIN_MAX, text: 'Cygnus X-1: measured above 0.998, the slider’s top.' },
+    { id: 'gw150914', group: 'Real black holes', label: 'GW150914, the first merger heard', spin: 0.67, text: 'GW150914’s black hole: 0.67, from its gravitational waves.' },
+    { id: 'stellar', group: 'Made-up examples', label: 'A black hole of 10 Suns', spin: 0, text: 'A black hole of 10 Suns, taken not to spin.' },
+    { id: 'earth', group: 'Made-up examples', label: 'Earth squeezed into a black hole', spin: 0, text: 'Earth squeezed into a black hole, taken not to spin.' }
   ];
   const holeOf = id => HOLES.find(h => h.id === id);
   const fmtNum = v => String(+v.toFixed(2));
@@ -1375,7 +1378,7 @@ select { -webkit-appearance: none; appearance: none; padding-right: 38px; text-o
     $('spinOut').innerHTML = sp === 0 ? 'none' : garg ? 'Gargantua&#8217;s' : (sp >= 0.99 ? sp.toFixed(3) : sp.toFixed(2)) + '<span class="xl"> of maximum</span>';
     $('spinHint').textContent = mark ? mark.text
       : sp === 0 ? 'No spin. Spin drags space round the hole.'
-      : sp === FILM_SPIN ? '0.6: the spin the film’s pictures were drawn with. For Miller’s 1 hour = 7 years, slide it all the way right, to Gargantua.'
+      : sp === FILM_SPIN ? '0.6: the spin the film’s pictures were drawn with.'
       : `Horizon ${fmtR(horizonR(sp))} rₛ; the disk reaches in to ${fmtR(diskIn())} rₛ.`;
     spinEl.value = stopOf(sp);
     for (const b of document.querySelectorAll('#spinTicks b')) b.classList.toggle('on', +b.dataset.i === stopOf(sp));
@@ -1396,22 +1399,16 @@ select { -webkit-appearance: none; appearance: none; padding-right: 38px; text-o
     const h = holeOf(state.scale); if (!h) return;
     const diffs = [h.spin !== state.spin && 'spin', state.k !== 1 && 'gravity'].filter(Boolean);
     const short = h.label.split(',')[0];
-    // Gargantua at the film's spin: the look of the film, but too slow a spin for Miller's planet
-    const film = h.id === 'gargantua' && state.spin === FILM_SPIN && state.k === 1;
-    const txt = film ? '<span class="mod">Spin 0.6, as the film drew it.</span> Miller’s 7 years need full spin: slide spin all the way right.'
-      : diffs.length ? `<span class="mod">You changed its ${diffs.join(' and ')}</span>` : 'Real spin and gravity';
+    const txt = diffs.length ? `<span class="mod">You changed its ${diffs.join(' and ')}</span>` : h.state || 'Real spin and gravity';
     for (const el of document.querySelectorAll('[data-preset]')) {
       const st = el.querySelector('.preset-state');
       if (st.innerHTML !== txt) st.innerHTML = txt;
-      const rb = el.querySelector('.restore'), rt = film ? 'Full spin' : 'Restore';
-      rb.hidden = !diffs.length;
-      if (rb.lastElementChild.textContent !== rt) rb.lastElementChild.textContent = rt;
-      rb.setAttribute('aria-label', film ? 'Set Gargantua’s full spin, which Miller’s planet needs'
-        : `Restore the real spin and gravity of ${short.replace(/^A /, 'a ')}`);
+      el.querySelector('.restore').hidden = !diffs.length;
+      el.querySelector('.restore').setAttribute('aria-label', `Restore the spin and gravity of ${short.replace(/^A /, 'a ')}`);
     }
     for (const sel of document.querySelectorAll('select.hole-pick')) {
       for (const o of sel.options) {
-        const want = holeOf(o.value).label + (o.value === state.scale && diffs.length && !film ? ' (changed)' : '');
+        const want = holeOf(o.value).label + (o.value === state.scale && diffs.length ? ' (changed)' : '');
         if (o.text !== want) o.text = want;
       }
       if (sel.value !== state.scale && sel.options.length) sel.value = state.scale;
@@ -2156,7 +2153,7 @@ void main(){
         take(c < 0 ? tx - w + 4 * dpr : tx - 4 * dpr, top - 8 * dpr, (c < 0 ? tx + 4 * dpr : tx - 4 * dpr + w), top - 6 * dpr + lines.length * lh);
         ctx.fillStyle = col; lines.forEach((l, i) => ctx.fillText(l, tx, top + i * lh));
       };
-      const garg = state.scale === 'gargantua';
+      const garg = state.scale.startsWith('garg');
       if (rH * sc > 1) callout(rH, 203, [garg ? 'Gargantua’s event horizon' : 'event horizon', 'the black hole’s edge'], '#ffc98a');
       // Miller's planet on its orbit, with a clock hand that turns as fast as time passes there
       const mr = millerR(), mRate = millerRate(), MR = 8 * dpr;
@@ -2252,6 +2249,8 @@ void main(){
       fact: 'The first black hole ever photographed, in 2019. Every planet in the Solar System would fit inside its event horizon.',
       items: [{ type: 'orbit', r: 30.1 * AU / 1.92e13, label: 'Neptune’s orbit' }, { type: 'orbit', r: 170 * AU / 1.92e13, label: 'Voyager 1, about 170 AU out' }] }
   };
+  SCALES.gargfilm = { ...SCALES.gargantua,
+    fact: 'The fictional black hole in Interstellar, here at spin 0.6, as the film drew it so the picture stays easy to read. At this spin Earth’s whole orbit would sit inside its event horizon, and no stable orbit reaches deep enough for Miller’s planet.' };
   const sig = (x, n = 3) => { const v = +x.toPrecision(n); return v >= 1000 ? Math.round(v).toLocaleString('en') : String(v); };
   function fmtLen(m) {
     if (m < 0.01) return `${sig(m * 1000, 2)} mm`;
@@ -2271,7 +2270,8 @@ void main(){
   }
   const scaleEl = $('scale');
   const holeEls = [scaleEl, $('hole')];
-  for (const el of holeEls) el.innerHTML = HOLES.map(h => `<option value="${h.id}">${h.label}</option>`).join('');
+  for (const el of holeEls) el.innerHTML = [...new Set(HOLES.map(h => h.group))].map(g => `<optgroup label="${g}">`
+    + HOLES.filter(h => h.group === g).map(h => `<option value="${h.id}">${h.label}</option>`).join('') + '</optgroup>').join('');
   // one source of truth: picking a black hole sets its spin, full gravity and its size, in every chooser at once
   function setHole(id) {
     const h = holeOf(id) || HOLES[0];
@@ -2428,7 +2428,7 @@ void main(){
     $('millerRate').textContent = fmtPct(rate);
     const where = `${fmtLen(h * sc.rs)} above the horizon`, hour = rate > 0 ? `1 hour there = ${fmtWords(3600 / rate)} for you.` : '';
     $('millerInfo').innerHTML = state.k < 0.001 ? 'With gravity switched off, its clock keeps pace with yours.'
-      : millerMoved() ? `<span class="moved">Pushed out.</span> At this spin no stable orbit comes as close as the film&#8217;s, so the planet orbits at the closest one, ${where}. ${hour}${state.scale === 'gargantua' ? ' Slide spin all the way right, to Gargantua, for the film&#8217;s 1 hour = 7 years.' : ''}`
+      : millerMoved() ? `<span class="moved">Pushed out.</span> At this spin no stable orbit comes as close as the film&#8217;s, so the planet orbits at the closest one, ${where}. ${hour}${state.scale === 'gargfilm' ? ' Pick &#8220;Gargantua, Kip Thorne&#8217;s spin&#8221; for the film&#8217;s 1 hour = 7 years.' : state.scale === 'gargantua' ? ' Slide spin all the way right for the film&#8217;s 1 hour = 7 years.' : ''}`
       : `On the orbit from the film, ${where}. ${hour}`;
   }
   // distance where a hovering clock runs at fraction f of yours (a time ring)
