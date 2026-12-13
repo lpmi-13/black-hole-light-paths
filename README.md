@@ -34,7 +34,7 @@ The light paths are colour-coded:
 
 The sliders click into steps, so every value you land on is a meaningful one.
 
-- **Black hole.** Gargantua is chosen when the page opens. Each choice (Gargantua, Sagittarius A*, M87*, Cygnus X-1, GW150914, a 10-Sun black hole and Earth squeezed into a black hole) sets its real spin, full gravity and real size together. If you then move the spin or gravity sliders, the chooser says what you changed, the list marks it "(changed)", and a Restore button puts the preset back.
+- **Black hole.** Gargantua is chosen when the page opens, at spin 0.6: the spin the film's images were drawn with. The chooser says so, and its **Full spin** button sets the spin Miller's planet needs (the slider all the way right). Each choice (Gargantua, Sagittarius A*, M87*, Cygnus X-1, GW150914, a 10-Sun black hole and Earth squeezed into a black hole) sets its real spin, full gravity and real size together. If you then move the spin or gravity sliders, the chooser says what you changed, the list marks it "(changed)", and a Restore button puts the preset back.
 - **Spin** steps through none, 0.1 to 0.6, 0.67, 0.8, 0.9, 0.95, 0.99, 0.998 and Gargantua (within 10⁻¹⁴ of the maximum). Every black hole in the chooser sits on one of these stops.
 - **Viewing angle** in whole degrees from 0° (exactly edge-on) to 90° (looking straight down), or press *Sweep the angle*.
 - **Gravity strength** in 10% steps from 0% (light travels in straight lines) to 100% (real physics).
