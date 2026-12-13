@@ -1554,12 +1554,12 @@ select { -webkit-appearance: none; appearance: none; padding-right: 38px; text-o
   const FS = `#extension GL_OES_standard_derivatives : enable
 precision highp float;
 uniform vec2 uRes; uniform float uInc; uniform float uK; uniform float uTime; uniform float uMode; uniform float uDop;
-uniform vec3 uShip; uniform vec3 uShipN; uniform float uA; uniform float uRin; uniform float uRp;
+uniform vec3 uShip; uniform vec3 uShipN; uniform float uA; uniform float uRin; uniform float uRp; uniform float uDh; uniform float uRpM;
 uniform float uDive; uniform vec3 uCam; uniform vec4 uU; uniform vec4 uER; uniform vec4 uEU; uniform vec4 uEF; uniform float uFov;
 const float RIN=${RIN.toFixed(1)}; const float ROUT=${ROUT.toFixed(1)}; const float DIST=${DIST.toFixed(1)}; const float TH=${TH};
 const float SWIRL=16.;   // seconds of winding before a disk texture is replaced
 float M;   // the hole's mass, in units where the horizon radius is 2M = 1 at full gravity
-float PT;  // the ray's p_t: -1 for the main view (energy 1); for Cooper's dive it is set per pixel
+float PT; float gTexW; float gWind;  // the ray's p_t: -1 for the main view (energy 1); for Cooper's dive it is set per pixel
 vec3 gE;   // Cooper's dive: where a disk hit is shaded, the ray's direction from the hit back towards the camera
 float gPath;  // and roughly how far the light has come, to fade rocks smaller than a pixel
 float gRock; vec2 gCell;  // how much a rock covers the hit, and the hit's place in the rock grid (in cells)
@@ -1663,7 +1663,9 @@ vec3 shade(vec3 hit, float rh, int n, bool fromAbove, vec3 kh, vec3 kp){
     vec2 d2=hit.xz-vec2(cos(sa),sin(sa))*rs_;
     I+=0.9*pow(RIN/rs_,1.2)*exp(-dot(d2,d2)*1.4);
   }
-  I*=smoothstep(ROUT,ROUT-3.,rh)*smoothstep(uRin,uRin*(1.+.35/RIN),rh);
+  // soften the inner edge. Near a fast-spinning hole the last stretch in r above that edge is a long throat (Cooper
+  // falls through all of it), so in his view the edge is softened over a width set by its height above the horizon
+  I*=smoothstep(ROUT,ROUT-3.,rh)*smoothstep(uRin,uDive>.5 ? uRin+.5*(uRin-uRp) : uRin*(1.+.35/RIN),rh);
   float temp=pow(RIN/rh,.8);
   // gas on a circular orbit turning with the hole: g = 1 / (u^t (E - Omega L)), E and L the photon's energy and
   // angular momentum (E = 1 for the main view; for the dive, the energy of light Cooper sees at energy 1)
@@ -1678,7 +1680,7 @@ vec3 shade(vec3 hit, float rh, int n, bool fromAbove, vec3 kh, vec3 kp){
   // eyes can see, so fade it out (the film's look keeps the other colours unshifted)
   else if(uDive>.5) I*=smoothstep(.04,.3,g);
   vec3 c=ramp(temp)*I*2.2;
-  if(uDive>.5 && dot(c,vec3(1.))>.03){ gRock=rockCover(hit,gE); gCell=vec2(log(rh)/DL,phi/DL); }   // rocks: darkened at the end of main
+  if(uDive>.5){ gTexW=tex*rings; if(dot(c,vec3(1.))>.03){ gRock=rockCover(hit,gE); gCell=vec2(log(rh)/DL,phi/DL); } }   // rocks: darkened at the end of main
   if(uMode>.5){
     vec3 tint;
     if(n>=3 || (hit.x>0. && n>1)) tint = vec3(.62,1.,.45);
@@ -1721,11 +1723,14 @@ vec3 shadeShip(vec3 q){
   return vec3(.86,.89,.96)*(.18+.55*sky)*modules+warm;
 }
 // radial acceleration in Mino time, r'' = R'(r)/2, for R(r) = (E(r^2+a^2) - aL)^2 - (r^2 - 2Mr + a^2)((L - aE)^2 + Q)
-float minoAcc(float r, float E, float L, float K, float a){ return 2.*E*r*(E*(r*r+a*a)-a*L)-(r-M)*K; }
+// (in terms of d = r - r+, with r - M = d + (r+ - M) and Delta = d (d + 2(r+ - M)), which keep their precision)
+float minoAcc(float d, float E, float L, float K, float a){ float r=uRp+d; return 2.*E*r*(E*(r*r+a*a)-a*L)-(d+uRpM)*K; }
 // the radial part of the turning rate in Mino time, a (P + r') / Delta, P = E(r^2+a^2) - aL, written so it stays
 // finite at the horizon for light heading in (there r' = -sqrt(R) and P + r' = Delta K / (P - r'))
-float minoPhi(float r, float v, float E, float L, float K, float a){
-  float P=E*(r*r+a*a)-a*L; return v<0. ? a*K/(P-v) : a*(P+v)/(r*r-2.*M*r+a*a); }
+float minoPhi(float d, float v, float E, float L, float K, float a){
+  // a (P + v) / Delta and a K / (P - v) are equal, since (P + v)(P - v) = Delta K. Use the one that does not
+  // subtract two nearly equal numbers: near the horizon v is close to +P or -P
+  float r=uRp+d, P=E*(r*r+a*a)-a*L; return P*v<0. ? a*K/(P-v) : a*(P+v)/(d*(d+2.*uRpM)); }
 void main(){
   vec2 uv=(gl_FragCoord.xy-.5*uRes)/uRes.y;
   M=.5*uK; PT=-1.;
@@ -1751,19 +1756,79 @@ void main(){
     float mu=1./sqrt(1.-fk*(1.-ld*ld));
     p=mu*dir+(fk*(1.+mu*ld)/(1.-fk))*l;
   }
-  vec3 col=vec3(0.); int n=0; bool ended=false; float rr=kerrR(x); gPath=0.; gRock=0.; gCell=vec2(0.);
+  vec3 col=vec3(0.); int n=0; bool ended=false; float rr=kerrR(x); gPath=0.; gTexW=0.; gWind=0.; gRock=0.; gCell=vec2(0.);
   // Cooper's view, for the shortcut below: the photon's energy E, angular momentum L and Carter constant Q
   float cE=-PT, cL=x.x*p.y-x.y*p.x, cQ=0.; bool tested=uDive<.5;
   { float r0=rr, ct=x.z/r0, st=sqrt(max(1.-ct*ct,1e-8)); float pth=(ct/st)*(x.x*p.x+x.y*p.y)-r0*st*p.z;
     cQ=pth*pth+ct*ct*(cL*cL/(st*st)-a2*cE*cE); }
   float cK=(cL-a*cE)*(cL-a*cE)+cQ;
-  for(int i=0;i<560;i++){
+  // Cooper's view allows more steps: a few rays circle near the hole for a long time before they reach the disk
+  for(int i=0;i<1000;i++){
+    if(uDive<.5 && i>=560) break;
     float h=clamp(min(mix(STEPK,STEPF,smoothstep(STEPR0,STEPR1,rr))*rr,.6*(rr-uRp)+.004),.004,3.);
     vec3 k1x,k1p,k2x,k2p,k3x,k3p,k4x,k4p;
     deriv(x,p,k1x,k1p);
     // Cooper's view traces light back in time. Near the horizon its coordinates race ahead of the step size,
     // so shorten the step to keep each one small in space
     if(uDive>.5) h/=max(1.,length(k1x));
+    // Cooper's view, near the horizon: light lingers there, circling many times, and stepping along it costs
+    // hundreds of steps. Instead, once (the first time the ray heads inwards within 1.5, or is within 0.1 of the horizon),
+    // solve its motion exactly. The Kerr metric keeps E, L and Q, so in "Mino time" the height above the equator
+    // and the radius move independently: (d cos(theta))^2 = U(cos(theta)), r'' = R'(r)/2. Find when the ray next
+    // crosses the equator, then where it is at that moment: at the horizon (dark), on the disk (shade it there), or
+    // farther out than 2 (carry on tracing).
+    float drl=0.;
+    if(!tested && rr<1.5){
+      float r3=rr*rr*rr, Dn=rr*rr*rr*rr+a2*x.z*x.z;
+      drl=dot(vec3(x.x*r3/Dn, x.y*r3/Dn, x.z*rr*(rr*rr+a2)/Dn), k1x);             // dr/dlambda
+    }
+    if(!tested && rr<1.5 && (rr<uRp+.1 || drl<0.)){
+      tested=true;
+      float cu=x.z/rr, du=(k1x.z-cu*drl)/rr;
+      // with Q <= 0 the ray never reaches the equator: only ask whether it ends at the horizon
+      bool cross=cQ>0.; float tt=5.12, phi=0.;
+      if(cross){
+        float A=a2*cE*cE, B=cQ+cL*cL-A, K=.5*(B+sqrt(B*B+4.*A*cQ)), wt=cQ/K;
+        float psi0=asin(min(1.,abs(cu)/sqrt(wt))), F0=0., F1=0., G0=0., G1=0.;
+        for(int k=0;k<16;k++){ float sk=(float(k)+.5)/16.; float s0=sin(psi0*sk), s1=sin(1.5707963*sk);
+          float i0=inversesqrt(A*wt*s0*s0+K), i1=inversesqrt(A*wt*s1*s1+K);
+          F0+=i0; F1+=i1; G0+=cL*i0/(1.-wt*s0*s0); G1+=cL*i1/(1.-wt*s1*s1); }
+        F0*=psi0/16.; F1*=1.5707963/16.; G0*=psi0/16.; G1*=1.5707963/16.;
+        bool toward=cu*du<0.;
+        tt=toward ? F0 : 2.*F1-F0;                                                // Mino time to the equator
+        phi=atan(x.y,x.x)-atan(a,rr)+(toward ? G0 : 2.*G1-G0)-a*cE*tt;        // its angle: the polar part
+      }
+      {
+        int NK=int(clamp(ceil(tt/.02),16.,256.)); float hm=tt/float(NK);
+        // the radius is carried as the height above the horizon, d = r - r+: near the end the camera is less than a
+        // millionth above it, and at Gargantua's spin r+ is within 1e-7 of M, finer than single precision resolves in
+        // r itself. At the camera, d comes exact from JS
+        float d=i==0 ? uDh : rr-uRp, v=(rr*rr+a2*cu*cu)*drl; int fate=0;       // 0 disk, 1 horizon, 2 carry on
+        for(int k=0;k<256;k++){
+          if(k>=NK) break;
+          float b1=minoAcc(d,cE,cL,cK,a), d2=d+.5*hm*v, v2=v+.5*hm*b1, b2=minoAcc(d2,cE,cL,cK,a), d3=d+.5*hm*v2, v3=v+.5*hm*b2,
+                b3=minoAcc(d3,cE,cL,cK,a), d4=d+hm*v3, v4=v+hm*b3, b4=minoAcc(d4,cE,cL,cK,a);
+          float dphi=hm/6.*(minoPhi(d,v,cE,cL,cK,a)+2.*minoPhi(d2,v2,cE,cL,cK,a)+2.*minoPhi(d3,v3,cE,cL,cK,a)+minoPhi(d4,v4,cE,cL,cK,a));
+          phi+=dphi; gWind+=abs(dphi);                                          // how many times round it is wound
+          d+=hm/6.*(v+2.*v2+2.*v3+v4); v+=hm/6.*(b1+2.*b2+2.*b3+b4);
+          if(d<0.){ fate=1; break; }
+          if(d>2.-uRp){ fate=2; break; }
+        }
+        float r=uRp+d;
+        if(fate==0 && !cross) fate=2;
+        if(fate==1){ ended=true; break; }
+        if(fate==0){
+          if(r>uRin && r<ROUT){ float ph=-(phi+atan(a,r));                       // the scene's angle runs the other way
+            // the ray's direction there, from its rates in Mino time: out (r'), round (r phi') and down (r theta')
+            float dph=-(-a*cE+cL+minoPhi(d,v,cE,cL,cK,a));
+            vec3 rhat=vec3(cos(ph),0.,sin(ph)), phat=vec3(-sin(ph),0.,cos(ph));
+            gE=-normalize(v*rhat+r*dph*phat+vec3(0.,(cu>0.?-1.:1.)*r*sqrt(cQ),0.));
+            gPath+=abs(cE)*rr*rr*tt;                                            // d(lambda) = Sigma d(Mino)
+            col=shade(vec3(cos(ph),0.,sin(ph))*sqrt(r*r+a2),r,n+1,cu>0.,x,p); }
+          ended=true; break;
+        }
+      }
+    }
     deriv(x+.5*h*k1x,p+.5*h*k1p,k2x,k2p);
     deriv(x+.5*h*k2x,p+.5*h*k2p,k3x,k3p);
     deriv(x+h*k3x,p+h*k3p,k4x,k4p);
@@ -1784,57 +1849,6 @@ void main(){
       if(rh>uRin && rh<ROUT){ gE=-normalize(PN-P); gPath+=t*sl; col=shade(hit,rh,n,P.y>0.,mix(x,xn,t),mix(p,pn,t)); ended=true; break; }
     }
     float rn=kerrR(xn);
-    // Cooper's view, near the horizon: light lingers there, circling many times, and stepping along it costs
-    // hundreds of steps. Instead, once (the first time the ray heads inwards within 1.5, or comes within 0.1 of the horizon),
-    // solve its motion exactly. The Kerr metric keeps E, L and Q, so in "Mino time" the height above the equator
-    // and the radius move independently: (d cos(theta))^2 = U(cos(theta)), r'' = R'(r)/2. Find when the ray next
-    // crosses the equator, then where it is at that moment: at the horizon (dark), on the disk (shade it there), or
-    // farther out than 2 (carry on tracing).
-    if(!tested && (rn<uRp+.1 || (rn<rr && rn<1.5))){
-      tested=true;
-      vec3 vx, vp; deriv(xn,pn,vx,vp);
-      float r3=rn*rn*rn, Dn=rn*rn*rn*rn+a2*xn.z*xn.z;
-      float drl=dot(vec3(xn.x*r3/Dn, xn.y*r3/Dn, xn.z*rn*(rn*rn+a2)/Dn), vx);      // dr/dlambda
-      float cu=xn.z/rn, du=(vx.z-cu*drl)/rn;
-      // with Q <= 0 the ray never reaches the equator: only ask whether it ends at the horizon
-      bool cross=cQ>0.; float tt=5.12, phi=0.;
-      if(cross){
-        float A=a2*cE*cE, B=cQ+cL*cL-A, K=.5*(B+sqrt(B*B+4.*A*cQ)), wt=cQ/K;
-        float psi0=asin(min(1.,abs(cu)/sqrt(wt))), F0=0., F1=0., G0=0., G1=0.;
-        for(int k=0;k<16;k++){ float sk=(float(k)+.5)/16.; float s0=sin(psi0*sk), s1=sin(1.5707963*sk);
-          float i0=inversesqrt(A*wt*s0*s0+K), i1=inversesqrt(A*wt*s1*s1+K);
-          F0+=i0; F1+=i1; G0+=cL*i0/(1.-wt*s0*s0); G1+=cL*i1/(1.-wt*s1*s1); }
-        F0*=psi0/16.; F1*=1.5707963/16.; G0*=psi0/16.; G1*=1.5707963/16.;
-        bool toward=cu*du<0.;
-        tt=toward ? F0 : 2.*F1-F0;                                                // Mino time to the equator
-        phi=atan(xn.y,xn.x)-atan(a,rn)+(toward ? G0 : 2.*G1-G0)-a*cE*tt;        // its angle: the polar part
-      }
-      {
-        int NK=int(clamp(ceil(tt/.02),16.,256.)); float hm=tt/float(NK);
-        float r=rn, v=(rn*rn+a2*cu*cu)*drl; int fate=0;                         // 0 disk, 1 horizon, 2 carry on
-        for(int k=0;k<256;k++){
-          if(k>=NK) break;
-          float b1=minoAcc(r,cE,cL,cK,a), r2_=r+.5*hm*v, v2=v+.5*hm*b1, b2=minoAcc(r2_,cE,cL,cK,a), r3_=r+.5*hm*v2, v3=v+.5*hm*b2,
-                b3=minoAcc(r3_,cE,cL,cK,a), r4_=r+hm*v3, v4=v+hm*b3, b4=minoAcc(r4_,cE,cL,cK,a);
-          phi+=hm/6.*(minoPhi(r,v,cE,cL,cK,a)+2.*minoPhi(r2_,v2,cE,cL,cK,a)+2.*minoPhi(r3_,v3,cE,cL,cK,a)+minoPhi(r4_,v4,cE,cL,cK,a));
-          r+=hm/6.*(v+2.*v2+2.*v3+v4); v+=hm/6.*(b1+2.*b2+2.*b3+b4);
-          if(r<uRp+1e-6){ fate=1; break; }
-          if(r>2.){ fate=2; break; }
-        }
-        if(fate==0 && !cross) fate=2;
-        if(fate==1){ ended=true; break; }
-        if(fate==0){
-          if(r>uRin && r<ROUT){ float ph=-(phi+atan(a,r));                       // the scene's angle runs the other way
-            // the ray's direction there, from its rates in Mino time: out (r'), round (r phi') and down (r theta')
-            float dph=-(-a*cE+cL+minoPhi(r,v,cE,cL,cK,a));
-            vec3 rhat=vec3(cos(ph),0.,sin(ph)), phat=vec3(-sin(ph),0.,cos(ph));
-            gE=-normalize(v*rhat+r*dph*phat+vec3(0.,(cu>0.?-1.:1.)*r*sqrt(cQ),0.));
-            gPath+=abs(cE)*rn*rn*tt;                                            // d(lambda) = Sigma d(Mino)
-            col=shade(vec3(cos(ph),0.,sin(ph))*sqrt(r*r+a2),r,n+1,cu>0.,xn,pn); }
-          ended=true; break;
-        }
-      }
-    }
     if(uDive>.5 && dot(pn,pn)>1e6){ ended=true; break; }                    // safety: no light comes back from here
     // falling in. For Cooper's view the exact test above decides this first: from a camera at the horizon, light
     // that starts by heading in can still have come from the disk
@@ -1847,18 +1861,24 @@ void main(){
   // thin lensed image) they would only sparkle, so fade them out; the screen-space change of the hit's grid place
   // measures that, lensing included
 #ifdef GL_OES_standard_derivatives
-  vec2 fw=fwidth(gCell); float foot=max(fw.x,min(fw.y,abs(fw.y-6.2831853/DL)));
+  // how far the disk point moves between neighbouring pixels (in rock cells). A jump of one full turn is just the
+  // seam where the angle wraps round. Light that skims the horizon is wound round it many times, so neighbouring
+  // pixels see unrelated points of the disk: there, show the gas's average instead of a texture that turns to noise
+  vec2 fw=fwidth(gCell); float wrap=abs(fw.y-6.2831853/DL);
+  float foot=max(fw.x, wrap<2. ? wrap : fw.y);
+  float blur=max(smoothstep(4.,20.,foot), smoothstep(60.,600.,gWind));
+  if(gTexW>0.) col=mix(col, col*(.825*.85)/max(gTexW,.05), blur);
 #else
-  float foot=0.;
+  float foot=0., blur=smoothstep(60.,600.,gWind);
 #endif
-  col=mix(col,col*.06,gRock*(1.-smoothstep(.12,.4,foot)));
+  col=mix(col,col*.06,gRock*(1.-smoothstep(.12,.4,foot))*(1.-blur));
   col=1.-exp(-col*1.5);
   gl_FragColor=vec4(col,1.);
 }`;
   const VS = 'attribute vec2 p; void main(){ gl_Position=vec4(p,0.,1.); }';
 
   const UNIS = ['uRes', 'uInc', 'uK', 'uTime', 'uMode', 'uDop', 'uShip', 'uShipN', 'uA', 'uRin', 'uRp',
-    'uDive', 'uCam', 'uU', 'uER', 'uEU', 'uEF', 'uFov'];
+    'uDive', 'uCam', 'uU', 'uER', 'uEU', 'uEF', 'uFov', 'uDh', 'uRpM'];
   // compiles the ray tracer for a WebGL context and fills `into` with its uniform locations
   function initGL(g, into) {
     if (!g) return false;
@@ -3202,6 +3222,7 @@ void main(){
         g.uniform1f(u.uK, 1); g.uniform1f(u.uTime, state.time); g.uniform1f(u.uMode, 0); g.uniform1f(u.uDop, 0); g.uniform1f(u.uInc, 0);
         g.uniform1f(u.uA, dive.a); g.uniform1f(u.uRin, iscoR(GARGANTUA_SPIN)); g.uniform1f(u.uRp, dive.rp);
         g.uniform1f(u.uDive, 1); g.uniform1f(u.uFov, 0.42);
+        g.uniform1f(u.uDh, Math.max(1e-9, st.r - dive.rp)); g.uniform1f(u.uRpM, dive.rp - SM);   // exact, from double precision
         g.uniform3f(u.uCam, st.x[0], st.x[1], st.x[2]);
         g.uniform4f(u.uU, ...fr.uL); g.uniform4f(u.uER, ...fr.eR); g.uniform4f(u.uEU, ...fr.eU); g.uniform4f(u.uEF, ...fr.eF);
         const sp = dive.ship, sl = Math.hypot(...sp);
