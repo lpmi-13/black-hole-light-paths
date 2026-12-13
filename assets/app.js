@@ -191,7 +191,21 @@ window.BH_STUBS = {"picHead":"<h2 id=\"picHead\">","camReadout":"<span class=\"r
   syncReadouts();
 
   /* ---------------- WebGL ray tracer ---------------- */
-  const gl = $('gl').isConnected ? $('gl').getContext('webgl', { antialias: false, preserveDrawingBuffer: false }) : null;   // only on the picture's page
+  // The ray tracers need a graphics chip. Drawn in software (as search engines' page renderers do, or a browser whose
+  // graphics chip is blocked), one frame can take minutes and freeze the whole page, so there they stay switched off.
+  function fastGL(cv) {
+    const g = cv.getContext('webgl', { antialias: false, preserveDrawingBuffer: false, failIfMajorPerformanceCaveat: true });
+    if (!g) return null;
+    const ext = g.getExtension('WEBGL_debug_renderer_info');
+    const r = ext ? String(g.getParameter(ext.UNMASKED_RENDERER_WEBGL)) : '';
+    return /swiftshader|llvmpipe|softpipe|software|basic render/i.test(r) ? null : g;
+  }
+  function glNote(wrap, rest) {
+    const d = document.createElement('div'); d.className = 'glerr';
+    d.textContent = 'The live ray-traced picture needs a graphics chip, and this browser is drawing without one, so it is switched off. ' + rest;
+    wrap.appendChild(d);
+  }
+  const gl = $('gl').isConnected ? fastGL($('gl')) : null;   // only on the picture's page
   const uni = {};
   const FS = `#extension GL_OES_standard_derivatives : enable
 precision highp float;
@@ -566,6 +580,7 @@ void main(){
     return true;
   }
   const glOK = !!gl && initGL(gl, uni);
+  if ($('gl').isConnected && !gl) glNote($('glWrap'), 'The side view on the right still works.');
   if (gl && !glOK) {
     const d = document.createElement('div'); d.className = 'glerr';
     d.textContent = 'This browser could not start WebGL, so the ray-traced picture is unavailable. The side view on the right still works.';
@@ -1892,9 +1907,10 @@ void main(){
     if (!visible && !sideOn) return;
     const st = dive.sample(dv.s), crossed = dv.s >= 1, rs = SCALES.gargantua.rs, TU = rs / C;
     if (visible) {
-      if (!dv.gl) {                           // compile the second ray tracer the first time it comes into view
-        const g = diveEls.cv.getContext('webgl', { antialias: false, preserveDrawingBuffer: false });
+      if (dv.gl === null) {                   // compile the second ray tracer the first time it comes into view (false: it can't run)
+        const g = fastGL(diveEls.cv);
         dv.gl = g && initGL(g, dv.uni) ? g : false;
+        if (!dv.gl) glNote(diveEls.wrap, 'The readouts, the Endurance&#8217;s view and the slider still work.'.replace('&#8217;', '\u2019'));
       }
       if (dv.gl) {
         const g = dv.gl, u = dv.uni, c = diveEls.cv, fr = dive.frame(st.x, st.p, dv.back);
@@ -1993,5 +2009,37 @@ void main(){
     diveTick(dt);
     requestAnimationFrame(frame);
   }
+  /* ---------------- settings carry from page to page ---------------- */
+  // The black hole, its spin and gravity, the view angle, the display options, the time-lapse and the Endurance's
+  // place are kept in this browser's storage, so each page opens as the last one was left. They never leave the
+  // browser, and are forgotten after a day so a later visit starts fresh.
+  const SAVE_KEY = 'bh-settings', SAVE_TTL = 24 * 3600 * 1000;
+  function saveSettings() {
+    try {
+      localStorage.setItem(SAVE_KEY, JSON.stringify({ t: Date.now(), scale: state.scale, spin: state.spin, k: state.k,
+        inc: state.inc, mode: state.mode, dop: state.dop, shipOn: state.shipOn, labelsOn: state.labelsOn,
+        lapse: lapseI, probe: state.probe }));
+    } catch (e) { /* storage blocked: the settings just don't carry over */ }
+  }
+  (function loadSettings() {
+    let v;
+    try { v = JSON.parse(localStorage.getItem(SAVE_KEY)); } catch (e) { return; }
+    if (!v || !(Date.now() - v.t < SAVE_TTL)) return;
+    const num = (x, lo, hi) => typeof x === 'number' && x >= lo && x <= hi;
+    if (holeOf(v.scale)) setScale(v.scale);
+    if (num(v.spin, 0, 1)) state.spin = v.spin;
+    if (num(v.k, +kEl.min / 100, +kEl.max / 100)) { state.k = v.k; kEl.value = Math.round(v.k * 100); }
+    if (num(v.inc, +incEl.min, +incEl.max)) { state.inc = v.inc; incEl.value = v.inc; }
+    for (const [key, el] of [['mode', modeEl], ['dop', dopEl], ['shipOn', shipOnEl], ['labelsOn', labelsOnEl]])
+      if (typeof v[key] === 'boolean' && el.checked !== v[key]) { el.checked = v[key]; el.dispatchEvent(new Event('change')); }
+    if (Number.isInteger(v.lapse) && LAPSE[v.lapse]) setLapse(v.lapse);
+    if (v.probe && num(v.probe.x, -1e4, 1e4) && num(v.probe.y, -1e4, 1e4)) state.probe = { x: v.probe.x, y: v.probe.y };
+    syncReadouts(); syncProbe();
+  })();
+  let saveT = 0;
+  const queueSave = () => { clearTimeout(saveT); saveT = setTimeout(saveSettings, 300); };
+  for (const t of ['input', 'change', 'click', 'pointerup']) document.addEventListener(t, queueSave, true);
+  addEventListener('pagehide', saveSettings);
+
   requestAnimationFrame(frame);
 })();
