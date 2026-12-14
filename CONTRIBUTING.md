@@ -24,7 +24,7 @@ If something in the simulation or the explanations is physically wrong, please o
 
 Keep the site dependency-free: the build uses only Python's standard library, and the pages need nothing beyond a browser.
 
-The site is developed with the help of Claude Code. `CLAUDE.md` and the `.claude/` folder hold the project's rules, checks and workflows in a form an AI coding assistant can follow; they are also a short guide for human contributors.
+The site is developed with the help of AI coding assistants, mainly Claude Code. `AGENTS.md` and the `.agents/` folder hold the project's rules, checks and workflows in a form any assistant can follow (Claude Code reads them through `CLAUDE.md` and `.claude/`, Antigravity directly); they are also a short guide for human contributors.
 
 ## Code of conduct
 
