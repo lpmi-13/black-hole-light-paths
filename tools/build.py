@@ -67,7 +67,7 @@ PAGES = [
          blurb='The formulas behind every picture, clock and orbit, with their sources.'),
 ]
 # each FAQ answer lives on the page that explains it
-FAQ_PAGE = {'look like that': 'interstellar', 'seven years': 'interstellar', 'realistic': 'interstellar',
+FAQ_PAGE = {'look like that': 'interstellar', 'seven years': 'interstellar', 'realistic': 'interstellar', 'waves on': 'interstellar',
             'spaghettified': 'survive', 'X-rays': 'survive', 'Sun became': 'millers-planet'}
 
 
