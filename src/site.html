@@ -875,125 +875,9 @@ select { -webkit-appearance: none; appearance: none; padding-right: 38px; text-o
     </div>
   </section>
 
-  <section class="time chapter" id="millers-planet" aria-labelledby="timeHead">
-    <div class="chead">
-      <span class="ckicker">Chapter 2 · Time</span>
-      <h2 id="timeHead">Time runs slower near the black hole</h2>
-      <p>Gravity slows time. The closer a clock is to the hole, the slower it ticks compared with yours. Pick a black hole, then move the Endurance and watch Miller&#8217;s planet.</p>
-    </div>
-
-    <div class="time-grid">
-      <figure class="tmap-fig">
-        <div class="cap"><span class="eyebrow">Time map: how fast clocks run around the black hole, seen from above</span><span class="readout" id="tmapUnits">units: event-horizon radius</span></div>
-        <div class="view side-view"><canvas id="tmap" aria-label="Time map, seen from above the disk, around the black hole with rings showing how fast clocks run, and the Endurance, which you can drag"></canvas></div>
-        <ul class="mini-key tkey" aria-label="Key to the time map">
-          <li><i style="background:var(--time)"></i>Time rings: clock speed compared with yours</li>
-          <li><i style="background:var(--time);height:10px;width:10px;border-radius:50%"></i>Clocks: each hand turns at the speed time passes there. Yours, top right, sets the pace</li>
-          <li><svg viewBox="-14 -14 28 28" width="16" height="16" aria-hidden="true"><use href="#sym-endurance" x="-14" y="-14" width="28" height="28"/></svg>The Endurance: its ring turns as fast as time passes there. Drag it</li>
-          <li><svg viewBox="-10 -10 20 20" width="14" height="14" aria-hidden="true"><use href="#sym-miller" x="-10" y="-10" width="20" height="20"/></svg>Miller&#8217;s planet on its orbit, with its clock hand</li>
-          <li><i style="background:var(--scale)"></i>Real-world comparisons</li>
-        </ul>
-      </figure>
-
-      <aside class="inspector" aria-label="Time map settings and readouts">
-        <div class="card hole-card">
-          <div class="hole-row"><label for="scale">Black hole</label><select id="scale" class="hole-pick"></select></div>
-          <div class="preset" data-preset>
-            <span class="preset-state" aria-live="polite"></span>
-            <button type="button" class="restore" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.35-5.65"/><path d="M4 4.5V9h4.5"/></svg><span>Restore</span></button>
-          </div>
-          <p class="scale-info" id="scaleInfo"></p>
-        </div>
-        <div class="card miller-card">
-          <div class="mc-head"><svg viewBox="-10 -10 20 20" aria-hidden="true"><use href="#sym-miller" x="-10" y="-10" width="20" height="20"/></svg><h3>Miller&#8217;s planet</h3><span class="mc-rate" id="millerRate"></span></div>
-          <p class="mc-info" id="millerInfo"></p>
-          <button id="miller" class="primary" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor" stroke="none"/></svg><span>Play the Miller&#8217;s planet scene</span></button>
-        </div>
-        <div class="card">
-          <div class="ctl probe-ctl">
-            <label for="probeR"><span>The Endurance&#8217;s distance</span> <output id="probeOut">3.68 r<sub>s</sub></output></label>
-            <!-- finer near the horizon: distance = horizon + (16 - horizon) p^2 -->
-            <div class="probe-track">
-              <input type="range" id="probeR" min="0" max="1" step="0.0005" value="0.47" aria-describedby="probeHint">
-              <div class="probe-ticks" aria-hidden="true">
-                <span class="disk" id="tickDisk" style="left:18.75%;width:56.25%">accretion disk</span>
-                <span class="pt" id="tickHorizon" style="left:6.25%">horizon</span>
-                <span class="pt low" id="tickPhoton" style="left:9.375%">photon sphere</span>
-              </div>
-            </div>
-            <span class="hint" id="probeHint">Drag it on the map or here. The slider clicks onto Miller&#8217;s planet&#8217;s orbit, the disk&#8217;s edges and the photon sphere, and gets finer near the horizon. The map zooms to follow the ship.</span>
-          </div>
-        </div>
-      </aside>
-    </div>
-
-    <div class="story" id="story" hidden>
-      <div class="story-head">
-        <h3>Miller&#8217;s planet</h3>
-        <p class="story-cap" id="storyCap"></p>
-      </div>
-      <div class="srow"><span class="sname">On the Endurance <small>(Romilly)</small></span><div class="sbar"><div class="strack"><span class="sfill" id="sFillShip"></span></div><div class="sticks" data-unit="y"></div></div><span class="stime" id="sTimeShip"></span></div>
-      <div class="srow"><span class="sname">On Miller&#8217;s planet <small>(Cooper, Brand, Doyle)</small></span><div class="sbar"><div class="strack"><span class="sfill planet" id="sFillPlanet"></span></div><div class="sticks" data-unit="h"></div></div><span class="stime" id="sTimePlanet"></span></div>
-      <p class="snote">The bars fill together because they show the same moments. Read the marks: every hour on the planet lines up with 7 years on the ship.</p>
-      <div class="btns">
-        <button id="storySkip" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l10-7z" fill="currentColor" stroke="none"/><rect x="16.5" y="5" width="2.5" height="14" rx="1" fill="currentColor" stroke="none"/></svg><span>Skip to the end</span></button>
-        <button id="storyReplay" type="button" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.35-5.65"/><path d="M4 4.5V9h4.5"/></svg><span>Replay</span></button>
-        <button id="storyBack" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Back to all clocks</span></button>
-      </div>
-    </div>
-
-    <div class="clocks-head">
-      <h3>Clocks around this black hole</h3>
-      <p>Each row is a clock somewhere on the map, all started together. Speed time up to watch the slow ones fall behind.</p>
-    </div>
-    <div class="clock-ctl">
-      <div class="lapse-ctl">
-        <label for="lapse">Time-lapse: 1 screen second = <output id="lapseOut">1 second</output></label>
-        <input type="range" id="lapse" min="0" max="6" step="1" value="0">
-        <div class="lapse-ticks" aria-hidden="true"><span>sec</span><span>min</span><span>hour</span><span>day</span><span>week</span><span>month</span><span>year</span></div>
-      </div>
-      <div class="btns">
-        <button id="clockPause" class="tbtn" type="button" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="4" height="15" rx="1" fill="currentColor" stroke="none"/><rect x="14" y="4.5" width="4" height="15" rx="1" fill="currentColor" stroke="none"/></svg><span>Pause clocks</span></button>
-        <button id="resetClocks" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.35-5.65"/><path d="M4 4.5V9h4.5"/></svg><span>Reset the clocks</span></button>
-      </div>
-    </div>
-
-    <div class="ledger" id="ledger" role="table" aria-label="Clocks compared with yours"></div>
-    <p class="ledger-cap">The timeline stretches as it goes: seconds on the left, decades on the right, and each band is a bigger unit. Every equal step is 10&#215; more time, so the gap between two clocks never changes: that gap is the slowdown. <span id="pauseHint"></span></p>
-
-    <div class="survive-live">
-      <div class="sl-head">
-        <h3>Forces on the Endurance right now</h3>
-        <p class="sl-where" id="slWhere"></p>
-      </div>
-      <div class="sl-meters">
-        <div class="meter">
-          <span class="m-label">Stretch from head to feet (2 m person)</span>
-          <span class="m-value" id="slTide"></span>
-          <span class="m-verdict" id="slTideV"></span>
-          <div class="gauge" aria-hidden="true"><span class="g-mark" style="left:44.4%">1 g</span><span class="g-mark" style="left:55.6%">100 g</span><span class="g-dot" id="slTideDot"></span></div>
-        </div>
-        <div class="meter">
-          <span class="m-label">Rocket thrust needed to hover there</span>
-          <span class="m-value" id="slHover"></span>
-          <span class="m-verdict" id="slHoverV"></span>
-          <div class="gauge" aria-hidden="true"><span class="g-mark" style="left:44.4%">1 g</span><span class="g-mark" style="left:55.6%">100 g</span><span class="g-dot" id="slHoverDot"></span></div>
-        </div>
-      </div>
-      <p class="sl-orbit" id="slOrbit"></p>
-      <p class="hint">Move the Endurance on the time map, or pick a black hole of 10 Suns to see what a small one does. Forces assume gravity at 100%. The gauges run from a hundred-millionth of a g on the left to ten billion g on the right.</p>
-    </div>
-
-    <details class="maths">
-      <summary>The maths behind the clocks</summary>
-      <p>A clock hovering at distance r runs at √(1 − r<sub>s</sub>/r) of your rate, where r<sub>s</sub> is the event horizon&#8217;s radius. A clock orbiting with the disk runs at √(1 − 3r<sub>s</sub>/2r), because its speed adds to the slowdown. Those are the rates without spin; turn the spin up and the page switches to the spinning-hole versions. Months are 1/12 of a year (30.44 days). The time-lapse speeds up the clocks only; the disk and photons keep moving at a watchable pace. In the side view, photons also move more slowly near the hole when timed by your clock (the Shapiro delay). <a href="#maths">All the equations, with sources</a>.</p>
-    </details>
-    <div class="sr-only" id="timeLive" aria-live="polite"></div>
-  </section>
-
   <section class="film chapter" id="interstellar" aria-labelledby="filmHead">
     <div class="chead">
-      <span class="ckicker">Chapter 3 · Interstellar</span>
+      <span class="ckicker">Chapter 2 · Interstellar</span>
       <h2 id="filmHead">Interstellar, explained</h2>
     </div>
     <div class="film-row">
@@ -1174,6 +1058,122 @@ select { -webkit-appearance: none; appearance: none; padding-right: 38px; text-o
       </div>
     </div>
     <details class="sources"><summary>Sources and further reading</summary><p class="refs">Rendered for the film by Double Negative with physicist Kip Thorne. Further reading: Kip Thorne, <i>The Science of Interstellar</i> (W. W. Norton, 2014); O. James, E. von Tunzelmann, P. Franklin and K. S. Thorne, &#8220;<a href="https://doi.org/10.1088/0264-9381/32/6/065001">Gravitational lensing by spinning black holes in astrophysics, and in the movie Interstellar</a>&#8221;, <i>Classical and Quantum Gravity</i> 32, 065001 (2015). The waves: the chapter on Miller&#8217;s planet in <i>The Science of Interstellar</i>. How spin lets orbits reach so deep: J. M. Bardeen, W. H. Press and S. A. Teukolsky, &#8220;<a href="https://doi.org/10.1086/151796">Rotating black holes</a>&#8221;, <i>The Astrophysical Journal</i> 178, 347 (1972). This site is an independent educational project and is not affiliated with the film or its makers.</p></details>
+  </section>
+
+  <section class="time chapter" id="millers-planet" aria-labelledby="timeHead">
+    <div class="chead">
+      <span class="ckicker">Chapter 3 · Time</span>
+      <h2 id="timeHead">Time runs slower near the black hole</h2>
+      <p>Gravity slows time. The closer a clock is to the hole, the slower it ticks compared with yours. Pick a black hole, then move the Endurance and watch Miller&#8217;s planet.</p>
+    </div>
+
+    <div class="time-grid">
+      <figure class="tmap-fig">
+        <div class="cap"><span class="eyebrow">Time map: how fast clocks run around the black hole, seen from above</span><span class="readout" id="tmapUnits">units: event-horizon radius</span></div>
+        <div class="view side-view"><canvas id="tmap" aria-label="Time map, seen from above the disk, around the black hole with rings showing how fast clocks run, and the Endurance, which you can drag"></canvas></div>
+        <ul class="mini-key tkey" aria-label="Key to the time map">
+          <li><i style="background:var(--time)"></i>Time rings: clock speed compared with yours</li>
+          <li><i style="background:var(--time);height:10px;width:10px;border-radius:50%"></i>Clocks: each hand turns at the speed time passes there. Yours, top right, sets the pace</li>
+          <li><svg viewBox="-14 -14 28 28" width="16" height="16" aria-hidden="true"><use href="#sym-endurance" x="-14" y="-14" width="28" height="28"/></svg>The Endurance: its ring turns as fast as time passes there. Drag it</li>
+          <li><svg viewBox="-10 -10 20 20" width="14" height="14" aria-hidden="true"><use href="#sym-miller" x="-10" y="-10" width="20" height="20"/></svg>Miller&#8217;s planet on its orbit, with its clock hand</li>
+          <li><i style="background:var(--scale)"></i>Real-world comparisons</li>
+        </ul>
+      </figure>
+
+      <aside class="inspector" aria-label="Time map settings and readouts">
+        <div class="card hole-card">
+          <div class="hole-row"><label for="scale">Black hole</label><select id="scale" class="hole-pick"></select></div>
+          <div class="preset" data-preset>
+            <span class="preset-state" aria-live="polite"></span>
+            <button type="button" class="restore" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.35-5.65"/><path d="M4 4.5V9h4.5"/></svg><span>Restore</span></button>
+          </div>
+          <p class="scale-info" id="scaleInfo"></p>
+        </div>
+        <div class="card miller-card">
+          <div class="mc-head"><svg viewBox="-10 -10 20 20" aria-hidden="true"><use href="#sym-miller" x="-10" y="-10" width="20" height="20"/></svg><h3>Miller&#8217;s planet</h3><span class="mc-rate" id="millerRate"></span></div>
+          <p class="mc-info" id="millerInfo"></p>
+          <button id="miller" class="primary" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor" stroke="none"/></svg><span>Play the Miller&#8217;s planet scene</span></button>
+        </div>
+        <div class="card">
+          <div class="ctl probe-ctl">
+            <label for="probeR"><span>The Endurance&#8217;s distance</span> <output id="probeOut">3.68 r<sub>s</sub></output></label>
+            <!-- finer near the horizon: distance = horizon + (16 - horizon) p^2 -->
+            <div class="probe-track">
+              <input type="range" id="probeR" min="0" max="1" step="0.0005" value="0.47" aria-describedby="probeHint">
+              <div class="probe-ticks" aria-hidden="true">
+                <span class="disk" id="tickDisk" style="left:18.75%;width:56.25%">accretion disk</span>
+                <span class="pt" id="tickHorizon" style="left:6.25%">horizon</span>
+                <span class="pt low" id="tickPhoton" style="left:9.375%">photon sphere</span>
+              </div>
+            </div>
+            <span class="hint" id="probeHint">Drag it on the map or here. The slider clicks onto Miller&#8217;s planet&#8217;s orbit, the disk&#8217;s edges and the photon sphere, and gets finer near the horizon. The map zooms to follow the ship.</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="story" id="story" hidden>
+      <div class="story-head">
+        <h3>Miller&#8217;s planet</h3>
+        <p class="story-cap" id="storyCap"></p>
+      </div>
+      <div class="srow"><span class="sname">On the Endurance <small>(Romilly)</small></span><div class="sbar"><div class="strack"><span class="sfill" id="sFillShip"></span></div><div class="sticks" data-unit="y"></div></div><span class="stime" id="sTimeShip"></span></div>
+      <div class="srow"><span class="sname">On Miller&#8217;s planet <small>(Cooper, Brand, Doyle)</small></span><div class="sbar"><div class="strack"><span class="sfill planet" id="sFillPlanet"></span></div><div class="sticks" data-unit="h"></div></div><span class="stime" id="sTimePlanet"></span></div>
+      <p class="snote">The bars fill together because they show the same moments. Read the marks: every hour on the planet lines up with 7 years on the ship.</p>
+      <div class="btns">
+        <button id="storySkip" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l10-7z" fill="currentColor" stroke="none"/><rect x="16.5" y="5" width="2.5" height="14" rx="1" fill="currentColor" stroke="none"/></svg><span>Skip to the end</span></button>
+        <button id="storyReplay" type="button" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.35-5.65"/><path d="M4 4.5V9h4.5"/></svg><span>Replay</span></button>
+        <button id="storyBack" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Back to all clocks</span></button>
+      </div>
+    </div>
+
+    <div class="clocks-head">
+      <h3>Clocks around this black hole</h3>
+      <p>Each row is a clock somewhere on the map, all started together. Speed time up to watch the slow ones fall behind.</p>
+    </div>
+    <div class="clock-ctl">
+      <div class="lapse-ctl">
+        <label for="lapse">Time-lapse: 1 screen second = <output id="lapseOut">1 second</output></label>
+        <input type="range" id="lapse" min="0" max="6" step="1" value="0">
+        <div class="lapse-ticks" aria-hidden="true"><span>sec</span><span>min</span><span>hour</span><span>day</span><span>week</span><span>month</span><span>year</span></div>
+      </div>
+      <div class="btns">
+        <button id="clockPause" class="tbtn" type="button" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="4" height="15" rx="1" fill="currentColor" stroke="none"/><rect x="14" y="4.5" width="4" height="15" rx="1" fill="currentColor" stroke="none"/></svg><span>Pause clocks</span></button>
+        <button id="resetClocks" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.35-5.65"/><path d="M4 4.5V9h4.5"/></svg><span>Reset the clocks</span></button>
+      </div>
+    </div>
+
+    <div class="ledger" id="ledger" role="table" aria-label="Clocks compared with yours"></div>
+    <p class="ledger-cap">The timeline stretches as it goes: seconds on the left, decades on the right, and each band is a bigger unit. Every equal step is 10&#215; more time, so the gap between two clocks never changes: that gap is the slowdown. <span id="pauseHint"></span></p>
+
+    <div class="survive-live">
+      <div class="sl-head">
+        <h3>Forces on the Endurance right now</h3>
+        <p class="sl-where" id="slWhere"></p>
+      </div>
+      <div class="sl-meters">
+        <div class="meter">
+          <span class="m-label">Stretch from head to feet (2 m person)</span>
+          <span class="m-value" id="slTide"></span>
+          <span class="m-verdict" id="slTideV"></span>
+          <div class="gauge" aria-hidden="true"><span class="g-mark" style="left:44.4%">1 g</span><span class="g-mark" style="left:55.6%">100 g</span><span class="g-dot" id="slTideDot"></span></div>
+        </div>
+        <div class="meter">
+          <span class="m-label">Rocket thrust needed to hover there</span>
+          <span class="m-value" id="slHover"></span>
+          <span class="m-verdict" id="slHoverV"></span>
+          <div class="gauge" aria-hidden="true"><span class="g-mark" style="left:44.4%">1 g</span><span class="g-mark" style="left:55.6%">100 g</span><span class="g-dot" id="slHoverDot"></span></div>
+        </div>
+      </div>
+      <p class="sl-orbit" id="slOrbit"></p>
+      <p class="hint">Move the Endurance on the time map, or pick a black hole of 10 Suns to see what a small one does. Forces assume gravity at 100%. The gauges run from a hundred-millionth of a g on the left to ten billion g on the right.</p>
+    </div>
+
+    <details class="maths">
+      <summary>The maths behind the clocks</summary>
+      <p>A clock hovering at distance r runs at √(1 − r<sub>s</sub>/r) of your rate, where r<sub>s</sub> is the event horizon&#8217;s radius. A clock orbiting with the disk runs at √(1 − 3r<sub>s</sub>/2r), because its speed adds to the slowdown. Those are the rates without spin; turn the spin up and the page switches to the spinning-hole versions. Months are 1/12 of a year (30.44 days). The time-lapse speeds up the clocks only; the disk and photons keep moving at a watchable pace. In the side view, photons also move more slowly near the hole when timed by your clock (the Shapiro delay). <a href="#maths">All the equations, with sources</a>.</p>
+    </details>
+    <div class="sr-only" id="timeLive" aria-live="polite"></div>
   </section>
 
   <section class="survive chapter" id="survive" aria-labelledby="surviveHead">

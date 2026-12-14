@@ -15,8 +15,8 @@ An interactive, ray-traced black hole simulator. It answers why you can see the 
 The site reads as six short chapters, one per page, with a route bar at the top that shows where you are. Your settings (black hole, spin, gravity, view and the Endurance's place) carry from page to page; they stay in your browser's local storage and are forgotten after a day.
 
 1. **The picture.** Every pixel is a light ray traced backwards from your eye through the curved space around a black hole whose spin you can set, from none (Schwarzschild) to almost the maximum (Kerr). It runs live on your GPU with WebGL. Without a graphics chip (software drawing) the two ray tracers switch themselves off, because one software frame can take minutes; everything else still works. Beside it, a side view shows a cross-section along the centre line of the picture: the real paths light takes from the disk to you, with animated photons.
-2. **Time.** A time map of the black hole, with its settings beside it, and clocks that show how gravity slows time.
-3. **Interstellar.** How Gargantua and Miller's planet from the film work: a live render of Gargantua at the film's angle (as the film drew it, with Kip Thorne's spin, with Doppler brightening, or with light bending turned off), and animated diagrams of the bent light paths, the 1 hour = 7 years clocks, why the hole has to spin, and why Miller's planet has kilometre-tall waves in knee-deep water (Gargantua's tides rock the planet and slosh its ocean, as Kip Thorne explains).
+2. **Interstellar.** How Gargantua and Miller's planet from the film work: a live render of Gargantua at the film's angle (as the film drew it, with Kip Thorne's spin, with Doppler brightening, or with light bending turned off), and animated diagrams of the bent light paths, the 1 hour = 7 years clocks, why the hole has to spin, and why Miller's planet has kilometre-tall waves in knee-deep water (Gargantua's tides rock the planet and slosh its ocean, as Kip Thorne explains).
+3. **Time.** A time map of the black hole, with its settings beside it, and clocks that show how gravity slows time.
 4. **The trip.** Could you survive a trip to Miller's planet? Four legs, one after another.
 5. **The dive.** Follow Cooper's dive into Gargantua: a second live ray tracer shows what he sees as he falls freely to the horizon (looking ahead or back), and a side panel shows how the Endurance sees the Ranger redden, fade and freeze.
 6. **The maths.** The equations behind it, with sources.
@@ -65,7 +65,7 @@ The picture of a lensed accretion disk is the effect behind the look of Gargantu
 
 ## Running locally
 
-The site has six pages, one per chapter, joined by a route bar at the top: the picture (`index.html`), `time/`, `interstellar/`, `trip/`, `dive/` and `maths/`. They share one stylesheet and one script in `assets/`. There are no dependencies. Serve the folder and open it in any modern browser:
+The site has six pages, one per chapter, joined by a route bar at the top: the picture (`index.html`), `interstellar/`, `time/`, `trip/`, `dive/` and `maths/`. They share one stylesheet and one script in `assets/`. There are no dependencies. Serve the folder and open it in any modern browser:
 
 ```bash
 git clone https://github.com/nader-eloshaiker/black-hole-light-paths.git

@@ -5,8 +5,8 @@ src/site.html holds the whole site: the head, the styles, every chapter and the 
 per chapter, all sharing one stylesheet and one script:
 
     index.html             1  The picture (with the site's header)
-    time/index.html        2  Time
-    interstellar/index.html 3 Interstellar
+    interstellar/index.html 2 Interstellar
+    time/index.html        3  Time
     trip/index.html        4  The trip
     dive/index.html        5  The dive
     maths/index.html       6  The maths
@@ -45,14 +45,14 @@ PAGES = [
     dict(id='picture', slug='', nav='The picture',
          title=None, desc=None,  # the root keeps the source's own title and description
          blurb='Trace light around a spinning black hole, and see the far side of the disk bent over and under it.'),
-    dict(id='millers-planet', slug='time/', nav='Time',
-         title='Time Dilation Near a Black Hole: Miller&#39;s Planet · Black Hole Light Paths',
-         desc='Watch clocks near a black hole run slow, live. See why an hour on Interstellar&#39;s Miller&#39;s planet costs seven years, and how deep you must go to lose that time.',
-         blurb='Watch clocks drift apart, and see why an hour on Miller&#8217;s planet costs seven years.'),
     dict(id='interstellar', slug='interstellar/', nav='Interstellar',
          title='Interstellar Explained: Why Gargantua Looks Like That · Black Hole Light Paths',
          desc='Why Interstellar&#39;s Gargantua has a halo over the top and an arch underneath, why an hour on Miller&#39;s planet costs seven years, and why that needs a black hole spinning almost as fast as physics allows.',
          blurb='Why Gargantua looks the way it does, and why it has to spin so fast.'),
+    dict(id='millers-planet', slug='time/', nav='Time',
+         title='Time Dilation Near a Black Hole: Miller&#39;s Planet · Black Hole Light Paths',
+         desc='Watch clocks near a black hole run slow, live. See why an hour on Interstellar&#39;s Miller&#39;s planet costs seven years, and how deep you must go to lose that time.',
+         blurb='Watch clocks drift apart, and see why an hour on Miller&#8217;s planet costs seven years.'),
     dict(id='survive', slug='trip/', nav='The trip',
          title='Could You Survive a Trip to Miller&#39;s Planet? · Black Hole Light Paths',
          desc='Could a crew survive the trip to Miller&#39;s planet? The slingshot in, the disk&#39;s X-rays and heat, tidal forces up close, and why the planet stays in orbit.',
