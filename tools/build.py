@@ -77,7 +77,7 @@ PAGES = [
 MOVED = {'survive': {'leg4': 'stay-in-orbit'}, 'interstellar': {'why-waves': 'why-waves'}}
 # each FAQ answer lives on the page that explains it
 FAQ_PAGE = {'look like that': 'interstellar', 'seven years': 'interstellar', 'realistic': 'interstellar', 'waves on': 'planet',
-            'spaghettified': 'survive', 'X-rays': 'survive', 'Sun became': 'planet'}
+            'spaghettified': 'survive', 'X-rays': 'survive', 'Sun became': 'planet', 'light slow down': 'millers-planet'}
 
 
 def fail(msg):
