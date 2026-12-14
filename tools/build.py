@@ -8,7 +8,8 @@ per chapter, all sharing one stylesheet and one script:
     time/index.html        2  Time
     interstellar/index.html 3 Interstellar
     trip/index.html        4  The trip
-    maths/index.html       5  The maths
+    dive/index.html        5  The dive
+    maths/index.html       6  The maths
     assets/site.css, assets/app.js
     sitemap.xml            each page with the date its content last changed
 
