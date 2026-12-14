@@ -318,6 +318,7 @@ select { -webkit-appearance: none; appearance: none; padding-right: 38px; text-o
 @media (max-width: 900px) { .gf-grid { grid-template-columns: 1fr; } }
 .gravity-fig figcaption { max-width: 75ch; font-size: 15px; color: var(--fg2); }
 .gf-grid .dg { margin: 0; }
+.planet .gravity-fig { padding-top: 26px; border-top: 1px solid var(--line); scroll-margin-top: 72px; }
 .dg .earth { fill: #4cc0ff; }
 .dg .lead { stroke: var(--muted); stroke-width: 1; }
 .dg .zone { fill: rgba(95,212,196,0.07); stroke: rgba(95,212,196,0.35); stroke-dasharray: 3 3; }
@@ -389,7 +390,7 @@ select { -webkit-appearance: none; appearance: none; padding-right: 38px; text-o
 @media (max-width: 760px) { .srow { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; } .sbar { grid-column: 1 / -1; grid-row: 2; } .stime { grid-row: 1; grid-column: 2; } }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-.film { display: grid; gap: 22px; }
+.film, .planet { display: grid; gap: 22px; }
 .film-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px 44px; align-items: center; padding-top: 26px; border-top: 1px solid var(--line); scroll-margin-top: 72px; }
 .chead + .film-row { padding-top: 0; border-top: 0; }
 @media (min-width: 980px) {
@@ -416,11 +417,11 @@ select { -webkit-appearance: none; appearance: none; padding-right: 38px; text-o
 .fl-front { left: 3%; top: 57%; }
 @media (max-width: 599px) { .fl { font-size: 10px; } }
 .dg .big-num { font: 600 30px var(--display); fill: var(--accent); }
-.film h3 { font-family: var(--display); font-weight: 500; font-size: 17px; margin: 0 0 6px; text-wrap: balance; }
-.film p { margin: 0; color: var(--fg2); }
+.film h3, .planet h3 { font-family: var(--display); font-weight: 500; font-size: 17px; margin: 0 0 6px; text-wrap: balance; }
+.film p, .planet p { margin: 0; color: var(--fg2); }
 .film .film-note { font-size: 14px; color: var(--muted); max-width: 75ch; margin-top: 12px; }
-.film .refs { font-size: 12px; color: var(--muted); max-width: 110ch; }
-.film a { color: var(--accent); }
+.film .refs, .planet .refs { font-size: 12px; color: var(--muted); max-width: 110ch; }
+.film a, .planet a { color: var(--accent); }
 /* scrolling over the side view must still scroll the page; only a drag on the probe moves it */
 #tmap.probe-on { touch-action: pan-y; }
 @media (prefers-reduced-motion: reduce) { .ledger .hand { display: none; } .story-cap.fade { animation: none; } }
@@ -453,7 +454,7 @@ select { -webkit-appearance: none; appearance: none; padding-right: 38px; text-o
 .chead p { margin: 0; color: var(--muted); font-size: 16px; }
 .clocks-head h3 { font-family: var(--display); font-weight: 500; font-size: 19px; margin: 0; }
 
-/* Page navigation, styled as a mission's flight plan: five stops on one route, the ones behind you in amber, the
+/* Page navigation, styled as a mission's flight plan: one stop per page on one route, the ones behind you in amber, the
    current one ringed, the ones ahead dashed. It floats at the top and hides while you scroll down. */
 .route { position: sticky; top: max(8px, env(safe-area-inset-top, 0px)); z-index: 20; max-width: 100%;
   display: flex; align-items: center; gap: 18px; padding: 8px 16px 8px 14px;
@@ -464,7 +465,7 @@ select { -webkit-appearance: none; appearance: none; padding-right: 38px; text-o
 .route-home { display: grid; line-height: 1.15; text-decoration: none; color: var(--fg); flex: none; }
 .route-home b { font: 600 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; }
 .route-home span { font: 11px var(--mono); letter-spacing: .08em; color: var(--muted); }
-.route ol { list-style: none; margin: 0; padding: 0; flex: 1; display: grid; grid-template-columns: repeat(6, 1fr); position: relative; min-width: 0; }
+.route ol { list-style: none; margin: 0; padding: 0; flex: 1; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); position: relative; min-width: 0; }
 .route li { position: relative; display: flex; justify-content: center; min-width: 0; }
 /* the leg to the next stop: solid amber behind you, dashed grey ahead */
 .route li + li::before { content: ""; position: absolute; top: 17px; right: calc(50% + 21px); width: calc(100% - 42px); height: 0;

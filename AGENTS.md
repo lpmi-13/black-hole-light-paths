@@ -1,7 +1,7 @@
 # Black Hole Light Paths
 
 A ray-traced black hole explainer, live at https://nader-eloshaiker.github.io/black-hole-light-paths/.
-Six static pages, no dependencies, served by GitHub Pages from the root of `main`.
+Seven static pages, no dependencies, served by GitHub Pages from the root of `main`.
 
 These notes are for any AI coding assistant, and for people. The shared files live in `.agents/`: skills in
 `.agents/skills/`, agents in `.agents/agents/`. `CLAUDE.md` and `.claude/` only point at them, so keep every change
@@ -11,7 +11,7 @@ in `AGENTS.md` and `.agents/`.
 
 **Edit `src/site.html`, then run `python3 tools/build.py`.** Never edit the files the build writes:
 
-- `index.html`, `time/`, `interstellar/`, `trip/`, `dive/`, `maths/`
+- `index.html`, `interstellar/`, `time/`, `trip/`, `planet/`, `dive/`, `maths/`
 - `assets/site.css`, `assets/app.js`
 - `sitemap.xml` and `tools/sitemap-dates.json` (a page's date moves only when its content hash changes)
 

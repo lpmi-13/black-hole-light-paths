@@ -8,8 +8,9 @@ per chapter, all sharing one stylesheet and one script:
     interstellar/index.html 2 Interstellar
     time/index.html        3  Time
     trip/index.html        4  The trip
-    dive/index.html        5  The dive
-    maths/index.html       6  The maths
+    planet/index.html      5  The planet
+    dive/index.html        6  The dive
+    maths/index.html       7  The maths
     assets/site.css, assets/app.js
     sitemap.xml            each page with the date its content last changed
 
@@ -36,6 +37,8 @@ ICONS = {
     'interstellar': '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="1.8"/><path d="M12 4v6.2M12 13.8V20M4 12h6.2M13.8 12H20"/>',
     # a trajectory falling inwards
     'survive': '<path d="M3.5 5.5c6 0 11 3.5 12.5 9"/><path d="M13.6 13.4l2.6 2.4 1.4-3.3"/><circle cx="18.5" cy="18.5" r="2" fill="currentColor" stroke="none"/>',
+    # a planet with a wave across it
+    'planet': '<circle cx="12" cy="12" r="8.5"/><path d="M4.2 13.2c1.9-1.6 3.9-1.6 5.8 0s3.9 1.6 5.8 0 2.9-1.3 4-.6"/>',
     # a small craft falling straight down into a hole
     'dive-chapter': '<ellipse cx="12" cy="18" rx="8.5" ry="2.4"/><circle cx="12" cy="17.6" r="2.2" fill="currentColor" stroke="none"/><path d="M12 3.5v8.5"/><path d="M9.2 9.4l2.8 2.8 2.8-2.8"/>',
     # an integral sign
@@ -55,8 +58,12 @@ PAGES = [
          blurb='Watch clocks drift apart, and see why an hour on Miller&#8217;s planet costs seven years.'),
     dict(id='survive', slug='trip/', nav='The trip',
          title='Could You Survive a Trip to Miller&#39;s Planet? · Black Hole Light Paths',
-         desc='Could a crew survive the trip to Miller&#39;s planet? The slingshot in, the disk&#39;s X-rays and heat, tidal forces up close, and why the planet stays in orbit.',
+         desc='Could a crew survive the trip to Miller&#39;s planet? The slingshot in, the disk&#39;s X-rays and heat, and tidal forces up close.',
          blurb='Gravity, X-rays and heat on the way in, one leg at a time.'),
+    dict(id='planet', slug='planet/', nav='The planet',
+         title='Life on Miller&#39;s Planet: Why It Never Falls In, and Its Giant Waves · Black Hole Light Paths',
+         desc='Why Miller&#39;s planet never falls into Gargantua, why a black hole is no cosmic vacuum cleaner, and how its tides raise kilometre-tall waves in knee-deep water.',
+         blurb='Why the planet never falls in, and what raises its kilometre-tall waves.'),
     dict(id='dive-chapter', slug='dive/', nav='The dive',
          title='Falling Into a Black Hole: Cooper&#39;s Dive Into Gargantua · Black Hole Light Paths',
          desc='Ride along as Cooper falls into Gargantua, ray-traced live from the Ranger: what he sees ahead and behind, and how the Endurance sees him redden, fade and freeze.',
@@ -66,9 +73,11 @@ PAGES = [
          desc='The equations behind the simulator: Kerr light paths, clock rates, orbits and tidal forces around a spinning black hole, with sources and where the page simplifies.',
          blurb='The formulas behind every picture, clock and orbit, with their sources.'),
 ]
+# anchors that moved off a page: old page id -> {old anchor: new anchor}; links to them are sent on
+MOVED = {'survive': {'leg4': 'stay-in-orbit'}, 'interstellar': {'why-waves': 'why-waves'}}
 # each FAQ answer lives on the page that explains it
-FAQ_PAGE = {'look like that': 'interstellar', 'seven years': 'interstellar', 'realistic': 'interstellar', 'waves on': 'interstellar',
-            'spaghettified': 'survive', 'X-rays': 'survive', 'Sun became': 'millers-planet'}
+FAQ_PAGE = {'look like that': 'interstellar', 'seven years': 'interstellar', 'realistic': 'interstellar', 'waves on': 'planet',
+            'spaghettified': 'survive', 'X-rays': 'survive', 'Sun became': 'planet'}
 
 
 def fail(msg):
@@ -282,6 +291,9 @@ def build():
     open(os.path.join(ROOT, 'assets/app.js'), 'w', encoding='utf-8').write(js)
     # old single-page links (#survive, #maths, ...) still work: the home page sends them on
     legacy = {i: BY_ID[w]['slug'] + ('' if i == w else '#' + i) for i, w in WHERE.items() if w != 'picture'}
+    for moves in MOVED.values():
+        for old, new in moves.items():
+            legacy.setdefault(old, BY_ID[WHERE[new]]['slug'] + '#' + new)
     redirect = ('<script>(function(){var m=%s,h=decodeURIComponent(location.hash.slice(1));'
                 'if(h&&m[h]!==undefined)location.replace(m[h]);})();</script>\n'
                 % json.dumps(legacy, separators=(',', ':')))
@@ -290,10 +302,13 @@ def build():
         sec = SECS[p['id']]
         if p['slug']:   # the chapter's heading is the page's heading
             sec = re.sub(r'<h2( id="[^"]+")>(.*?)</h2>', r'<h1\1>\2</h1>', sec, count=1)
+        moved = {old: href_to(p, BY_ID[WHERE[new]], new) for old, new in MOVED.get(p['id'], {}).items()}
+        here_redirect = ('<script>(function(){var m=%s,h=location.hash.slice(1);if(m[h])location.replace(m[h]);})();</script>\n'
+                         % json.dumps(moved, separators=(',', ':'))) if moved else ''
         html = ('<!doctype html>\n<html lang="en">\n<head>%s<link rel="stylesheet" href="%sassets/site.css?v=%s">\n%s</head>\n'
                 '<body>\n%s\n%s\n<main class="wrap">\n%s%s  %s\n%s%s</main>\n'
                 '<script src="%sassets/app.js?v=%s"></script>\n</body>\n</html>\n') % (
-            page_head(p), base(p), cssv, redirect if not p['slug'] else '',
+            page_head(p), base(p), cssv, redirect if not p['slug'] else here_redirect,
             noscript, SPRITE, route(p), relink(p, header.lstrip('\n')) if not p['slug'] else '',
             relink(p, sec).strip(), onward(p), relink(p, footer.lstrip('\n')), base(p), jsv)
         path = os.path.join(ROOT, p['slug'], 'index.html')

@@ -11,7 +11,7 @@ description: Build the site and check it in a browser before committing. Use aft
 python3 tools/build.py
 ```
 
-It must print `built 6 pages; … ids; stand-ins … KB`. A `build:` error means the source no longer has a part the
+It must print `built N pages; … ids; stand-ins … KB`, with one page per entry in `PAGES`. A `build:` error means the source no longer has a part the
 build cuts on (the main `<style>`, a chapter `<section>`, the header or footer). Fix the source, not the build,
 unless the change was meant to alter the structure.
 
@@ -21,7 +21,7 @@ unless the change was meant to alter the structure.
 python3 -m http.server 8000     # from the repository root
 ```
 
-Open `http://localhost:8000/` and each page you touched (`time/`, `interstellar/`, `trip/`, `dive/`, `maths/`).
+Open `http://localhost:8000/` and each page you touched (`interstellar/`, `time/`, `trip/`, `planet/`, `dive/`, `maths/`).
 
 ## 3. Check
 

@@ -483,6 +483,7 @@ select { -webkit-appearance: none; appearance: none; padding-right: 38px; text-o
 @media (max-width: 900px) { .gf-grid { grid-template-columns: 1fr; } }
 .gravity-fig figcaption { max-width: 75ch; font-size: 15px; color: var(--fg2); }
 .gf-grid .dg { margin: 0; }
+.planet .gravity-fig { padding-top: 26px; border-top: 1px solid var(--line); scroll-margin-top: 72px; }
 .dg .earth { fill: #4cc0ff; }
 .dg .lead { stroke: var(--muted); stroke-width: 1; }
 .dg .zone { fill: rgba(95,212,196,0.07); stroke: rgba(95,212,196,0.35); stroke-dasharray: 3 3; }
@@ -554,7 +555,7 @@ select { -webkit-appearance: none; appearance: none; padding-right: 38px; text-o
 @media (max-width: 760px) { .srow { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; } .sbar { grid-column: 1 / -1; grid-row: 2; } .stime { grid-row: 1; grid-column: 2; } }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-.film { display: grid; gap: 22px; }
+.film, .planet { display: grid; gap: 22px; }
 .film-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px 44px; align-items: center; padding-top: 26px; border-top: 1px solid var(--line); scroll-margin-top: 72px; }
 .chead + .film-row { padding-top: 0; border-top: 0; }
 @media (min-width: 980px) {
@@ -581,11 +582,11 @@ select { -webkit-appearance: none; appearance: none; padding-right: 38px; text-o
 .fl-front { left: 3%; top: 57%; }
 @media (max-width: 599px) { .fl { font-size: 10px; } }
 .dg .big-num { font: 600 30px var(--display); fill: var(--accent); }
-.film h3 { font-family: var(--display); font-weight: 500; font-size: 17px; margin: 0 0 6px; text-wrap: balance; }
-.film p { margin: 0; color: var(--fg2); }
+.film h3, .planet h3 { font-family: var(--display); font-weight: 500; font-size: 17px; margin: 0 0 6px; text-wrap: balance; }
+.film p, .planet p { margin: 0; color: var(--fg2); }
 .film .film-note { font-size: 14px; color: var(--muted); max-width: 75ch; margin-top: 12px; }
-.film .refs { font-size: 12px; color: var(--muted); max-width: 110ch; }
-.film a { color: var(--accent); }
+.film .refs, .planet .refs { font-size: 12px; color: var(--muted); max-width: 110ch; }
+.film a, .planet a { color: var(--accent); }
 /* scrolling over the side view must still scroll the page; only a drag on the probe moves it */
 #tmap.probe-on { touch-action: pan-y; }
 @media (prefers-reduced-motion: reduce) { .ledger .hand { display: none; } .story-cap.fade { animation: none; } }
@@ -618,7 +619,7 @@ select { -webkit-appearance: none; appearance: none; padding-right: 38px; text-o
 .chead p { margin: 0; color: var(--muted); font-size: 16px; }
 .clocks-head h3 { font-family: var(--display); font-weight: 500; font-size: 19px; margin: 0; }
 
-/* Page navigation, styled as a mission's flight plan: five stops on one route, the ones behind you in amber, the
+/* Page navigation, styled as a mission's flight plan: one stop per page on one route, the ones behind you in amber, the
    current one ringed, the ones ahead dashed. It floats at the top and hides while you scroll down. */
 .route { position: sticky; top: max(8px, env(safe-area-inset-top, 0px)); z-index: 20; max-width: 100%;
   display: flex; align-items: center; gap: 18px; padding: 8px 16px 8px 14px;
@@ -629,7 +630,7 @@ select { -webkit-appearance: none; appearance: none; padding-right: 38px; text-o
 .route-home { display: grid; line-height: 1.15; text-decoration: none; color: var(--fg); flex: none; }
 .route-home b { font: 600 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; }
 .route-home span { font: 11px var(--mono); letter-spacing: .08em; color: var(--muted); }
-.route ol { list-style: none; margin: 0; padding: 0; flex: 1; display: grid; grid-template-columns: repeat(6, 1fr); position: relative; min-width: 0; }
+.route ol { list-style: none; margin: 0; padding: 0; flex: 1; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); position: relative; min-width: 0; }
 .route li { position: relative; display: flex; justify-content: center; min-width: 0; }
 /* the leg to the next stop: solid amber behind you, dashed grey ahead */
 .route li + li::before { content: ""; position: absolute; top: 17px; right: calc(50% + 21px); width: calc(100% - 42px); height: 0;
@@ -1012,52 +1013,7 @@ select { -webkit-appearance: none; appearance: none; padding-right: 38px; text-o
         </ol>
       </div>
     </div>
-    <div class="film-row" id="why-waves">
-        <svg class="dg film-waves" viewBox="0 0 440 304" role="img" aria-labelledby="fwT">
-          <title id="fwT">Animation in two parts. Above, seen from above its orbit, Miller's planet is stretched along the line to Gargantua and rocks to and fro about that line, about once an hour; its shallow ocean sloshes round the planet as two bulges of water: the waves. Below, a timeline of the 3 hours 21 minutes on the planet's clock during the landing: the trip down, about an hour on the ground, and the trip back up. Waves come about once an hour, and only two pass while the crew is on the ground.</title>
-          <text x="16" y="26" class="hd">Seen from above the orbit</text>
-          <line x1="90" y1="112" x2="430" y2="112" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 5"/>
-          <text x="430" y="104" text-anchor="end" class="small mut">line to Gargantua</text>
-          <circle cx="58" cy="112" r="26" class="hole"/>
-          <text x="58" y="156" text-anchor="middle" class="small mut">Gargantua</text>
-          <g><animateTransform attributeName="transform" type="rotate" values="-13 270 112;13 270 112;-13 270 112" keyTimes="0;.5;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" dur="8s" repeatCount="indefinite"/>
-            <ellipse cx="270" cy="112" rx="64" ry="46" fill="var(--time)" opacity=".22"/>
-            <ellipse cx="270" cy="112" rx="58" ry="40" fill="#39404f"/>
-            <line x1="200" y1="112" x2="340" y2="112" stroke="var(--fg)" stroke-width="1" stroke-dasharray="2 3" opacity=".6"/>
-            <ellipse rx="11" ry="6" fill="var(--time)"><animateMotion path="M214.6,89 A64,46 0 0 1 325.4,89" keyPoints=".5;1;0;.5" keyTimes="0;.25;.75;1" calcMode="linear" dur="8s" repeatCount="indefinite"/></ellipse>
-            <ellipse rx="11" ry="6" fill="var(--time)"><animateMotion path="M325.4,135 A64,46 0 0 1 214.6,135" keyPoints=".5;1;0;.5" keyTimes="0;.25;.75;1" calcMode="linear" dur="8s" repeatCount="indefinite"/></ellipse>
-          </g>
-          <path d="M247.1,46 A74,74 0 0 1 292.9,46" fill="none" stroke="var(--fg)" stroke-width="1.3" marker-start="url(#fwA)" marker-end="url(#fwA)"/>
-          <defs><marker id="fwA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--fg)"/></marker></defs>
-          <text x="238" y="44" text-anchor="end" class="small">rocks to and fro</text>
-          <text x="232" y="58" text-anchor="end" class="small mut">one swing: about 1 hour</text>
-          <text x="270" y="178" text-anchor="middle" class="small" style="fill:var(--time)">its ocean sloshes into waves</text>
-          <text x="270" y="192" text-anchor="middle" class="small mut">(not to scale; rocking and ocean exaggerated)</text>
-          <line x1="16" y1="200" x2="424" y2="200" class="sep"/>
-          <text x="16" y="215" class="small">Planet&#8217;s clock during the landing: 3 h 21 min</text>
-          <path d="M40.0,230 q3.5,-9 7,-9 q3.5,0 7,9" fill="none" stroke="var(--time)" stroke-width="1.8" opacity=".35"/><path d="M153.2,230 q3.5,-9 7,-9 q3.5,0 7,9" fill="none" stroke="var(--time)" stroke-width="1.8" opacity="1"/><path d="M266.4,230 q3.5,-9 7,-9 q3.5,0 7,9" fill="none" stroke="var(--time)" stroke-width="1.8" opacity="1"/><path d="M379.7,230 q3.5,-9 7,-9 q3.5,0 7,9" fill="none" stroke="var(--time)" stroke-width="1.8" opacity=".35"/>
-          <rect x="30" y="232" width="118.9" height="9" rx="2" fill="var(--line)"/>
-          <rect x="148.9" y="232" width="135.9" height="9" fill="var(--time)" opacity=".6"/>
-          <rect x="284.8" y="232" width="125.2" height="9" rx="2" fill="var(--line)"/>
-          <line x1="30" y1="226" x2="30" y2="245" stroke="var(--accent)" stroke-width="2"><animate attributeName="x1" values="30;410;410" keyTimes="0;.9;1" dur="12s" repeatCount="indefinite"/><animate attributeName="x2" values="30;410;410" keyTimes="0;.9;1" dur="12s" repeatCount="indefinite"/></line>
-          <text x="89.4" y="256" text-anchor="middle" class="small mut">down</text>
-          <text x="216.8" y="256" text-anchor="middle" class="small" style="fill:var(--time)">on the ground, about 1 h</text>
-          <text x="347.4" y="256" text-anchor="middle" class="small mut">back up</text>
-          <text x="220" y="271" text-anchor="middle" class="small mut">a wave about once an hour; only two pass while the crew is down</text>
-          <text x="220" y="293" text-anchor="middle" class="cap-t">Gargantua&#8217;s tides rock the planet, and the rocking makes the waves.</text>
-        </svg>
-      <div class="film-text">
-        <h3>Why the waves are so big</h3>
-        <p>The waves on Miller&#8217;s planet are over a kilometre tall, in water only knee-deep. Kip Thorne explains them with Gargantua&#8217;s tides.</p>
-        <ol class="why" aria-label="Why">
-          <li>Gargantua&#8217;s tidal pull stretches the planet along the line to the hole, nearly hard enough to tear it apart, and locks it so one face always points at the hole. A planet held perfectly still would have one fixed bulge of water: a permanent high tide, but no waves.</li>
-          <li>If the planet&#8217;s long axis tilts a little off that line, the pull swings it back. It overshoots and keeps rocking to and fro. Thorne worked out that each swing takes about an hour.</li>
-          <li>As the planet rocks, its shallow ocean sloshes like water in a tipped bathtub and piles up into a steep wall that runs across the surface: a tidal bore, like the one on China&#8217;s Qiantang River, scaled up enormously. Thorne also suggests the changing strain could crack the crust and set off tsunamis.</li>
-          <li>Three hours and a wave an hour: shouldn&#8217;t the crew have met three? The slowdown depends on how close you are to Gargantua, not on standing on the ground, so the trip down and back up cost almost as much time. They see two waves, the one that kills Doyle and the next one as they take off, which at an hour apart means roughly an hour on the surface.</li>
-        </ol>
-      </div>
-    </div>
-    <details class="sources"><summary>Sources and further reading</summary><p class="refs">Rendered for the film by Double Negative with physicist Kip Thorne. Further reading: Kip Thorne, <i>The Science of Interstellar</i> (W. W. Norton, 2014); O. James, E. von Tunzelmann, P. Franklin and K. S. Thorne, &#8220;<a href="https://doi.org/10.1088/0264-9381/32/6/065001">Gravitational lensing by spinning black holes in astrophysics, and in the movie Interstellar</a>&#8221;, <i>Classical and Quantum Gravity</i> 32, 065001 (2015). The waves: the chapter on Miller&#8217;s planet in <i>The Science of Interstellar</i>. How spin lets orbits reach so deep: J. M. Bardeen, W. H. Press and S. A. Teukolsky, &#8220;<a href="https://doi.org/10.1086/151796">Rotating black holes</a>&#8221;, <i>The Astrophysical Journal</i> 178, 347 (1972). This site is an independent educational project and is not affiliated with the film or its makers.</p></details>
+    <details class="sources"><summary>Sources and further reading</summary><p class="refs">Rendered for the film by Double Negative with physicist Kip Thorne. Further reading: Kip Thorne, <i>The Science of Interstellar</i> (W. W. Norton, 2014); O. James, E. von Tunzelmann, P. Franklin and K. S. Thorne, &#8220;<a href="https://doi.org/10.1088/0264-9381/32/6/065001">Gravitational lensing by spinning black holes in astrophysics, and in the movie Interstellar</a>&#8221;, <i>Classical and Quantum Gravity</i> 32, 065001 (2015). How spin lets orbits reach so deep: J. M. Bardeen, W. H. Press and S. A. Teukolsky, &#8220;<a href="https://doi.org/10.1086/151796">Rotating black holes</a>&#8221;, <i>The Astrophysical Journal</i> 178, 347 (1972). This site is an independent educational project and is not affiliated with the film or its makers.</p></details>
   </section>
 
   <section class="time chapter" id="millers-planet" aria-labelledby="timeHead">
@@ -1195,7 +1151,6 @@ select { -webkit-appearance: none; appearance: none; padding-right: 38px; text-o
         <a href="#leg1"><span class="lnum">1</span><span class="lname2">Catch the planet</span></a>
         <a href="#leg2"><span class="lnum">2</span><span class="lname2">Cross the disk</span></a>
         <a href="#leg3"><span class="lnum">3</span><span class="lname2">Get close</span></a>
-        <a href="#leg4"><span class="lnum">4</span><span class="lname2">Stay there</span></a>
       </nav>
     <article class="leg-panel" id="leg1">
       <div class="leg-fig">
@@ -1214,7 +1169,7 @@ select { -webkit-appearance: none; appearance: none; padding-right: 38px; text-o
           </svg>
       </div>
       <div class="leg-text">
-        <span class="leg">Leg 1 of 4</span>
+        <span class="leg">Leg 1 of 3</span>
           <h3>Catch the planet</h3>
           <p>Miller&#8217;s planet races around Gargantua at a big fraction of light speed: far too fast to catch with rockets. So the Endurance borrows speed from gravity, swinging past a massive object to change speed without fuel.</p>
           <ol class="why" aria-label="Why">
@@ -1232,7 +1187,7 @@ select { -webkit-appearance: none; appearance: none; padding-right: 38px; text-o
             <defs>
               <radialGradient id="dkBusy"><stop offset="0" stop-color="#cfe6ff" stop-opacity="0"/><stop offset=".13" stop-color="#cfe6ff" stop-opacity="0"/><stop offset=".17" stop-color="#e8f2ff"/><stop offset=".36" stop-color="#fff1d6" stop-opacity=".85"/><stop offset=".62" stop-color="#ff8a3d" stop-opacity=".5"/><stop offset="1" stop-color="#ff8a3d" stop-opacity="0"/></radialGradient>
               <radialGradient id="dkQuiet"><stop offset="0" stop-color="#fff1d6" stop-opacity="0"/><stop offset=".13" stop-color="#fff1d6" stop-opacity="0"/><stop offset=".17" stop-color="#ffe2b0" stop-opacity=".9"/><stop offset=".42" stop-color="#ffb25e" stop-opacity=".65"/><stop offset=".72" stop-color="#d2412f" stop-opacity=".35"/><stop offset="1" stop-color="#d2412f" stop-opacity="0"/></radialGradient>
-              <linearGradient id="thermoG" gradientUnits="userSpaceOnUse" x1="0" y1="170" x2="0" y2="40"><stop offset="0" stop-color="#8a1f1a"/><stop offset=".25" stop-color="#ff6a2a"/><stop offset=".53" stop-color="#fff1d6"/><stop offset=".75" stop-color="#cfe6ff"/><stop offset="1" stop-color="#b48cff"/></linearGradient>
+              <linearGradient id="thermoG" gradientUnits="userSpaceOnUse" x1="0" y1="170" x2="0" y2="40"><stop offset="0" stop-color="#8a1f1a"/><stop offset=".25" stop-color="#ff6a2a"/><stop offset=".53" stop-color="#fff1d6"/><stop offset=".75" stop-color="#cfe6ff"/><stop offset="1" stop-color="#f4f8ff"/></linearGradient>
               <clipPath id="dkFront"><path d="M124 124 A16 16 0 0 0 156 124 Z"/></clipPath>
             </defs>
             <g id="dk2">
@@ -1243,7 +1198,7 @@ select { -webkit-appearance: none; appearance: none; padding-right: 38px; text-o
             <g fill="#d2412f" opacity="0">
               <circle r="7" fill-opacity=".35"/><circle r="3.4"/>
               <animateMotion dur="12s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.04;0.40;1"><mpath href="#gasSpiral"/></animateMotion>
-              <animate attributeName="fill" dur="12s" repeatCount="indefinite" values="#d2412f;#d2412f;#ff8a3d;#fff1d6;#cfe6ff;#b48cff;#b48cff" keyTimes="0;0.04;0.16;0.27;0.34;0.40;1"/>
+              <animate attributeName="fill" dur="12s" repeatCount="indefinite" values="#d2412f;#d2412f;#ff8a3d;#fff1d6;#cfe6ff;#f4f8ff;#f4f8ff" keyTimes="0;0.04;0.16;0.27;0.34;0.40;1"/>
               <animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.03;0.05;0.40;0.42;1"/>
             </g>
             <g fill="#d2412f" opacity="0">
@@ -1280,13 +1235,13 @@ select { -webkit-appearance: none; appearance: none; padding-right: 38px; text-o
               <animate attributeName="y" dur="12s" repeatCount="indefinite" values="169;169;44;44;169;169;100;100;169" keyTimes="0;0.04;0.40;0.46;0.5;0.54;0.90;0.96;1"/>
               <animate attributeName="height" dur="12s" repeatCount="indefinite" values="0;0;125;125;0;0;69;69;0" keyTimes="0;0.04;0.40;0.46;0.5;0.54;0.90;0.96;1"/>
             </rect>
-            <line x1="292" y1="48" x2="297" y2="48" stroke="#8c94a8"/><text x="290" y="51" text-anchor="end" class="small" style="fill:#b48cff">X-rays</text>
+            <line x1="292" y1="48" x2="297" y2="48" stroke="#8c94a8"/><text x="290" y="51" text-anchor="end" class="small" style="fill:#ff7a7a">X-rays</text>
             <line x1="292" y1="100" x2="297" y2="100" stroke="#8c94a8"/><text x="290" y="103" text-anchor="end" class="small" style="fill:#fff1d6">Sun</text>
             <line x1="292" y1="138" x2="297" y2="138" stroke="#8c94a8"/><text x="290" y="141" text-anchor="end" class="small" style="fill:#ff6a2a">red-hot</text>
           </svg>
       </div>
       <div class="leg-text">
-        <span class="leg">Leg 2 of 4</span>
+        <span class="leg">Leg 2 of 3</span>
           <h3>Cross the disk: could its glow kill you?</h3>
           <p>Gargantua is wrapped in a disk of gas spiralling into it. A busy disk would cook you with X-rays; the film&#8217;s disk is deliberately quiet, and the Ranger dives in over it, never through it.</p>
           <ol class="why" aria-label="Why">
@@ -1335,7 +1290,7 @@ select { -webkit-appearance: none; appearance: none; padding-right: 38px; text-o
           </svg>
       </div>
       <div class="leg-text">
-        <span class="leg">Leg 3 of 4</span>
+        <span class="leg">Leg 3 of 3</span>
           <h3>Get close: would gravity tear you apart?</h3>
           <p>What hurts is the <b>difference</b> in pull between your head and feet. Small black holes stretch you; giant ones barely notice you.</p>
           <ol class="why" aria-label="Why">
@@ -1346,8 +1301,17 @@ select { -webkit-appearance: none; appearance: none; padding-right: 38px; text-o
           </ol>
       </div>
     </article>
-    <article class="leg-panel" id="leg4">
-      <div class="leg-fig">
+    </div>
+
+  </section>
+
+  <section class="planet chapter" id="planet" aria-labelledby="planetHead">
+    <div class="chead">
+      <span class="ckicker">Chapter 5 · The planet</span>
+      <h2 id="planetHead">Life on Miller&#8217;s planet</h2>
+      <p>The crew made it down. Why doesn&#8217;t the planet fall into Gargantua, and why does its ocean throw up waves a kilometre tall?</p>
+    </div>
+    <div class="film-row" id="stay-in-orbit">
           <svg class="dg" viewBox="0 0 320 190" role="img" aria-labelledby="lg4t">
             <title id="lg4t">Animation in two parts. First, Miller's planet's orbit split into steps: it coasts sideways in a straight line and drifts farther from Gargantua, then falls back in by exactly the same amount, so it ends each step at the same distance. A gauge shows the distance rising and returning. Then the steps shrink until both happen at once: a smooth circular orbit at a constant distance.</title>
             <circle cx="112" cy="110" r="60" class="orbit"/>
@@ -1394,10 +1358,8 @@ select { -webkit-appearance: none; appearance: none; padding-right: 38px; text-o
             <text x="281" y="133" text-anchor="end" class="small orange">orbit</text>
             <text x="281" y="86" text-anchor="end" class="small mut">farther</text>
           </svg>
-      </div>
-      <div class="leg-text">
-        <span class="leg">Leg 4 of 4</span>
-          <h3>Stay there: why the planet never falls in</h3>
+      <div class="film-text">
+          <h3>Why the planet never falls in</h3>
           <p>An orbit is a fall that never ends. Miller&#8217;s planet, and the Endurance parked in a higher orbit, stay up with no engines running.</p>
           <ol class="why" aria-label="Why">
             <li>Gravity pulls the planet straight towards Gargantua all the time, so it is <b>always falling</b> (orange). Nothing holds it up.</li>
@@ -1407,10 +1369,8 @@ select { -webkit-appearance: none; appearance: none; padding-right: 38px; text-o
             <li>Because everything falls together, nobody aboard feels a thing, just as astronauts float on the Space Station. That&#8217;s how the Endurance can wait in orbit while Romilly ages 23 years, without burning any fuel.</li>
           </ol>
       </div>
-    </article>
     </div>
-
-    <figure class="gravity-fig" aria-labelledby="gfHead">
+    <figure class="gravity-fig" id="not-a-vacuum" aria-labelledby="gfHead">
       <h3 id="gfHead">Not a cosmic vacuum cleaner</h3>
       <div class="gf-grid">
         <svg class="dg" viewBox="0 0 440 270" role="img" aria-labelledby="gf1t">
@@ -1495,11 +1455,57 @@ select { -webkit-appearance: none; appearance: none; padding-right: 38px; text-o
         <li>Each time you halve your distance, the pull goes up 4 times. Getting 100,000 times closer than the Sun&#8217;s surface makes it 10 billion times stronger.</li>
       </ol>
     </figure>
+    <div class="film-row flip" id="why-waves">
+        <svg class="dg film-waves" viewBox="0 0 440 304" role="img" aria-labelledby="fwT">
+          <title id="fwT">Animation in two parts. Above, seen from above its orbit, Miller's planet is stretched along the line to Gargantua and rocks to and fro about that line, about once an hour; its shallow ocean sloshes round the planet as two bulges of water: the waves. Below, a timeline of the 3 hours 21 minutes on the planet's clock during the landing: the trip down, about an hour on the ground, and the trip back up. Waves come about once an hour, and only two pass while the crew is on the ground.</title>
+          <text x="16" y="26" class="hd">Seen from above the orbit</text>
+          <line x1="90" y1="112" x2="430" y2="112" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 5"/>
+          <text x="430" y="104" text-anchor="end" class="small mut">line to Gargantua</text>
+          <circle cx="58" cy="112" r="26" class="hole"/>
+          <text x="58" y="156" text-anchor="middle" class="small mut">Gargantua</text>
+          <g><animateTransform attributeName="transform" type="rotate" values="-13 270 112;13 270 112;-13 270 112" keyTimes="0;.5;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" dur="8s" repeatCount="indefinite"/>
+            <ellipse cx="270" cy="112" rx="64" ry="46" fill="var(--time)" opacity=".22"/>
+            <ellipse cx="270" cy="112" rx="58" ry="40" fill="#39404f"/>
+            <line x1="200" y1="112" x2="340" y2="112" stroke="var(--fg)" stroke-width="1" stroke-dasharray="2 3" opacity=".6"/>
+            <ellipse rx="11" ry="6" fill="var(--time)"><animateMotion path="M214.6,89 A64,46 0 0 1 325.4,89" keyPoints=".5;1;0;.5" keyTimes="0;.25;.75;1" calcMode="linear" dur="8s" repeatCount="indefinite"/></ellipse>
+            <ellipse rx="11" ry="6" fill="var(--time)"><animateMotion path="M325.4,135 A64,46 0 0 1 214.6,135" keyPoints=".5;1;0;.5" keyTimes="0;.25;.75;1" calcMode="linear" dur="8s" repeatCount="indefinite"/></ellipse>
+          </g>
+          <path d="M247.1,46 A74,74 0 0 1 292.9,46" fill="none" stroke="var(--fg)" stroke-width="1.3" marker-start="url(#fwA)" marker-end="url(#fwA)"/>
+          <defs><marker id="fwA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--fg)"/></marker></defs>
+          <text x="238" y="44" text-anchor="end" class="small">rocks to and fro</text>
+          <text x="232" y="58" text-anchor="end" class="small mut">one swing: about 1 hour</text>
+          <text x="270" y="178" text-anchor="middle" class="small" style="fill:var(--time)">its ocean sloshes into waves</text>
+          <text x="270" y="192" text-anchor="middle" class="small mut">(not to scale; rocking and ocean exaggerated)</text>
+          <line x1="16" y1="200" x2="424" y2="200" class="sep"/>
+          <text x="16" y="215" class="small">Planet&#8217;s clock during the landing: 3 h 21 min</text>
+          <path d="M40.0,230 q3.5,-9 7,-9 q3.5,0 7,9" fill="none" stroke="var(--time)" stroke-width="1.8" opacity=".35"/><path d="M153.2,230 q3.5,-9 7,-9 q3.5,0 7,9" fill="none" stroke="var(--time)" stroke-width="1.8" opacity="1"/><path d="M266.4,230 q3.5,-9 7,-9 q3.5,0 7,9" fill="none" stroke="var(--time)" stroke-width="1.8" opacity="1"/><path d="M379.7,230 q3.5,-9 7,-9 q3.5,0 7,9" fill="none" stroke="var(--time)" stroke-width="1.8" opacity=".35"/>
+          <rect x="30" y="232" width="118.9" height="9" rx="2" fill="var(--line)"/>
+          <rect x="148.9" y="232" width="135.9" height="9" fill="var(--time)" opacity=".6"/>
+          <rect x="284.8" y="232" width="125.2" height="9" rx="2" fill="var(--line)"/>
+          <line x1="30" y1="226" x2="30" y2="245" stroke="var(--accent)" stroke-width="2"><animate attributeName="x1" values="30;410;410" keyTimes="0;.9;1" dur="12s" repeatCount="indefinite"/><animate attributeName="x2" values="30;410;410" keyTimes="0;.9;1" dur="12s" repeatCount="indefinite"/></line>
+          <text x="89.4" y="256" text-anchor="middle" class="small mut">down</text>
+          <text x="216.8" y="256" text-anchor="middle" class="small" style="fill:var(--time)">on the ground, about 1 h</text>
+          <text x="347.4" y="256" text-anchor="middle" class="small mut">back up</text>
+          <text x="220" y="271" text-anchor="middle" class="small mut">a wave about once an hour; only two pass while the crew is down</text>
+          <text x="220" y="293" text-anchor="middle" class="cap-t">Gargantua&#8217;s tides rock the planet, and the rocking makes the waves.</text>
+        </svg>
+      <div class="film-text">
+        <h3>Why the waves are so big</h3>
+        <p>The waves on Miller&#8217;s planet are over a kilometre tall, in water only knee-deep. Kip Thorne explains them with Gargantua&#8217;s tides.</p>
+        <ol class="why" aria-label="Why">
+          <li>Gargantua&#8217;s tidal pull stretches the planet along the line to the hole, nearly hard enough to tear it apart, and locks it so one face always points at the hole. A planet held perfectly still would have one fixed bulge of water: a permanent high tide, but no waves.</li>
+          <li>If the planet&#8217;s long axis tilts a little off that line, the pull swings it back. It overshoots and keeps rocking to and fro. Thorne worked out that each swing takes about an hour.</li>
+          <li>As the planet rocks, its shallow ocean sloshes like water in a tipped bathtub and piles up into a steep wall that runs across the surface: a tidal bore, like the one on China&#8217;s Qiantang River, scaled up enormously. Thorne also suggests the changing strain could crack the crust and set off tsunamis.</li>
+          <li>Three hours and a wave an hour: shouldn&#8217;t the crew have met three? The slowdown depends on how close you are to Gargantua, not on standing on the ground, so the trip down and back up cost almost as much time. They see two waves, the one that kills Doyle and the next one as they take off, which at an hour apart means roughly an hour on the surface.</li>
+        </ol>
+      </div>
+    </div>
+    <details class="sources"><summary>Sources and further reading</summary><p class="refs">The waves: the chapter on Miller&#8217;s planet in Kip Thorne, <i>The Science of Interstellar</i> (W. W. Norton, 2014). This site is an independent educational project and is not affiliated with the film or its makers.</p></details>
   </section>
 
   <section class="fall chapter" id="dive-chapter" aria-labelledby="diveHead">
     <div class="chead">
-      <span class="ckicker">Chapter 5 · The dive</span>
+      <span class="ckicker">Chapter 6 · The dive</span>
       <h2 id="diveHead">Cooper&#8217;s dive into Gargantua</h2>
         <p>At the end of the film, Cooper falls into Gargantua. Follow his fall, ray-traced live: what he sees from the Ranger, and what the Endurance, waiting farther out, sees of him.</p>
     </div>
@@ -1546,7 +1552,7 @@ select { -webkit-appearance: none; appearance: none; padding-right: 38px; text-o
 
   <section class="eqs chapter" id="maths" aria-labelledby="mathsHead">
     <div class="eqs-head chead">
-      <span class="ckicker">Chapter 6 · The maths</span>
+      <span class="ckicker">Chapter 7 · The maths</span>
       <h2 id="mathsHead">The maths behind this</h2>
       <p>Everything that moves on this page follows from a few standard results of general relativity. The page uses a spinning black hole, which becomes the non-spinning one when the spin is set to none. r<sub>s</sub> is the event horizon&#8217;s radius without spin, r is the distance from the centre, M is the mass and c is the speed of light.</p>
     </div>
